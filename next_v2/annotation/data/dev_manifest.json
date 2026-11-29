@@ -1,0 +1,517 @@
+{
+  "schema_version": "0.1-draft",
+  "split": "dev",
+  "note": "Converted from next_v2/pilot. Legacy: one template, organisation pair only, absent role correlated with copy-line placement, former holder appears twice in 20 of 30 absent variants.",
+  "families": [
+    {
+      "family_id": "OLD-001",
+      "split": "dev",
+      "length_bucket": "short",
+      "author_id": "agent-pilot",
+      "issuer_template": "PILOT-T1",
+      "source_kind": "synthetic",
+      "legacy": true,
+      "contrasts": {
+        "organisation": {
+          "absent_member": "recruitment_agency",
+          "placement": "legacy",
+          "wording": "explicit",
+          "duplicate": true
+        }
+      }
+    },
+    {
+      "family_id": "OLD-002",
+      "split": "dev",
+      "length_bucket": "short",
+      "author_id": "agent-pilot",
+      "issuer_template": "PILOT-T1",
+      "source_kind": "synthetic",
+      "legacy": true,
+      "contrasts": {
+        "organisation": {
+          "absent_member": "employer",
+          "placement": "legacy",
+          "wording": "explicit",
+          "duplicate": true
+        }
+      }
+    },
+    {
+      "family_id": "OLD-003",
+      "split": "dev",
+      "length_bucket": "short",
+      "author_id": "agent-pilot",
+      "issuer_template": "PILOT-T1",
+      "source_kind": "synthetic",
+      "legacy": true,
+      "contrasts": {
+        "organisation": {
+          "absent_member": "employer",
+          "placement": "legacy",
+          "wording": "explicit",
+          "duplicate": false
+        }
+      }
+    },
+    {
+      "family_id": "OLD-004",
+      "split": "dev",
+      "length_bucket": "short",
+      "author_id": "agent-pilot",
+      "issuer_template": "PILOT-T1",
+      "source_kind": "synthetic",
+      "legacy": true,
+      "contrasts": {
+        "organisation": {
+          "absent_member": "recruitment_agency",
+          "placement": "legacy",
+          "wording": "explicit",
+          "duplicate": true
+        }
+      }
+    },
+    {
+      "family_id": "OLD-005",
+      "split": "dev",
+      "length_bucket": "short",
+      "author_id": "agent-pilot",
+      "issuer_template": "PILOT-T1",
+      "source_kind": "synthetic",
+      "legacy": true,
+      "contrasts": {
+        "organisation": {
+          "absent_member": "employer",
+          "placement": "legacy",
+          "wording": "explicit",
+          "duplicate": true
+        }
+      }
+    },
+    {
+      "family_id": "OLD-006",
+      "split": "dev",
+      "length_bucket": "short",
+      "author_id": "agent-pilot",
+      "issuer_template": "PILOT-T1",
+      "source_kind": "synthetic",
+      "legacy": true,
+      "contrasts": {
+        "organisation": {
+          "absent_member": "employer",
+          "placement": "legacy",
+          "wording": "explicit",
+          "duplicate": false
+        }
+      }
+    },
+    {
+      "family_id": "OLD-007",
+      "split": "dev",
+      "length_bucket": "short",
+      "author_id": "agent-pilot",
+      "issuer_template": "PILOT-T1",
+      "source_kind": "synthetic",
+      "legacy": true,
+      "contrasts": {
+        "organisation": {
+          "absent_member": "recruitment_agency",
+          "placement": "legacy",
+          "wording": "explicit",
+          "duplicate": true
+        }
+      }
+    },
+    {
+      "family_id": "OLD-008",
+      "split": "dev",
+      "length_bucket": "short",
+      "author_id": "agent-pilot",
+      "issuer_template": "PILOT-T1",
+      "source_kind": "synthetic",
+      "legacy": true,
+      "contrasts": {
+        "organisation": {
+          "absent_member": "employer",
+          "placement": "legacy",
+          "wording": "explicit",
+          "duplicate": true
+        }
+      }
+    },
+    {
+      "family_id": "OLD-009",
+      "split": "dev",
+      "length_bucket": "short",
+      "author_id": "agent-pilot",
+      "issuer_template": "PILOT-T1",
+      "source_kind": "synthetic",
+      "legacy": true,
+      "contrasts": {
+        "organisation": {
+          "absent_member": "employer",
+          "placement": "legacy",
+          "wording": "explicit",
+          "duplicate": false
+        }
+      }
+    },
+    {
+      "family_id": "OLD-010",
+      "split": "dev",
+      "length_bucket": "short",
+      "author_id": "agent-pilot",
+      "issuer_template": "PILOT-T1",
+      "source_kind": "synthetic",
+      "legacy": true,
+      "contrasts": {
+        "organisation": {
+          "absent_member": "recruitment_agency",
+          "placement": "legacy",
+          "wording": "explicit",
+          "duplicate": true
+        }
+      }
+    },
+    {
+      "family_id": "OLD-011",
+      "split": "dev",
+      "length_bucket": "short",
+      "author_id": "agent-pilot",
+      "issuer_template": "PILOT-T1",
+      "source_kind": "synthetic",
+      "legacy": true,
+      "contrasts": {
+        "organisation": {
+          "absent_member": "employer",
+          "placement": "legacy",
+          "wording": "explicit",
+          "duplicate": true
+        }
+      }
+    },
+    {
+      "family_id": "OLD-012",
+      "split": "dev",
+      "length_bucket": "short",
+      "author_id": "agent-pilot",
+      "issuer_template": "PILOT-T1",
+      "source_kind": "synthetic",
+      "legacy": true,
+      "contrasts": {
+        "organisation": {
+          "absent_member": "employer",
+          "placement": "legacy",
+          "wording": "explicit",
+          "duplicate": false
+        }
+      }
+    },
+    {
+      "family_id": "OLD-013",
+      "split": "dev",
+      "length_bucket": "short",
+      "author_id": "agent-pilot",
+      "issuer_template": "PILOT-T1",
+      "source_kind": "synthetic",
+      "legacy": true,
+      "contrasts": {
+        "organisation": {
+          "absent_member": "recruitment_agency",
+          "placement": "legacy",
+          "wording": "explicit",
+          "duplicate": true
+        }
+      }
+    },
+    {
+      "family_id": "OLD-014",
+      "split": "dev",
+      "length_bucket": "short",
+      "author_id": "agent-pilot",
+      "issuer_template": "PILOT-T1",
+      "source_kind": "synthetic",
+      "legacy": true,
+      "contrasts": {
+        "organisation": {
+          "absent_member": "employer",
+          "placement": "legacy",
+          "wording": "explicit",
+          "duplicate": true
+        }
+      }
+    },
+    {
+      "family_id": "OLD-015",
+      "split": "dev",
+      "length_bucket": "short",
+      "author_id": "agent-pilot",
+      "issuer_template": "PILOT-T1",
+      "source_kind": "synthetic",
+      "legacy": true,
+      "contrasts": {
+        "organisation": {
+          "absent_member": "employer",
+          "placement": "legacy",
+          "wording": "explicit",
+          "duplicate": false
+        }
+      }
+    },
+    {
+      "family_id": "OLD-016",
+      "split": "dev",
+      "length_bucket": "short",
+      "author_id": "agent-pilot",
+      "issuer_template": "PILOT-T1",
+      "source_kind": "synthetic",
+      "legacy": true,
+      "contrasts": {
+        "organisation": {
+          "absent_member": "recruitment_agency",
+          "placement": "legacy",
+          "wording": "explicit",
+          "duplicate": true
+        }
+      }
+    },
+    {
+      "family_id": "OLD-017",
+      "split": "dev",
+      "length_bucket": "short",
+      "author_id": "agent-pilot",
+      "issuer_template": "PILOT-T1",
+      "source_kind": "synthetic",
+      "legacy": true,
+      "contrasts": {
+        "organisation": {
+          "absent_member": "employer",
+          "placement": "legacy",
+          "wording": "explicit",
+          "duplicate": true
+        }
+      }
+    },
+    {
+      "family_id": "OLD-018",
+      "split": "dev",
+      "length_bucket": "short",
+      "author_id": "agent-pilot",
+      "issuer_template": "PILOT-T1",
+      "source_kind": "synthetic",
+      "legacy": true,
+      "contrasts": {
+        "organisation": {
+          "absent_member": "employer",
+          "placement": "legacy",
+          "wording": "explicit",
+          "duplicate": false
+        }
+      }
+    },
+    {
+      "family_id": "OLD-019",
+      "split": "dev",
+      "length_bucket": "short",
+      "author_id": "agent-pilot",
+      "issuer_template": "PILOT-T1",
+      "source_kind": "synthetic",
+      "legacy": true,
+      "contrasts": {
+        "organisation": {
+          "absent_member": "recruitment_agency",
+          "placement": "legacy",
+          "wording": "explicit",
+          "duplicate": true
+        }
+      }
+    },
+    {
+      "family_id": "OLD-020",
+      "split": "dev",
+      "length_bucket": "short",
+      "author_id": "agent-pilot",
+      "issuer_template": "PILOT-T1",
+      "source_kind": "synthetic",
+      "legacy": true,
+      "contrasts": {
+        "organisation": {
+          "absent_member": "employer",
+          "placement": "legacy",
+          "wording": "explicit",
+          "duplicate": true
+        }
+      }
+    },
+    {
+      "family_id": "OLD-021",
+      "split": "dev",
+      "length_bucket": "short",
+      "author_id": "agent-pilot",
+      "issuer_template": "PILOT-T1",
+      "source_kind": "synthetic",
+      "legacy": true,
+      "contrasts": {
+        "organisation": {
+          "absent_member": "employer",
+          "placement": "legacy",
+          "wording": "explicit",
+          "duplicate": false
+        }
+      }
+    },
+    {
+      "family_id": "OLD-022",
+      "split": "dev",
+      "length_bucket": "short",
+      "author_id": "agent-pilot",
+      "issuer_template": "PILOT-T1",
+      "source_kind": "synthetic",
+      "legacy": true,
+      "contrasts": {
+        "organisation": {
+          "absent_member": "recruitment_agency",
+          "placement": "legacy",
+          "wording": "explicit",
+          "duplicate": true
+        }
+      }
+    },
+    {
+      "family_id": "OLD-023",
+      "split": "dev",
+      "length_bucket": "short",
+      "author_id": "agent-pilot",
+      "issuer_template": "PILOT-T1",
+      "source_kind": "synthetic",
+      "legacy": true,
+      "contrasts": {
+        "organisation": {
+          "absent_member": "employer",
+          "placement": "legacy",
+          "wording": "explicit",
+          "duplicate": true
+        }
+      }
+    },
+    {
+      "family_id": "OLD-024",
+      "split": "dev",
+      "length_bucket": "short",
+      "author_id": "agent-pilot",
+      "issuer_template": "PILOT-T1",
+      "source_kind": "synthetic",
+      "legacy": true,
+      "contrasts": {
+        "organisation": {
+          "absent_member": "employer",
+          "placement": "legacy",
+          "wording": "explicit",
+          "duplicate": false
+        }
+      }
+    },
+    {
+      "family_id": "OLD-025",
+      "split": "dev",
+      "length_bucket": "short",
+      "author_id": "agent-pilot",
+      "issuer_template": "PILOT-T1",
+      "source_kind": "synthetic",
+      "legacy": true,
+      "contrasts": {
+        "organisation": {
+          "absent_member": "recruitment_agency",
+          "placement": "legacy",
+          "wording": "explicit",
+          "duplicate": true
+        }
+      }
+    },
+    {
+      "family_id": "OLD-026",
+      "split": "dev",
+      "length_bucket": "short",
+      "author_id": "agent-pilot",
+      "issuer_template": "PILOT-T1",
+      "source_kind": "synthetic",
+      "legacy": true,
+      "contrasts": {
+        "organisation": {
+          "absent_member": "employer",
+          "placement": "legacy",
+          "wording": "explicit",
+          "duplicate": true
+        }
+      }
+    },
+    {
+      "family_id": "OLD-027",
+      "split": "dev",
+      "length_bucket": "short",
+      "author_id": "agent-pilot",
+      "issuer_template": "PILOT-T1",
+      "source_kind": "synthetic",
+      "legacy": true,
+      "contrasts": {
+        "organisation": {
+          "absent_member": "employer",
+          "placement": "legacy",
+          "wording": "explicit",
+          "duplicate": false
+        }
+      }
+    },
+    {
+      "family_id": "OLD-028",
+      "split": "dev",
+      "length_bucket": "short",
+      "author_id": "agent-pilot",
+      "issuer_template": "PILOT-T1",
+      "source_kind": "synthetic",
+      "legacy": true,
+      "contrasts": {
+        "organisation": {
+          "absent_member": "recruitment_agency",
+          "placement": "legacy",
+          "wording": "explicit",
+          "duplicate": true
+        }
+      }
+    },
+    {
+      "family_id": "OLD-029",
+      "split": "dev",
+      "length_bucket": "short",
+      "author_id": "agent-pilot",
+      "issuer_template": "PILOT-T1",
+      "source_kind": "synthetic",
+      "legacy": true,
+      "contrasts": {
+        "organisation": {
+          "absent_member": "employer",
+          "placement": "legacy",
+          "wording": "explicit",
+          "duplicate": true
+        }
+      }
+    },
+    {
+      "family_id": "OLD-030",
+      "split": "dev",
+      "length_bucket": "short",
+      "author_id": "agent-pilot",
+      "issuer_template": "PILOT-T1",
+      "source_kind": "synthetic",
+      "legacy": true,
+      "contrasts": {
+        "organisation": {
+          "absent_member": "employer",
+          "placement": "legacy",
+          "wording": "explicit",
+          "duplicate": false
+        }
+      }
+    }
+  ]
+}

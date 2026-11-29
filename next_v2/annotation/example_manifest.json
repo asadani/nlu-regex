@@ -1,0 +1,41 @@
+{
+  "schema_version": "0.1-draft",
+  "split": "example",
+  "note": "Format example only. Not part of any evaluation split.",
+  "families": [
+    {
+      "family_id": "EX-001",
+      "split": "example",
+      "length_bucket": "short",
+      "author_id": "draft",
+      "issuer_template": "EX-T1",
+      "source_kind": "synthetic",
+      "contrasts": {
+        "organisation": {
+          "absent_member": "recruitment_agency",
+          "placement": "list_or_table",
+          "wording": "explicit",
+          "duplicate": true
+        },
+        "person": {
+          "absent_member": "hiring_manager",
+          "placement": "body",
+          "wording": "explicit",
+          "duplicate": false
+        },
+        "date": {
+          "absent_member": "document_deadline",
+          "placement": "body",
+          "wording": "explicit",
+          "duplicate": false
+        },
+        "amount": {
+          "absent_member": "relocation_allowance",
+          "placement": "list_or_table",
+          "wording": "explicit",
+          "duplicate": false
+        }
+      }
+    }
+  ]
+}

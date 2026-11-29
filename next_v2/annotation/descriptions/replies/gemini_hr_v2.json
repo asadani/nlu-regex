@@ -1,0 +1,15 @@
+{
+  "employer": "Find the legal name of the hiring company extending the job offer.",
+  "recruitment_agency": "Extract the name of the third-party staffing firm or recruitment agency that sourced or placed the candidate.",
+  "hiring_manager": "Identify the name or job title of the manager the candidate will directly report to.",
+  "signatory": "Find the name of the authorized company representative signing the offer letter.",
+  "acceptance_deadline": "Extract the last date by which the candidate must sign and accept this job offer.",
+  "document_deadline": "Find the due date by which the candidate must submit their background verification or onboarding documents.",
+  "joining_bonus": "Extract the one-time sign-on or joining bonus amount offered to the candidate upon starting.",
+  "relocation_allowance": "Find the monetary allowance or reimbursement limit provided for the candidate's relocation expenses.",
+  "candidate": "Identify the full name of the candidate receiving the job offer.",
+  "start_date": "Extract the candidate's scheduled joining date or first day of employment.",
+  "base_salary": "Find the fixed basic or base salary amount excluding variable pay, bonuses, and benefits.",
+  "annual_ctc": "Extract the total annual Cost to Company or gross annual compensation package value.",
+  "work_location": "Identify the assigned office city, branch, or remote work location for the role."
+}

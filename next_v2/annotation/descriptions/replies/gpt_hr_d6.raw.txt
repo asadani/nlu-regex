@@ -1,0 +1,15 @@
+{\
+&#x20; "employer": "Identify the legal employing entity issuing the employment offer.",\
+&#x20; "recruiter": "Identify the recruiter or talent acquisition representative responsible for coordinating the candidate's recruitment.",\
+&#x20; "hiring_manager": "Identify the designated reporting manager or immediate supervisor to whom the candidate will report upon joining.",\
+&#x20; "signatory": "Identify the authorized representative who signs or is designated to sign the offer letter on behalf of the employer.",\
+&#x20; "acceptance_deadline": "Find the deadline by which the candidate must formally accept the employment offer.",\
+&#x20; "document_deadline": "Find the deadline by which the candidate must submit the required employment, onboarding or background verification documents.",\
+&#x20; "joining_bonus": "Find the one-time joining or sign-on bonus payable to the candidate upon commencement of employment or subject to specified conditions.",\
+&#x20; "relocation_allowance": "Find the relocation allowance or reimbursement amount offered to cover expenses associated with moving for employment.",\
+&#x20; "candidate": "Identify the full name of the prospective employee to whom the employment offer is addressed.",\
+&#x20; "start_date": "Find the proposed or confirmed date on which the candidate is expected to commence employment.",\
+&#x20; "base_salary": "Find the fixed base salary payable to the employee, excluding bonuses, variable compensation, equity and separately stated benefits.",\
+&#x20; "annual_ctc": "Find the total annual cost to company representing the overall employment compensation package, including applicable salary components, incentives and employer contributions.",\
+&#x20; "work_location": "Identify the designated primary work location, duty station or office location assigned to the candidate."\
+}

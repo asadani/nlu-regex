@@ -1,0 +1,15 @@
+{
+"employer": "Find the legal name of the entity that will employ the candidate.",
+"recruitment_agency": "Find the name of the external recruitment or staffing agency identified as having recruited or placed the candidate.",
+"hiring_manager": "Find the name of the person the candidate will report to in the role.",
+"signatory": "Find the name of the person who signs the offer letter on the employer’s behalf.",
+"acceptance_deadline": "Find the deadline by which the candidate must accept the offer.",
+"document_deadline": "Find the deadline by which the candidate must submit the required documents.",
+"joining_bonus": "Find the amount of the one-time bonus offered for joining the company.",
+"relocation_allowance": "Find the amount the employer provides to cover the candidate’s relocation expenses.",
+"candidate": "Find the full name of the candidate receiving the job offer.",
+"start_date": "Find the date the candidate is expected to start employment.",
+"base_salary": "Find the candidate’s base salary, including its currency and pay period as stated.",
+"annual_ctc": "Find the total annual cost to company (CTC) stated in the offer.",
+"work_location": "Find the designated location where the candidate will work."
+}

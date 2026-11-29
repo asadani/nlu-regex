@@ -1,0 +1,15 @@
+{
+  "employer": "Find the legal entity or company name extending the job offer.",
+  "recruiter": "Identify the talent acquisition specialist or recruiter handling this offer.",
+  "hiring_manager": "Locate the reporting manager or hiring manager to whom the role reports.",
+  "signatory": "Find the authorized signatory who signed or is designated to sign the offer letter.",
+  "acceptance_deadline": "Locate the final date or deadline by which the candidate must accept the offer.",
+  "document_deadline": "Find the deadline for submitting pre-onboarding or background verification documents.",
+  "joining_bonus": "Locate any sign-on or joining bonus amount mentioned in the offer.",
+  "relocation_allowance": "Find any relocation allowance or moving reimbursement offered for joining.",
+  "candidate": "Identify the full name of the candidate receiving the job offer.",
+  "start_date": "Locate the proposed joining date or start date of employment.",
+  "base_salary": "Find the fixed base salary or basic pay component stated in the offer.",
+  "annual_ctc": "Locate the total annual cost to company or overall compensation package.",
+  "work_location": "Find the primary office city or work location assigned for the role."
+}

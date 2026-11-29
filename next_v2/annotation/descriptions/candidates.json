@@ -1,0 +1,398 @@
+{
+  "employer": {
+    "d3": {
+      "text": "Please extract the name of the employer from this job offer letter.",
+      "author": "qwen3.5:4b/developer",
+      "model": "qwen3.5:4b",
+      "persona": "developer"
+    },
+    "d2": {
+      "text": "Find the company or organization offering the role.",
+      "author": "codex/hr_ops",
+      "source": "import"
+    },
+    "d5": {
+      "text": "Find the legal entity or company name extending the job offer.",
+      "author": "gemini/hr_ops",
+      "source": "import"
+    },
+    "d6": {
+      "text": "Identify the legal employing entity issuing the employment offer.",
+      "author": "gpt/hr_ops",
+      "source": "import"
+    },
+    "d4": {
+      "text": "Which company is giving me this job?",
+      "author": "claude/candidate",
+      "source": "import"
+    }
+  },
+  "hiring_manager": {
+    "d3": {
+      "text": "Extract the name of the person designated as my reporting manager in this job offer.",
+      "author": "qwen3.5:4b/developer",
+      "model": "qwen3.5:4b",
+      "persona": "developer"
+    },
+    "d2": {
+      "text": "Find the person the candidate will report to.",
+      "author": "codex/hr_ops",
+      "source": "import"
+    },
+    "d5": {
+      "text": "Locate the reporting manager or hiring manager to whom the role reports.",
+      "author": "gemini/hr_ops",
+      "source": "import"
+    },
+    "d6": {
+      "text": "Identify the designated reporting manager or immediate supervisor to whom the candidate will report upon joining.",
+      "author": "gpt/hr_ops",
+      "source": "import"
+    },
+    "d4": {
+      "text": "Who will be my boss in this job?",
+      "author": "claude/candidate",
+      "source": "import"
+    }
+  },
+  "signatory": {
+    "d3": {
+      "text": "Extract the name of the person signing this offer letter.",
+      "author": "qwen3.5:4b/developer",
+      "model": "qwen3.5:4b",
+      "persona": "developer"
+    },
+    "d2": {
+      "text": "Find the person who signs the offer letter on behalf of the employer.",
+      "author": "codex/hr_ops",
+      "source": "import"
+    },
+    "d5": {
+      "text": "Find the authorized signatory who signed or is designated to sign the offer letter.",
+      "author": "gemini/hr_ops",
+      "source": "import"
+    },
+    "d6": {
+      "text": "Identify the authorized representative who signs or is designated to sign the offer letter on behalf of the employer.",
+      "author": "gpt/hr_ops",
+      "source": "import"
+    },
+    "d4": {
+      "text": "Who signed this letter from the company side?",
+      "author": "claude/candidate",
+      "source": "import"
+    }
+  },
+  "acceptance_deadline": {
+    "d3": {
+      "text": "Extract the acceptance deadline from this job offer letter.",
+      "author": "qwen3.5:4b/developer",
+      "model": "qwen3.5:4b",
+      "persona": "developer"
+    },
+    "d2": {
+      "text": "Find the deadline for accepting the offer.",
+      "author": "codex/hr_ops",
+      "source": "import"
+    },
+    "d5": {
+      "text": "Locate the final date or deadline by which the candidate must accept the offer.",
+      "author": "gemini/hr_ops",
+      "source": "import"
+    },
+    "d6": {
+      "text": "Find the deadline by which the candidate must formally accept the employment offer.",
+      "author": "gpt/hr_ops",
+      "source": "import"
+    },
+    "d4": {
+      "text": "Till what date can I say yes to this offer?",
+      "author": "claude/candidate",
+      "source": "import"
+    }
+  },
+  "document_deadline": {
+    "d3": {
+      "text": "Extract the document submission deadline from the job offer letter.",
+      "author": "qwen3.5:4b/developer",
+      "model": "qwen3.5:4b",
+      "persona": "developer"
+    },
+    "d2": {
+      "text": "Find the deadline for submitting required documents.",
+      "author": "codex/hr_ops",
+      "source": "import"
+    },
+    "d5": {
+      "text": "Find the deadline for submitting pre-onboarding or background verification documents.",
+      "author": "gemini/hr_ops",
+      "source": "import"
+    },
+    "d6": {
+      "text": "Find the deadline by which the candidate must submit the required employment, onboarding or background verification documents.",
+      "author": "gpt/hr_ops",
+      "source": "import"
+    },
+    "d4": {
+      "text": "By when do I have to give them my certificates and ID papers?",
+      "author": "claude/candidate",
+      "source": "import"
+    }
+  },
+  "joining_bonus": {
+    "d3": {
+      "text": "Extract the joining bonus amount mentioned in these job offer letters.",
+      "author": "qwen3.5:4b/developer",
+      "model": "qwen3.5:4b",
+      "persona": "developer"
+    },
+    "d2": {
+      "text": "Find the bonus offered for joining the company.",
+      "author": "codex/hr_ops",
+      "source": "import"
+    },
+    "d5": {
+      "text": "Locate any sign-on or joining bonus amount mentioned in the offer.",
+      "author": "gemini/hr_ops",
+      "source": "import"
+    },
+    "d6": {
+      "text": "Find the one-time joining or sign-on bonus payable to the candidate upon commencement of employment or subject to specified conditions.",
+      "author": "gpt/hr_ops",
+      "source": "import"
+    },
+    "d4": {
+      "text": "How much extra money do they give me one time just for joining?",
+      "author": "claude/candidate",
+      "source": "import"
+    }
+  },
+  "relocation_allowance": {
+    "d3": {
+      "text": "Extract the relocation allowance amount mentioned in these job offer letters.",
+      "author": "qwen3.5:4b/developer",
+      "model": "qwen3.5:4b",
+      "persona": "developer"
+    },
+    "d2": {
+      "text": "Find the allowance provided to cover relocation expenses.",
+      "author": "codex/hr_ops",
+      "source": "import"
+    },
+    "d5": {
+      "text": "Find any relocation allowance or moving reimbursement offered for joining.",
+      "author": "gemini/hr_ops",
+      "source": "import"
+    },
+    "d6": {
+      "text": "Find the relocation allowance or reimbursement amount offered to cover expenses associated with moving for employment.",
+      "author": "gpt/hr_ops",
+      "source": "import"
+    },
+    "d4": {
+      "text": "How much money do they give me for shifting to the new city?",
+      "author": "claude/candidate",
+      "source": "import"
+    }
+  },
+  "candidate": {
+    "d3": {
+      "text": "Find the name of the candidate listed in this job offer letter.",
+      "author": "qwen3.5:4b/developer",
+      "model": "qwen3.5:4b",
+      "persona": "developer"
+    },
+    "d2": {
+      "text": "Find the person receiving the job offer.",
+      "author": "codex/hr_ops",
+      "source": "import"
+    },
+    "d5": {
+      "text": "Identify the full name of the candidate receiving the job offer.",
+      "author": "gemini/hr_ops",
+      "source": "import"
+    },
+    "d6": {
+      "text": "Identify the full name of the prospective employee to whom the employment offer is addressed.",
+      "author": "gpt/hr_ops",
+      "source": "import"
+    },
+    "d4": {
+      "text": "Whose name is this offer letter written for?",
+      "author": "claude/candidate",
+      "source": "import"
+    }
+  },
+  "start_date": {
+    "d3": {
+      "text": "Find the start date of employment mentioned in the offer letter.",
+      "author": "qwen3.5:4b/developer",
+      "model": "qwen3.5:4b",
+      "persona": "developer"
+    },
+    "d2": {
+      "text": "Find the date the candidate is expected to start work.",
+      "author": "codex/hr_ops",
+      "source": "import"
+    },
+    "d5": {
+      "text": "Locate the proposed joining date or start date of employment.",
+      "author": "gemini/hr_ops",
+      "source": "import"
+    },
+    "d6": {
+      "text": "Find the proposed or confirmed date on which the candidate is expected to commence employment.",
+      "author": "gpt/hr_ops",
+      "source": "import"
+    },
+    "d4": {
+      "text": "From which day do I have to start coming to work?",
+      "author": "claude/candidate",
+      "source": "import"
+    }
+  },
+  "base_salary": {
+    "d3": {
+      "text": "Find the base salary amount stated in this job offer letter.",
+      "author": "qwen3.5:4b/developer",
+      "model": "qwen3.5:4b",
+      "persona": "developer"
+    },
+    "d2": {
+      "text": "Find the candidate’s base salary, excluding bonuses and other compensation.",
+      "author": "codex/hr_ops",
+      "source": "import"
+    },
+    "d5": {
+      "text": "Find the fixed base salary or basic pay component stated in the offer.",
+      "author": "gemini/hr_ops",
+      "source": "import"
+    },
+    "d6": {
+      "text": "Find the fixed base salary payable to the employee, excluding bonuses, variable compensation, equity and separately stated benefits.",
+      "author": "gpt/hr_ops",
+      "source": "import"
+    },
+    "d4": {
+      "text": "What is my fixed salary without any bonus or extra allowances?",
+      "author": "claude/candidate",
+      "source": "import"
+    }
+  },
+  "annual_ctc": {
+    "d3": {
+      "text": "Extract the total compensation cost including allowances for this job offer.",
+      "author": "qwen3.5:4b/developer",
+      "model": "qwen3.5:4b",
+      "persona": "developer"
+    },
+    "d2": {
+      "text": "Find the candidate’s annual cost to company (CTC).",
+      "author": "codex/hr_ops",
+      "source": "import"
+    },
+    "d5": {
+      "text": "Locate the total annual cost to company or overall compensation package.",
+      "author": "gemini/hr_ops",
+      "source": "import"
+    },
+    "d6": {
+      "text": "Find the total annual cost to company representing the overall employment compensation package, including applicable salary components, incentives and employer contributions.",
+      "author": "gpt/hr_ops",
+      "source": "import"
+    },
+    "d4": {
+      "text": "What is the full yearly package they are offering me?",
+      "author": "claude/candidate",
+      "source": "import"
+    }
+  },
+  "work_location": {
+    "d3": {
+      "text": "Please extract the work location from the job offer letter.",
+      "author": "qwen3.5:4b/developer",
+      "model": "qwen3.5:4b",
+      "persona": "developer"
+    },
+    "d2": {
+      "text": "Find the location where the candidate will work.",
+      "author": "codex/hr_ops",
+      "source": "import"
+    },
+    "d5": {
+      "text": "Find the primary office city or work location assigned for the role.",
+      "author": "gemini/hr_ops",
+      "source": "import"
+    },
+    "d6": {
+      "text": "Identify the designated primary work location, duty station or office location assigned to the candidate.",
+      "author": "gpt/hr_ops",
+      "source": "import"
+    },
+    "d4": {
+      "text": "In which city or office do I have to go for work?",
+      "author": "claude/candidate",
+      "source": "import"
+    }
+  },
+  "_retired": {
+    "recruiter": {
+      "reason": "Written for the label 'recruiter', which models read as an in-house person. Field renamed to recruitment_agency on 2026-11-29.",
+      "slots": {
+        "d3": {
+          "text": "Find the name of the recruiter mentioned in this job offer letter.",
+          "author": "qwen3.5:4b/developer",
+          "model": "qwen3.5:4b",
+          "persona": "developer"
+        },
+        "d2": {
+          "text": "Find the recruiter handling the hiring process.",
+          "author": "codex/hr_ops",
+          "source": "import"
+        },
+        "d5": {
+          "author": "gemini/hr_ops",
+          "source": "import",
+          "rejected_text": "Identify the talent acquisition specialist or recruiter handling this offer.",
+          "text": null,
+          "rejected_reason": "Includes internal talent-acquisition specialists, which the guide excludes from recruiter (gold is the external agency); a model following it could be marked wrong for a valid reading."
+        },
+        "d6": {
+          "author": "gpt/hr_ops",
+          "source": "import",
+          "rejected_text": "Identify the recruiter or talent acquisition representative responsible for coordinating the candidate's recruitment.",
+          "text": null,
+          "rejected_reason": "Includes internal talent-acquisition representatives, which the guide excludes from recruiter (gold is the external agency)."
+        }
+      }
+    }
+  },
+  "recruitment_agency": {
+    "d3": {
+      "text": "Find the name of the recruitment agency mentioned in this offer letter.",
+      "author": "qwen3.5:4b/developer",
+      "model": "qwen3.5:4b",
+      "persona": "developer"
+    },
+    "d2": {
+      "text": "Find the name of the external recruitment or staffing agency identified as having recruited or placed the candidate.",
+      "author": "codex/hr_ops",
+      "source": "import"
+    },
+    "d5": {
+      "text": "Extract the name of the third-party staffing firm or recruitment agency that sourced or placed the candidate.",
+      "author": "gemini/hr_ops",
+      "source": "import"
+    },
+    "d6": {
+      "text": "Find the name of the external recruitment agency, staffing firm, or placement consultancy that facilitated the candidate's recruitment.",
+      "author": "gpt/hr_ops",
+      "source": "import"
+    },
+    "d4": {
+      "text": "Which outside agency or consultancy found me and connected me to this company?",
+      "author": "claude/candidate",
+      "source": "import"
+    }
+  }
+}

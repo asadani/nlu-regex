@@ -1,0 +1,15 @@
+{
+"employer": "Find the company or organization offering the role.",
+"recruiter": "Find the recruiter handling the hiring process.",
+"hiring_manager": "Find the person the candidate will report to.",
+"signatory": "Find the person who signs the offer letter on behalf of the employer.",
+"acceptance_deadline": "Find the deadline for accepting the offer.",
+"document_deadline": "Find the deadline for submitting required documents.",
+"joining_bonus": "Find the bonus offered for joining the company.",
+"relocation_allowance": "Find the allowance provided to cover relocation expenses.",
+"candidate": "Find the person receiving the job offer.",
+"start_date": "Find the date the candidate is expected to start work.",
+"base_salary": "Find the candidate’s base salary, excluding bonuses and other compensation.",
+"annual_ctc": "Find the candidate’s annual cost to company (CTC).",
+"work_location": "Find the location where the candidate will work."
+}

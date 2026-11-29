@@ -1,0 +1,15 @@
+{
+  "employer": "Which company is giving me this job?",
+  "recruitment_agency": "Which outside agency or consultancy found me and connected me to this company?",
+  "hiring_manager": "Who will be my boss in this job?",
+  "signatory": "Who signed this letter from the company side?",
+  "acceptance_deadline": "Till what date can I say yes to this offer?",
+  "document_deadline": "By when do I have to give them my certificates and ID papers?",
+  "joining_bonus": "How much extra money do they give me one time just for joining?",
+  "relocation_allowance": "How much money do they give me for shifting to the new city?",
+  "candidate": "Whose name is this offer letter written for?",
+  "start_date": "From which day do I have to start coming to work?",
+  "base_salary": "What is my fixed salary without any bonus or extra allowances?",
+  "annual_ctc": "What is the full yearly package they are offering me?",
+  "work_location": "In which city or office do I have to go for work?"
+}

@@ -1,0 +1,97 @@
+ are there any natural language regex model or library
+  I mean threr can be cases where anount can be in differnet current, mean difernt things, can have differet keywords around say salary:, income:, take away, etc. Same is true for any other entity in a document or context, so people keep on updating the regex basedon the meaning template, etc, but if there is a nataual langualge based regex which can underatand and then match/get the value - It might sound like some overlap with the NER proplem but I can be wrong there might be better solutions, paper so reacher for them first
+
+⏺ Web Search("Semantic regular expressions data extraction synthesis OOPSLA Chen Dillig")
+Did 1 search in 4s
+Allowed by auto mode
+
+⏺ Web Search("GLiNER2 schema-driven information extraction 2025")
+Did 1 search in 4s
+Allowed by auto mode
+
+⏺ Web Search("Google LangExtract NuExtract structured extraction from text")
+Did 1 search in 4s
+Allowed by auto mode
+
+Yes, this has been studied, and the problem you describe is basically key information extraction. NER is one part of it. Research and tooling fall into four groups, starting with the one closest to "natural-language regex".
+
+1. Semantic regex: the closest match to your idea
+
+"Data Extraction via Semantic Regular Expression Synthesis", by Chen, Banerjee, Demiralp, Durrett and Dillig (OOPSLA 2023). The system is called Smore.
+- It extends normal regex with a semantic piece: "match a string that is an entity of type X and satisfies predicate P". Something like <Money where currency ∈ {INR, USD}> after <a phrase meaning salary> is the kind of pattern it allows.
+- You give it a few positive and negative examples. An LLM drafts a typed sketch, and program synthesis fills in the rest. The output is a pattern you can read and audit, not a black box.
+- The authors report it beats plain regex synthesis and neural baselines on extraction tasks. It's a research prototype, not a maintained library, but it's the paper to read first.
+
+2. Zero-shot extractors driven by a schema (practical, run locally)
+
+- GLiNER / GLiNER2 (Fastino, EMNLP 2025 demo). You pass label names or a schema at runtime, for example ["salary", "net take-home pay", "bonus"] or a nested structure, and a small model finds the spans. There's no retraining when the keywords change. It runs on CPU and installs with pip.
+- NuExtract (NuMind, open weights on Hugging Face). You give it a JSON template plus the text, and it fills the template. I'm going from memory here: my search didn't return anything on it.
+- UIE / InstructUIE are the academic line behind these: one model, with the extraction task described in the prompt.
+
+3. LLM extraction tied back to the source text
+
+- Google LangExtract. You write instructions plus a few examples, and every value it extracts is mapped to its exact character position in the source. That position link is what makes LLM extraction checkable, because you can confirm the value really appears in the text. It handles long documents by chunking and running multiple passes.
+- Structured-output libraries like Instructor or Outlines with a Pydantic schema do the same job, but they don't map values back to the source.
+
+4. Normalisation: the part regex is still good at
+
+Finding "take-home: ₹1.2L/month" is one problem. Turning it into {amount: 120000, currency: INR, period: month} is another, and these tools handle the second:
+- Duckling (Facebook) and Microsoft Recognizers-Text parse currency, amounts, dates and durations across locales.
+- price-parser and quantulum3 are lighter Python options.
+
+What I'd build
+
+Your instinct is right that keyword-template regex breaks. The fix that works in practice is a hybrid:
+
+1. Find the value by meaning: GLiNER2 with labels like "salary / income / take-home". Use an LLM with LangExtract for hard cases.
+2. Normalise it with deterministic rules: Duckling or Recognizers-Text for amount, currency and period.
+3. Check it: the span must exist in the source, the amount must parse, and the result must pass sanity ranges. Anything that fails goes to review.
+
+Meaning lives in step 1, which you configure with label names instead of regex edits. Exact values come from step 3, which is still rule-based and testable. Smore is the research version of doing both in one artifact, and worth reading if you'd rather keep patterns that people can audit.
+
+I can put together a small test on a few sample documents comparing GLiNER2 and LangExtract on salary extraction, if you want numbers.
+
+Sources:
+- Data Extraction via Semantic Regular Expression Synthesis (arXiv) · PDF at UT Austin · OOPSLA 2023 page
+- GLiNER2 (ACL Anthology, EMNLP 2025 demos) · arXiv 2507.18546 · GitHub README
+- LangExtract on GitHub · Google Developers blog announcement
+
+
+ Here's what's new in 2026. Most of these are recent preprints or vendor releases, and I only read abstracts or snippets, not the full papers. Treat the benchmark numbers as claims until checked.
+
+1. Small schema-driven models: much better than last year
+
+- GLiNER2.5 (Fastino, Aug 2026). It now predicts where a value starts and ends directly, instead of scoring every possible span. Three Apache-2.0 sizes, from 74M to 0.3B parameters, with a 4,096-word input window. It's a drop-in way to ask for "salary / income / take-home" by label on CPU, with no regex. (blog, origin story)
+- GLiNER2.5-Decide (Sep 2026). A 340M model that extracts spans and relations and also enforces rules across related outputs, e.g. "the amount must belong to the salary field, not the bonus". It runs on CPU (~167 ms reported) and supports LoRA fine-tuning. The benchmark results are the vendor's own. (Fastino)
+- NuExtract 3 (NuMind, 2026). A 4B open-weight vision-language model: you give it a JSON template and a document (text or image) and get JSON back. It also does OCR and was trained with reinforcement learning for extraction reasoning, which you can switch on or off. NuMind says it beats 9B Qwen, measured on their own ~600-document benchmark. (release)
+
+2. Use the LLM once to write rules, then run the rules: the newest direction
+
+This is the closest thing to your "natural-language regex" idea.
+- Scout (arXiv 2608.08261). It samples a few representative documents, and an agent writes a set of extraction rules from them. Scout keeps the cheapest subset of rules that preserves accuracy. On unseen documents a small model checks whether the rule output looks right and falls back to the full rule set when it doesn't. (paper)
+- RuleChef (arXiv 2607.01293). It turns what an LLM knows about a task into rules that people can edit. I only saw its references, not the method. (paper)
+- Background: Evaporate (2023) found that LLM-written extraction code alone was much less accurate than running the LLM on each document. That gap is what Scout's verify-and-fall-back step addresses.
+
+3. Benchmarks that show where things actually stand
+
+- ExtractBench Pro (Nov 2026). Coding agents (Claude Code with Opus 5.5, Codex with GPT-6 Astra) beat specialised extraction APIs, but cost more per page. No system extracts more than 61% of documents with zero errors. So you still need validation. (arXiv 2611.33791)
+- VAREX (CVPR 2026 workshop). Below about 4B parameters, schema-conformant structured output collapses to near zero. A small extractor that writes free-form JSON is risky, while span models like GLiNER don't have that failure. (paper)
+- ExtractBench (2607.29677) and ExStrucTiny (EACL 2026, 2602.12203) both find that changing schemas and vague field definitions are still the hard part. That's exactly your "salary vs take-home" problem.
+- A text-only key-value study (2609.17538) reports Qwen2.5-7B at 0.97 value F1 on CORD, a receipt dataset, against Gemma-2B at 0.63. Model size matters a lot below about 7B.
+
+4. Related papers worth knowing
+
+- LentEx (Amazon, 2609.04511) handles values that are implied rather than written, e.g. working out an annual figure from a monthly one. It fine-tunes on synthetic data.
+- ZOES (2506.04458, revised Jan 2026) discovers attribute-value structure without any predefined schema, and needs no training.
+- DE-NER (2608.00538) improves zero-shot NER by having the LLM refine its own predictions through a dialogue with itself. So far it's only tested on standard NER sets.
+
+What I'd take from this
+
+The 2026 consensus is a split pipeline. Recognising meaning is the model's job, exact values come from rules or a span model, and every output gets verified:
+
+1. Cheap path: GLiNER2.5 or -Decide with labels like "salary / income / take-home", or rules written once by an LLM, Scout-style.
+2. Normalise and validate with deterministic code: currency, period, ranges, and a check that the value exists in the source.
+3. Fallback: NuExtract 3 or a frontier LLM, used only on the documents that fail step 2.
+
+GLiNER2.5 and Scout fit best for what you described: changing keywords, different currencies, and no wish to keep editing regex. I'm happy to set up a small comparison on your sample documents: GLiNER2.5 vs NuExtract 3 vs LLM-written rules, measuring accuracy and cost per document.
+

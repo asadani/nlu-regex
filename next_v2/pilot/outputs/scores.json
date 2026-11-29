@@ -1,0 +1,82 @@
+{
+  "gliner": {
+    "parameters": 193581591,
+    "counts": {
+      "present": 150,
+      "value_correct": 136,
+      "duplicate_present": 100,
+      "duplicate_correct_value": 98,
+      "native_correct": 47,
+      "first_correct": 49,
+      "gained": 22,
+      "lost": 24,
+      "absent": 30,
+      "absent_fp": 29
+    },
+    "exact_span_counts": {
+      "employer": {
+        "tp": 68,
+        "fp": 109,
+        "fn": 2
+      },
+      "recruiter": {
+        "tp": 72,
+        "fp": 88,
+        "fn": 8
+      }
+    },
+    "span_f1": {
+      "employer": 0.5506072874493927,
+      "recruiter": 0.6
+    },
+    "macro_span_f1": 0.5753036437246963,
+    "pairs_by_role": {
+      "employer": 26,
+      "recruiter": 26
+    },
+    "both_roles_correct_on_both_letters": 24,
+    "median_seconds": 0.03977627100175596,
+    "matched_duplicate_queries": 79,
+    "matched_correct_citations": 42
+  },
+  "calon": {
+    "parameters": 601123074,
+    "counts": {
+      "present": 150,
+      "value_correct": 114,
+      "duplicate_present": 100,
+      "duplicate_correct_value": 81,
+      "native_correct": 81,
+      "first_correct": 41,
+      "gained": 40,
+      "lost": 0,
+      "absent": 30,
+      "absent_fp": 14
+    },
+    "exact_span_counts": {
+      "employer": {
+        "tp": 67,
+        "fp": 104,
+        "fn": 3
+      },
+      "recruiter": {
+        "tp": 49,
+        "fp": 15,
+        "fn": 31
+      }
+    },
+    "span_f1": {
+      "employer": 0.5560165975103735,
+      "recruiter": 0.6805555555555556
+    },
+    "macro_span_f1": 0.6182860765329645,
+    "pairs_by_role": {
+      "employer": 26,
+      "recruiter": 14
+    },
+    "both_roles_correct_on_both_letters": 12,
+    "median_seconds": 0.11501793749994249,
+    "matched_duplicate_queries": 79,
+    "matched_correct_citations": 79
+  }
+}

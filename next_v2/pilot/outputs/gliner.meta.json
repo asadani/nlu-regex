@@ -1,0 +1,22 @@
+{
+  "checkpoint": "fastino/gliner2.5-base-v1",
+  "revision": "07d99c0ba5d15cb3b24e0a236fa99bdd4ef87a5c",
+  "fields": {
+    "employer": "The organisation that will employ the candidate under this offer of appointment.",
+    "recruiter": "The external recruitment agency that sourced or placed the candidate for this appointment."
+  },
+  "device": "cpu",
+  "threads": 4,
+  "parameters": 193581591,
+  "load_seconds": 8.789373709005304,
+  "dataset_sha256": "e9d739175af1f47e23cd36722e231aa4ec0fe77ce4adb25c1543da9bcfc7bbd2",
+  "documents": 90,
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "packages": {
+    "torch": "2.15.0",
+    "transformers": "5.24.1",
+    "gliner2": "2.2.0",
+    "calon": "0.1.0",
+    "huggingface-hub": "2.5.0"
+  }
+}

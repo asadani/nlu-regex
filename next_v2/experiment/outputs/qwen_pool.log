@@ -1,0 +1,8 @@
+employer {'explicit': {'body': 10, 'list': 4}, 'implicit': {}}
+recruitment_agency {'explicit': {'body': 10, 'list': 4}, 'implicit': {'body': 10}}
+hiring_manager {'explicit': {'body': 10, 'list': 2}, 'implicit': {'body': 10}}
+acceptance_deadline {'explicit': {'body': 10, 'list': 4}, 'implicit': {'body': 10}}
+document_deadline {'explicit': {'body': 10, 'list': 4}, 'implicit': {'body': 10}}
+joining_bonus {'explicit': {'body': 10, 'list': 4}, 'implicit': {'body': 10}}
+relocation_allowance {'explicit': {'body': 10, 'list': 2}, 'implicit': {'body': 10}}
+fillers 20 written pools/g2_raw.json

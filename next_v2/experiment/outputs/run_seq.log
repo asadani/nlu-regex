@@ -1,0 +1,24 @@
+gliner_named_test: 96 docs x 7 slots cached
+typed_test: 96 docs x 1 slots cached
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   0%|          | 1/310 [00:00<01:45,  2.92it/s]Loading weights:  96%|█████████▌| 297/310 [00:00<00:00, 870.10it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 652.43it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: Qwen/Qwen3-0.6B
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  with torch.autocast("cuda", dtype=torch.bfloat16):
+calon_named_test: 96 docs x 7 slots cached
+gliner_named_dev: 90 docs x 7 slots cached
+typed_dev: 90 docs x 1 slots cached
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   0%|          | 1/310 [00:00<00:45,  6.86it/s]Loading weights:  99%|█████████▊| 306/310 [00:00<00:00, 1508.82it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1256.98it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: Qwen/Qwen3-0.6B
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  with torch.autocast("cuda", dtype=torch.bfloat16):
+calon_named_dev: 90 docs x 7 slots cached

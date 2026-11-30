@@ -1,0 +1,12 @@
+gliner_named_calibration: 96 docs x 7 slots cached
+typed_calibration: 96 docs x 1 slots cached
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   0%|          | 1/310 [00:00<01:12,  4.29it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1177.28it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: Qwen/Qwen3-0.6B
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  with torch.autocast("cuda", dtype=torch.bfloat16):
+calon_named_calibration: 96 docs x 7 slots cached

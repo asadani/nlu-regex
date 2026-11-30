@@ -1,0 +1,11 @@
+{
+  "scorer": "nli-base",
+  "proposer": "typed",
+  "k": 3,
+  "split": "calibration",
+  "pairs": 43421,
+  "seconds": 537.0,
+  "device": "mps",
+  "parameters": 184424451,
+  "context_chars": 200
+}

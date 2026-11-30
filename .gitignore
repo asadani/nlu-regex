@@ -2,3 +2,10 @@ __pycache__/
 *.pyc
 .DS_Store
 next_v2/pilot/outputs/*.tmp
+
+# experiment artifacts (regenerable; weights and caches are too large for git)
+next_v2/experiment/models/
+next_v2/experiment/data/cuad_raw/
+next_v2/experiment/data/cuad_*.jsonl
+next_v2/experiment/outputs/*.jsonl
+next_v2/experiment/outputs/*.tmp

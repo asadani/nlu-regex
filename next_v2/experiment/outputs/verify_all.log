@@ -1,0 +1,33 @@
+== skip trained-small typed calibration
+== skip trained-unpaired typed calibration
+== skip trained-paired16k typed calibration
+== skip trained-nodate typed calibration
+== skip nli-base typed calibration
+== skip nli-base gliner_topk calibration
+== trained:models/verifier-small test --proposer typed --tag=-small
+verify_trained-small_typed_test.jsonl: 67305 pairs in 263s
+== trained:models/verifier-small-unpaired test --proposer typed --tag=-unpaired
+verify_trained-unpaired_typed_test.jsonl: 67305 pairs in 260s
+== trained:models/verifier-small-paired16k test --proposer typed --tag=-paired16k
+verify_trained-paired16k_typed_test.jsonl: 67305 pairs in 252s
+== trained:models/verifier-small-nodate test --proposer typed --tag=-nodate
+verify_trained-nodate_typed_test.jsonl: 67305 pairs in 273s
+== nli-base test --proposer typed
+verify_nli-base_typed_test.jsonl: 67305 pairs in 595s
+== nli-base test --proposer gliner_topk
+verify_nli-base_gliner_topk_test.jsonl: 28156 pairs in 261s
+== trained:models/verifier-small dev --proposer typed --tag=-small
+verify_trained-small_typed_dev.jsonl: 7266 pairs in 20s
+== trained:models/verifier-small-unpaired dev --proposer typed --tag=-unpaired
+verify_trained-unpaired_typed_dev.jsonl: 7266 pairs in 20s
+== trained:models/verifier-small-paired16k dev --proposer typed --tag=-paired16k
+verify_trained-paired16k_typed_dev.jsonl: 7266 pairs in 20s
+== trained:models/verifier-small-nodate dev --proposer typed --tag=-nodate
+verify_trained-nodate_typed_dev.jsonl: 7266 pairs in 20s
+== nli-base dev --proposer typed
+verify_nli-base_typed_dev.jsonl: 7266 pairs in 41s
+== nli-base dev --proposer gliner_topk
+verify_nli-base_gliner_topk_dev.jsonl: 4810 pairs in 28s
+== decide calibration --proposer gliner_topk
+[transformers] You are using a model of type `gliner2` to instantiate a model of type `extractor`. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+[transformers] You are using a model of type `gliner2` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.

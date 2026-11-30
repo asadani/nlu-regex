@@ -4,6 +4,8 @@
 
 The release must work for fields described in the caller's own words, not only for organisations. Within offer letters it covers at least four entity types with natural look-alikes: organisations (employer, recruiter, parent company), people (candidate, signatory, hiring manager), dates (offer date, start date, acceptance deadline) and amounts (base salary, joining bonus, annual CTC). Every field is evaluated with several independently written descriptions, and the operating point is chosen on the weakest description, not the best one. [Plan review](plan_review.md)
 
+**Status 2026-11-30.** Milestones A–C have been run with a synthetic blind test, plus a CUAD check on real contracts. Results: [experiment/REPORT.md](experiment/REPORT.md). No configuration meets the B criteria on independent data. A per-schema trained verifier is the best candidate inside its training distribution, and it does not transfer to unseen fields, unseen writing styles or contracts. Human-written blind letters (A) are still needed.
+
 The five research priorities are approved. The milestones and operating targets below are proposals. The first usable release depends on role selection and text grounding. Owner binding, document arithmetic, and Indian invoices each earn their place through a separate experiment. [Approved ranking](README.md) · [Review](review.md)
 
 ## Starting point

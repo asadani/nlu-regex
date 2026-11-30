@@ -1,0 +1,24 @@
+examples 16245 (positive 3647); closest train/eval description pair j=0.67: 'bonus for accepting and joining' ~ 'joining bonus'
+[transformers] You passed `num_labels=2` which is incompatible to the `id2label` map of length `3`.
+W1129 18:16:11.918000 20532 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/106 [00:00<?, ?it/s]Loading weights: 100%|██████████| 106/106 [00:00<00:00, 7212.90it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/anuj/.cache/huggingface/hub/models--cross-encoder--nli-deberta-v3-small/snapshots/fa2804872c3b4bd748f38c0185cc85775361e735
+Key               | Status   |                                                                                       
+------------------+----------+---------------------------------------------------------------------------------------
+classifier.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([3, 768]) vs model:torch.Size([2, 768])
+classifier.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([3]) vs model:torch.Size([2])          
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+epoch 0 step 200/2032 loss 0.4991 68s
+epoch 0 step 400/2032 loss 0.0159 135s
+epoch 0 step 600/2032 loss 0.0013 205s
+epoch 0 step 800/2032 loss 0.0003 272s
+epoch 0 step 1000/2032 loss 0.0002 341s
+epoch 1 step 1200/2032 loss 0.0004 408s
+epoch 1 step 1400/2032 loss 0.0002 473s
+epoch 1 step 1600/2032 loss 0.0003 538s
+epoch 1 step 1800/2032 loss 0.0003 605s
+epoch 1 step 2000/2032 loss 0.0002 671s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.43it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.42it/s]
+saved /Users/anuj/Projects/asadani/tools/nlu-regex/next_v2/experiment/models/verifier-small-paired16k

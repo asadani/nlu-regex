@@ -31,7 +31,7 @@ def length_buckets(n, rng):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", required=True, choices=["calibration", "blind", "confirmation"])
+    ap.add_argument("--split", required=True, choices=["calibration", "blind", "confirmation", "train", "synthetic_test"])
     ap.add_argument("--prefix", required=True, help="family ID prefix, e.g. OLB for blind")
     ap.add_argument("--families", type=int, default=32)
     ap.add_argument("--seed", type=int, default=0)

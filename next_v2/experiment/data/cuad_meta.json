@@ -1,0 +1,49 @@
+{
+  "source": "https://github.com/TheAtticusProject/cuad/raw/main/data.zip",
+  "data_zip_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+  "license": "CC BY 4.0",
+  "splits": {
+    "cuad_train": {
+      "contracts": 326,
+      "agreement_date": {
+        "present": 299,
+        "absent": 27,
+        "candidate_recall": "281/299"
+      },
+      "effective_date": {
+        "present": 253,
+        "absent": 73,
+        "candidate_recall": "209/253"
+      },
+      "candidates_per_contract_mean": 12.9
+    },
+    "cuad_cal": {
+      "contracts": 82,
+      "agreement_date": {
+        "present": 78,
+        "absent": 4,
+        "candidate_recall": "69/78"
+      },
+      "effective_date": {
+        "present": 67,
+        "absent": 15,
+        "candidate_recall": "49/67"
+      },
+      "candidates_per_contract_mean": 16.2
+    },
+    "cuad_test": {
+      "contracts": 102,
+      "agreement_date": {
+        "present": 93,
+        "absent": 9,
+        "candidate_recall": "90/93"
+      },
+      "effective_date": {
+        "present": 70,
+        "absent": 32,
+        "candidate_recall": "59/70"
+      },
+      "candidates_per_contract_mean": 12.8
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "scorer": "trained:models/verifier-small-paired16k",
+  "proposer": "typed",
+  "k": 3,
+  "split": "dev",
+  "pairs": 7266,
+  "seconds": 19.6,
+  "device": "mps",
+  "parameters": 141896450,
+  "context_chars": 200
+}

@@ -1,0 +1,39 @@
+examples 40000 (positive 9572); closest train/eval description pair j=0.67: 'bonus for accepting and joining' ~ 'joining bonus'
+[transformers] You passed `num_labels=2` which is incompatible to the `id2label` map of length `3`.
+W1129 18:27:40.520000 21526 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/106 [00:00<?, ?it/s]Loading weights: 100%|██████████| 106/106 [00:00<00:00, 8929.25it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/anuj/.cache/huggingface/hub/models--cross-encoder--nli-deberta-v3-small/snapshots/fa2804872c3b4bd748f38c0185cc85775361e735
+Key               | Status   |                                                                                       
+------------------+----------+---------------------------------------------------------------------------------------
+classifier.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([3]) vs model:torch.Size([2])          
+classifier.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([3, 768]) vs model:torch.Size([2, 768])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+epoch 0 step 200/5000 loss 0.5323 66s
+epoch 0 step 400/5000 loss 0.4685 132s
+epoch 0 step 600/5000 loss 0.0012 195s
+epoch 0 step 800/5000 loss 0.0013 258s
+epoch 0 step 1000/5000 loss 0.0001 323s
+epoch 0 step 1200/5000 loss 0.0004 386s
+epoch 0 step 1400/5000 loss 0.0003 449s
+epoch 0 step 1600/5000 loss 0.0003 510s
+epoch 0 step 1800/5000 loss 0.0002 572s
+epoch 0 step 2000/5000 loss 0.0003 634s
+epoch 0 step 2200/5000 loss 0.0001 695s
+epoch 0 step 2400/5000 loss 0.0001 754s
+epoch 1 step 2600/5000 loss 0.0002 817s
+epoch 1 step 2800/5000 loss 0.0001 881s
+epoch 1 step 3000/5000 loss 0.0000 945s
+epoch 1 step 3200/5000 loss 0.0001 1007s
+epoch 1 step 3400/5000 loss 0.0000 1073s
+epoch 1 step 3600/5000 loss 0.0003 1139s
+epoch 1 step 3800/5000 loss 0.0000 1202s
+epoch 1 step 4000/5000 loss 0.0003 1265s
+epoch 1 step 4200/5000 loss 0.0001 1330s
+epoch 1 step 4400/5000 loss 0.0001 1395s
+epoch 1 step 4600/5000 loss 0.0004 1457s
+epoch 1 step 4800/5000 loss 0.0003 1520s
+epoch 1 step 5000/5000 loss 0.0000 1583s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.73it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.72it/s]
+saved /Users/anuj/Projects/asadani/tools/nlu-regex/next_v2/experiment/models/verifier-small-nodate

@@ -1,0 +1,11 @@
+{
+  "scorer": "decide",
+  "proposer": "gliner_topk",
+  "k": 3,
+  "split": "test",
+  "pairs": 28156,
+  "seconds": 4145.0,
+  "device": "cpu",
+  "parameters": 486444053,
+  "context_chars": 200
+}

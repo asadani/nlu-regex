@@ -1,0 +1,35 @@
+{
+  "gliner": {
+    "letters": 96,
+    "p50_ms": 285,
+    "p95_ms": 928,
+    "max_ms": 952,
+    "cold_load_s": 3.8,
+    "peak_rss_mb": 2336
+  },
+  "_note": "CPU, 4 threads, batch one, slot d1, test split; peak RSS is cumulative for the process, so run each pipeline in its own process for exact memory",
+  "typed+trained": {
+    "letters": 96,
+    "p50_ms": 736,
+    "p95_ms": 3631,
+    "max_ms": 3773,
+    "cold_load_s": 3.4,
+    "peak_rss_mb": 4105
+  },
+  "hybrid": {
+    "letters": 96,
+    "p50_ms": 2052,
+    "p95_ms": 7111,
+    "max_ms": 8838,
+    "cold_load_s": 8.8,
+    "peak_rss_mb": 16978
+  },
+  "calon": {
+    "letters": 96,
+    "p50_ms": 1675,
+    "p95_ms": 5987,
+    "max_ms": 7424,
+    "cold_load_s": 4.3,
+    "peak_rss_mb": 16384
+  }
+}

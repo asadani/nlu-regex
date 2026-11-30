@@ -1,0 +1,890 @@
+{
+  "_note": "measured locally; CUAD v1 official test split (102 contracts); thresholds chosen on cuad_cal",
+  "points": {
+    "rules": {
+      "threshold": 1.0,
+      "floor_met": false
+    },
+    "gliner": {
+      "threshold": 0.53,
+      "floor_met": false
+    },
+    "nli-base": {
+      "threshold": 0.01,
+      "floor_met": false
+    },
+    "decide": {
+      "threshold": 0.45,
+      "floor_met": false
+    },
+    "trained-offer": {
+      "threshold": 0.1,
+      "floor_met": false
+    },
+    "trained-cuad": {
+      "threshold": 0.01,
+      "floor_met": false
+    }
+  },
+  "cuad_cal": {
+    "rules": {
+      "recall": 0.4827586206896552,
+      "strict_recall": 0.43448275862068964,
+      "precision": 0.6363636363636364,
+      "f1": 0.5490196078431373,
+      "absent_fp": 18,
+      "absent": 57,
+      "fp_rate": 0.3157894736842105,
+      "present": 435,
+      "correct": 210,
+      "worst_slot": "d0",
+      "worst_slot_recall": 0.4827586206896552,
+      "worst_slot_f1": 0.5490196078431373,
+      "per_field": {
+        "agreement_date": {
+          "recall": 0.6538461538461539,
+          "strict_recall": 0.5897435897435898,
+          "precision": 0.6538461538461539,
+          "f1": 0.6538461538461539,
+          "absent_fp": 12,
+          "absent": 12,
+          "fp_rate": 1.0,
+          "present": 234,
+          "correct": 153
+        },
+        "effective_date": {
+          "recall": 0.2835820895522388,
+          "strict_recall": 0.2537313432835821,
+          "precision": 0.59375,
+          "f1": 0.38383838383838387,
+          "absent_fp": 6,
+          "absent": 45,
+          "fp_rate": 0.13333333333333333,
+          "present": 201,
+          "correct": 57
+        }
+      },
+      "both_right": 45,
+      "both_n": 192
+    },
+    "gliner": {
+      "recall": 0.38850574712643676,
+      "strict_recall": 0.31724137931034485,
+      "precision": 0.3665943600867679,
+      "f1": 0.37723214285714285,
+      "absent_fp": 46,
+      "absent": 57,
+      "fp_rate": 0.8070175438596491,
+      "present": 435,
+      "correct": 169,
+      "worst_slot": "d0",
+      "worst_slot_recall": 0.3724137931034483,
+      "worst_slot_f1": 0.36486486486486486,
+      "per_field": {
+        "agreement_date": {
+          "recall": 0.34615384615384615,
+          "strict_recall": 0.3034188034188034,
+          "precision": 0.3403361344537815,
+          "f1": 0.3432203389830508,
+          "absent_fp": 10,
+          "absent": 12,
+          "fp_rate": 0.8333333333333334,
+          "present": 234,
+          "correct": 81
+        },
+        "effective_date": {
+          "recall": 0.43781094527363185,
+          "strict_recall": 0.3333333333333333,
+          "precision": 0.39461883408071746,
+          "f1": 0.4150943396226415,
+          "absent_fp": 36,
+          "absent": 45,
+          "fp_rate": 0.8,
+          "present": 201,
+          "correct": 88
+        }
+      },
+      "both_right": 18,
+      "both_n": 192
+    },
+    "nli-base": {
+      "recall": 0.47586206896551725,
+      "strict_recall": 0.4114942528735632,
+      "precision": 0.4916864608076009,
+      "f1": 0.48364485981308414,
+      "absent_fp": 44,
+      "absent": 57,
+      "fp_rate": 0.7719298245614035,
+      "present": 435,
+      "correct": 207,
+      "worst_slot": "d2",
+      "worst_slot_recall": 0.33793103448275863,
+      "worst_slot_f1": 0.362962962962963,
+      "per_field": {
+        "agreement_date": {
+          "recall": 0.5641025641025641,
+          "strict_recall": 0.49572649572649574,
+          "precision": 0.5789473684210527,
+          "f1": 0.5714285714285715,
+          "absent_fp": 12,
+          "absent": 12,
+          "fp_rate": 1.0,
+          "present": 234,
+          "correct": 132
+        },
+        "effective_date": {
+          "recall": 0.373134328358209,
+          "strict_recall": 0.31343283582089554,
+          "precision": 0.38860103626943004,
+          "f1": 0.3807106598984772,
+          "absent_fp": 32,
+          "absent": 45,
+          "fp_rate": 0.7111111111111111,
+          "present": 201,
+          "correct": 75
+        }
+      },
+      "both_right": 54,
+      "both_n": 192
+    },
+    "decide": {
+      "recall": 0.335632183908046,
+      "strict_recall": 0.27586206896551724,
+      "precision": 0.31263383297644537,
+      "f1": 0.3237250554323725,
+      "absent_fp": 54,
+      "absent": 57,
+      "fp_rate": 0.9473684210526315,
+      "present": 435,
+      "correct": 146,
+      "worst_slot": "d0",
+      "worst_slot_recall": 0.27586206896551724,
+      "worst_slot_f1": 0.26666666666666666,
+      "per_field": {
+        "agreement_date": {
+          "recall": 0.3547008547008547,
+          "strict_recall": 0.2948717948717949,
+          "precision": 0.3547008547008547,
+          "f1": 0.35470085470085466,
+          "absent_fp": 12,
+          "absent": 12,
+          "fp_rate": 1.0,
+          "present": 234,
+          "correct": 83
+        },
+        "effective_date": {
+          "recall": 0.31343283582089554,
+          "strict_recall": 0.2537313432835821,
+          "precision": 0.2703862660944206,
+          "f1": 0.2903225806451613,
+          "absent_fp": 42,
+          "absent": 45,
+          "fp_rate": 0.9333333333333333,
+          "present": 201,
+          "correct": 63
+        }
+      },
+      "both_right": 45,
+      "both_n": 192
+    },
+    "trained-offer": {
+      "recall": 0.31494252873563217,
+      "strict_recall": 0.28735632183908044,
+      "precision": 0.6682926829268293,
+      "f1": 0.428125,
+      "absent_fp": 13,
+      "absent": 57,
+      "fp_rate": 0.22807017543859648,
+      "present": 435,
+      "correct": 137,
+      "worst_slot": "d1",
+      "worst_slot_recall": 0.2896551724137931,
+      "worst_slot_f1": 0.4,
+      "per_field": {
+        "agreement_date": {
+          "recall": 0.28205128205128205,
+          "strict_recall": 0.24786324786324787,
+          "precision": 0.7096774193548387,
+          "f1": 0.40366972477064217,
+          "absent_fp": 0,
+          "absent": 12,
+          "fp_rate": 0.0,
+          "present": 234,
+          "correct": 66
+        },
+        "effective_date": {
+          "recall": 0.35323383084577115,
+          "strict_recall": 0.3333333333333333,
+          "precision": 0.6339285714285714,
+          "f1": 0.45367412140575075,
+          "absent_fp": 13,
+          "absent": 45,
+          "fp_rate": 0.28888888888888886,
+          "present": 201,
+          "correct": 71
+        }
+      },
+      "both_right": 27,
+      "both_n": 192
+    },
+    "trained-cuad": {
+      "recall": 0.6045977011494252,
+      "strict_recall": 0.5379310344827586,
+      "precision": 0.6709183673469388,
+      "f1": 0.6360338573155986,
+      "absent_fp": 30,
+      "absent": 57,
+      "fp_rate": 0.5263157894736842,
+      "present": 435,
+      "correct": 263,
+      "worst_slot": "d1",
+      "worst_slot_recall": 0.6,
+      "worst_slot_f1": 0.6330935251798562,
+      "per_field": {
+        "agreement_date": {
+          "recall": 0.6709401709401709,
+          "strict_recall": 0.594017094017094,
+          "precision": 0.7929292929292929,
+          "f1": 0.7268518518518519,
+          "absent_fp": 3,
+          "absent": 12,
+          "fp_rate": 0.25,
+          "present": 234,
+          "correct": 157
+        },
+        "effective_date": {
+          "recall": 0.527363184079602,
+          "strict_recall": 0.472636815920398,
+          "precision": 0.5463917525773195,
+          "f1": 0.5367088607594936,
+          "absent_fp": 27,
+          "absent": 45,
+          "fp_rate": 0.6,
+          "present": 201,
+          "correct": 106
+        }
+      },
+      "both_right": 85,
+      "both_n": 192
+    }
+  },
+  "cuad_test": {
+    "rules": {
+      "recall": 0.5644171779141104,
+      "strict_recall": 0.49693251533742333,
+      "precision": 0.6764705882352942,
+      "f1": 0.6153846153846153,
+      "absent_fp": 36,
+      "absent": 123,
+      "fp_rate": 0.2926829268292683,
+      "present": 489,
+      "correct": 276,
+      "worst_slot": "d0",
+      "worst_slot_recall": 0.5644171779141104,
+      "worst_slot_f1": 0.6153846153846153,
+      "per_field": {
+        "agreement_date": {
+          "recall": 0.8064516129032258,
+          "strict_recall": 0.7419354838709677,
+          "precision": 0.75,
+          "f1": 0.77720207253886,
+          "absent_fp": 24,
+          "absent": 27,
+          "fp_rate": 0.8888888888888888,
+          "present": 279,
+          "correct": 225
+        },
+        "effective_date": {
+          "recall": 0.24285714285714285,
+          "strict_recall": 0.17142857142857143,
+          "precision": 0.4722222222222222,
+          "f1": 0.32075471698113206,
+          "absent_fp": 12,
+          "absent": 96,
+          "fp_rate": 0.125,
+          "present": 210,
+          "correct": 51
+        }
+      },
+      "both_right": 30,
+      "both_n": 195,
+      "ci95": {
+        "recall": [
+          0.5059523809523809,
+          0.6258064516129033
+        ],
+        "fp_rate": [
+          0.15789473684210525,
+          0.4375
+        ],
+        "f1": [
+          0.554140127388535,
+          0.6758620689655173
+        ]
+      }
+    },
+    "gliner": {
+      "recall": 0.33537832310838445,
+      "strict_recall": 0.2556237218813906,
+      "precision": 0.29338103756708406,
+      "f1": 0.31297709923664124,
+      "absent_fp": 93,
+      "absent": 123,
+      "fp_rate": 0.7560975609756098,
+      "present": 489,
+      "correct": 164,
+      "worst_slot": "d2",
+      "worst_slot_recall": 0.31901840490797545,
+      "worst_slot_f1": 0.2937853107344633,
+      "per_field": {
+        "agreement_date": {
+          "recall": 0.2903225806451613,
+          "strict_recall": 0.24372759856630824,
+          "precision": 0.2755102040816326,
+          "f1": 0.28272251308900526,
+          "absent_fp": 21,
+          "absent": 27,
+          "fp_rate": 0.7777777777777778,
+          "present": 279,
+          "correct": 81
+        },
+        "effective_date": {
+          "recall": 0.3952380952380952,
+          "strict_recall": 0.2714285714285714,
+          "precision": 0.3132075471698113,
+          "f1": 0.34947368421052627,
+          "absent_fp": 72,
+          "absent": 96,
+          "fp_rate": 0.75,
+          "present": 210,
+          "correct": 83
+        }
+      },
+      "both_right": 13,
+      "both_n": 195,
+      "ci95": {
+        "recall": [
+          0.27253668763102723,
+          0.4053497942386831
+        ],
+        "fp_rate": [
+          0.6166666666666667,
+          0.8717948717948718
+        ],
+        "f1": [
+          0.2507068803016023,
+          0.37837837837837845
+        ]
+      }
+    },
+    "nli-base": {
+      "recall": 0.523517382413088,
+      "strict_recall": 0.44171779141104295,
+      "precision": 0.48120300751879697,
+      "f1": 0.5014691478942215,
+      "absent_fp": 82,
+      "absent": 123,
+      "fp_rate": 0.6666666666666666,
+      "present": 489,
+      "correct": 256,
+      "worst_slot": "d2",
+      "worst_slot_recall": 0.4171779141104294,
+      "worst_slot_f1": 0.4236760124610592,
+      "per_field": {
+        "agreement_date": {
+          "recall": 0.6093189964157706,
+          "strict_recall": 0.5663082437275986,
+          "precision": 0.5882352941176471,
+          "f1": 0.5985915492957747,
+          "absent_fp": 18,
+          "absent": 27,
+          "fp_rate": 0.6666666666666666,
+          "present": 279,
+          "correct": 170
+        },
+        "effective_date": {
+          "recall": 0.4095238095238095,
+          "strict_recall": 0.2761904761904762,
+          "precision": 0.35390946502057613,
+          "f1": 0.37969094922737306,
+          "absent_fp": 64,
+          "absent": 96,
+          "fp_rate": 0.6666666666666666,
+          "present": 210,
+          "correct": 86
+        }
+      },
+      "both_right": 52,
+      "both_n": 195,
+      "ci95": {
+        "recall": [
+          0.4636752136752137,
+          0.5907172995780591
+        ],
+        "fp_rate": [
+          0.5426356589147286,
+          0.7747747747747747
+        ],
+        "f1": [
+          0.44158415841584153,
+          0.5659617321248741
+        ]
+      }
+    },
+    "decide": {
+      "recall": 0.37423312883435583,
+      "strict_recall": 0.3169734151329243,
+      "precision": 0.31069609507640067,
+      "f1": 0.3395176252319109,
+      "absent_fp": 111,
+      "absent": 123,
+      "fp_rate": 0.9024390243902439,
+      "present": 489,
+      "correct": 183,
+      "worst_slot": "d1",
+      "worst_slot_recall": 0.3496932515337423,
+      "worst_slot_f1": 0.31666666666666665,
+      "per_field": {
+        "agreement_date": {
+          "recall": 0.3978494623655914,
+          "strict_recall": 0.3655913978494624,
+          "precision": 0.375,
+          "f1": 0.3860869565217391,
+          "absent_fp": 24,
+          "absent": 27,
+          "fp_rate": 0.8888888888888888,
+          "present": 279,
+          "correct": 111
+        },
+        "effective_date": {
+          "recall": 0.34285714285714286,
+          "strict_recall": 0.2523809523809524,
+          "precision": 0.24573378839590443,
+          "f1": 0.28628230616302186,
+          "absent_fp": 87,
+          "absent": 96,
+          "fp_rate": 0.90625,
+          "present": 210,
+          "correct": 72
+        }
+      },
+      "both_right": 43,
+      "both_n": 195,
+      "ci95": {
+        "recall": [
+          0.29365079365079366,
+          0.4574712643678161
+        ],
+        "fp_rate": [
+          0.7692307692307693,
+          1.0
+        ],
+        "f1": [
+          0.2659279778393352,
+          0.41366574330563255
+        ]
+      }
+    },
+    "trained-offer": {
+      "recall": 0.3333333333333333,
+      "strict_recall": 0.310838445807771,
+      "precision": 0.5620689655172414,
+      "f1": 0.4184852374839538,
+      "absent_fp": 33,
+      "absent": 123,
+      "fp_rate": 0.2682926829268293,
+      "present": 489,
+      "correct": 163,
+      "worst_slot": "d1",
+      "worst_slot_recall": 0.26993865030674846,
+      "worst_slot_f1": 0.350597609561753,
+      "per_field": {
+        "agreement_date": {
+          "recall": 0.35125448028673834,
+          "strict_recall": 0.33691756272401435,
+          "precision": 0.6758620689655173,
+          "f1": 0.46226415094339623,
+          "absent_fp": 3,
+          "absent": 27,
+          "fp_rate": 0.1111111111111111,
+          "present": 279,
+          "correct": 98
+        },
+        "effective_date": {
+          "recall": 0.30952380952380953,
+          "strict_recall": 0.2761904761904762,
+          "precision": 0.4482758620689655,
+          "f1": 0.3661971830985915,
+          "absent_fp": 30,
+          "absent": 96,
+          "fp_rate": 0.3125,
+          "present": 210,
+          "correct": 65
+        }
+      },
+      "both_right": 27,
+      "both_n": 195,
+      "ci95": {
+        "recall": [
+          0.2662473794549266,
+          0.39662447257383965
+        ],
+        "fp_rate": [
+          0.14814814814814814,
+          0.3939393939393939
+        ],
+        "f1": [
+          0.3438320209973753,
+          0.48523748395378685
+        ]
+      }
+    },
+    "trained-cuad": {
+      "recall": 0.7137014314928425,
+      "strict_recall": 0.6380368098159509,
+      "precision": 0.6560150375939849,
+      "f1": 0.6836434867776688,
+      "absent_fp": 85,
+      "absent": 123,
+      "fp_rate": 0.6910569105691057,
+      "present": 489,
+      "correct": 349,
+      "worst_slot": "d1",
+      "worst_slot_recall": 0.7116564417177914,
+      "worst_slot_f1": 0.6823529411764705,
+      "per_field": {
+        "agreement_date": {
+          "recall": 0.8028673835125448,
+          "strict_recall": 0.7491039426523297,
+          "precision": 0.8327137546468402,
+          "f1": 0.8175182481751826,
+          "absent_fp": 14,
+          "absent": 27,
+          "fp_rate": 0.5185185185185185,
+          "present": 279,
+          "correct": 224
+        },
+        "effective_date": {
+          "recall": 0.5952380952380952,
+          "strict_recall": 0.49047619047619045,
+          "precision": 0.4752851711026616,
+          "f1": 0.5285412262156448,
+          "absent_fp": 71,
+          "absent": 96,
+          "fp_rate": 0.7395833333333334,
+          "present": 210,
+          "correct": 125
+        }
+      },
+      "both_right": 103,
+      "both_n": 195,
+      "ci95": {
+        "recall": [
+          0.6369047619047619,
+          0.7844311377245509
+        ],
+        "fp_rate": [
+          0.5376344086021505,
+          0.8476190476190476
+        ],
+        "f1": [
+          0.618860510805501,
+          0.7449392712550607
+        ]
+      }
+    }
+  },
+  "fp10": {
+    "nli-base": {
+      "threshold": 0.99,
+      "cal": {
+        "recall": 0.20689655172413793,
+        "strict_recall": 0.19080459770114944,
+        "precision": 0.72,
+        "f1": 0.3214285714285714,
+        "absent_fp": 4,
+        "absent": 57,
+        "fp_rate": 0.07017543859649122,
+        "present": 435,
+        "correct": 90,
+        "worst_slot": "d1",
+        "worst_slot_recall": 0.16551724137931034,
+        "worst_slot_f1": 0.2711864406779661,
+        "per_field": {
+          "agreement_date": {
+            "recall": 0.23504273504273504,
+            "strict_recall": 0.21794871794871795,
+            "precision": 0.6790123456790124,
+            "f1": 0.3492063492063492,
+            "absent_fp": 3,
+            "absent": 12,
+            "fp_rate": 0.25,
+            "present": 234,
+            "correct": 55
+          },
+          "effective_date": {
+            "recall": 0.17412935323383086,
+            "strict_recall": 0.15920398009950248,
+            "precision": 0.7954545454545454,
+            "f1": 0.28571428571428575,
+            "absent_fp": 1,
+            "absent": 45,
+            "fp_rate": 0.022222222222222223,
+            "present": 201,
+            "correct": 35
+          }
+        },
+        "both_right": 7,
+        "both_n": 192
+      },
+      "test": {
+        "recall": 0.20245398773006135,
+        "strict_recall": 0.17995910020449898,
+        "precision": 0.6346153846153846,
+        "f1": 0.30697674418604654,
+        "absent_fp": 7,
+        "absent": 123,
+        "fp_rate": 0.056910569105691054,
+        "present": 489,
+        "correct": 99,
+        "worst_slot": "d1",
+        "worst_slot_recall": 0.15950920245398773,
+        "worst_slot_f1": 0.2549019607843137,
+        "per_field": {
+          "agreement_date": {
+            "recall": 0.24372759856630824,
+            "strict_recall": 0.24014336917562723,
+            "precision": 0.6601941747572816,
+            "f1": 0.35602094240837695,
+            "absent_fp": 1,
+            "absent": 27,
+            "fp_rate": 0.037037037037037035,
+            "present": 279,
+            "correct": 68
+          },
+          "effective_date": {
+            "recall": 0.14761904761904762,
+            "strict_recall": 0.1,
+            "precision": 0.5849056603773585,
+            "f1": 0.23574144486692014,
+            "absent_fp": 6,
+            "absent": 96,
+            "fp_rate": 0.0625,
+            "present": 210,
+            "correct": 31
+          }
+        },
+        "both_right": 8,
+        "both_n": 195,
+        "ci95": {
+          "recall": [
+            0.16348195329087048,
+            0.24603174603174602
+          ],
+          "fp_rate": [
+            0.015151515151515152,
+            0.10476190476190476
+          ],
+          "f1": [
+            0.253968253968254,
+            0.3624595469255663
+          ]
+        }
+      }
+    },
+    "decide": {
+      "threshold": 0.91,
+      "cal": {
+        "recall": 0.01839080459770115,
+        "strict_recall": 0.009195402298850575,
+        "precision": 0.1702127659574468,
+        "f1": 0.03319502074688797,
+        "absent_fp": 3,
+        "absent": 57,
+        "fp_rate": 0.05263157894736842,
+        "present": 435,
+        "correct": 8,
+        "worst_slot": "d0",
+        "worst_slot_recall": 0.0,
+        "worst_slot_f1": 0.0,
+        "per_field": {
+          "agreement_date": {
+            "recall": 0.008547008547008548,
+            "strict_recall": 0.004273504273504274,
+            "precision": 0.09090909090909091,
+            "f1": 0.015625000000000003,
+            "absent_fp": 0,
+            "absent": 12,
+            "fp_rate": 0.0,
+            "present": 234,
+            "correct": 2
+          },
+          "effective_date": {
+            "recall": 0.029850746268656716,
+            "strict_recall": 0.014925373134328358,
+            "precision": 0.24,
+            "f1": 0.05309734513274336,
+            "absent_fp": 3,
+            "absent": 45,
+            "fp_rate": 0.06666666666666667,
+            "present": 201,
+            "correct": 6
+          }
+        },
+        "both_right": 1,
+        "both_n": 192
+      },
+      "test": {
+        "recall": 0.0081799591002045,
+        "strict_recall": 0.006134969325153374,
+        "precision": 0.07692307692307693,
+        "f1": 0.01478743068391867,
+        "absent_fp": 9,
+        "absent": 123,
+        "fp_rate": 0.07317073170731707,
+        "present": 489,
+        "correct": 4,
+        "worst_slot": "d0",
+        "worst_slot_recall": 0.0,
+        "worst_slot_f1": 0.0,
+        "per_field": {
+          "agreement_date": {
+            "recall": 0.010752688172043012,
+            "strict_recall": 0.010752688172043012,
+            "precision": 0.125,
+            "f1": 0.019801980198019806,
+            "absent_fp": 1,
+            "absent": 27,
+            "fp_rate": 0.037037037037037035,
+            "present": 279,
+            "correct": 3
+          },
+          "effective_date": {
+            "recall": 0.004761904761904762,
+            "strict_recall": 0.0,
+            "precision": 0.03571428571428571,
+            "f1": 0.008403361344537816,
+            "absent_fp": 8,
+            "absent": 96,
+            "fp_rate": 0.08333333333333333,
+            "present": 210,
+            "correct": 1
+          }
+        },
+        "both_right": 0,
+        "both_n": 195,
+        "ci95": {
+          "recall": [
+            0.0,
+            0.01996007984031936
+          ],
+          "fp_rate": [
+            0.014814814814814815,
+            0.14705882352941177
+          ],
+          "f1": [
+            0.0,
+            0.036101083032490974
+          ]
+        }
+      }
+    },
+    "trained-cuad": {
+      "threshold": 0.45,
+      "cal": {
+        "recall": 0.5080459770114942,
+        "strict_recall": 0.4689655172413793,
+        "precision": 0.7921146953405018,
+        "f1": 0.6190476190476191,
+        "absent_fp": 5,
+        "absent": 57,
+        "fp_rate": 0.08771929824561403,
+        "present": 435,
+        "correct": 221,
+        "worst_slot": "d1",
+        "worst_slot_recall": 0.503448275862069,
+        "worst_slot_f1": 0.6141078838174274,
+        "per_field": {
+          "agreement_date": {
+            "recall": 0.5897435897435898,
+            "strict_recall": 0.5299145299145299,
+            "precision": 0.8117647058823529,
+            "f1": 0.6831683168316832,
+            "absent_fp": 3,
+            "absent": 12,
+            "fp_rate": 0.25,
+            "present": 234,
+            "correct": 138
+          },
+          "effective_date": {
+            "recall": 0.4129353233830846,
+            "strict_recall": 0.39800995024875624,
+            "precision": 0.7614678899082569,
+            "f1": 0.535483870967742,
+            "absent_fp": 2,
+            "absent": 45,
+            "fp_rate": 0.044444444444444446,
+            "present": 201,
+            "correct": 83
+          }
+        },
+        "both_right": 68,
+        "both_n": 192
+      },
+      "test": {
+        "recall": 0.5930470347648262,
+        "strict_recall": 0.5398773006134969,
+        "precision": 0.8192090395480226,
+        "f1": 0.6880189798339265,
+        "absent_fp": 28,
+        "absent": 123,
+        "fp_rate": 0.22764227642276422,
+        "present": 489,
+        "correct": 290,
+        "worst_slot": "d0",
+        "worst_slot_recall": 0.5766871165644172,
+        "worst_slot_f1": 0.6859205776173286,
+        "per_field": {
+          "agreement_date": {
+            "recall": 0.7132616487455197,
+            "strict_recall": 0.6594982078853047,
+            "precision": 0.9255813953488372,
+            "f1": 0.805668016194332,
+            "absent_fp": 6,
+            "absent": 27,
+            "fp_rate": 0.2222222222222222,
+            "present": 279,
+            "correct": 199
+          },
+          "effective_date": {
+            "recall": 0.43333333333333335,
+            "strict_recall": 0.38095238095238093,
+            "precision": 0.6546762589928058,
+            "f1": 0.5214899713467048,
+            "absent_fp": 22,
+            "absent": 96,
+            "fp_rate": 0.22916666666666666,
+            "present": 210,
+            "correct": 91
+          }
+        },
+        "both_right": 80,
+        "both_n": 195,
+        "ci95": {
+          "recall": [
+            0.5059523809523809,
+            0.6747967479674797
+          ],
+          "fp_rate": [
+            0.11851851851851852,
+            0.35
+          ],
+          "f1": [
+            0.6140567200986436,
+            0.7531645569620252
+          ]
+        }
+      }
+    }
+  }
+}

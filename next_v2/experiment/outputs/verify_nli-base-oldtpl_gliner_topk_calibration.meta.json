@@ -1,0 +1,11 @@
+{
+  "scorer": "nli-base",
+  "proposer": "gliner_topk",
+  "k": 3,
+  "split": "calibration",
+  "pairs": 18802,
+  "seconds": 223.1,
+  "device": "mps",
+  "parameters": 184424451,
+  "context_chars": 200
+}

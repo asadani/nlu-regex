@@ -1,0 +1,11 @@
+{
+  "scorer": "decide",
+  "proposer": "gliner_topk",
+  "k": 3,
+  "split": "calibration",
+  "pairs": 18802,
+  "seconds": 6187.7,
+  "device": "cpu",
+  "parameters": 486444053,
+  "context_chars": 200
+}

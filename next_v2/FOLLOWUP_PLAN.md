@@ -126,6 +126,8 @@ The decision-model role is the direct test of the claim "fine-tune a small verif
 
 ### P4. Make the evaluation releasable
 
+**Started 2026-11-30:** the private repo [asadani/role-contrast-bench](https://github.com/asadani/role-contrast-bench) holds the generator, validator, scorer, spec and synthetic splits. It is standard library only, and `regenerate.sh` rebuilds the splits byte-for-byte.
+
 - **Release:**
   - the contrast-set generator;
   - the scorer and manifest checks;

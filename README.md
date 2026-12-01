@@ -15,6 +15,11 @@ Full results, protocol and caveats: [next_v2/experiment/REPORT.md](next_v2/exper
 
 The controlled benchmark built for this work is released separately as [role-contrast-bench](https://github.com/asadani/role-contrast-bench).
 
+**On Hugging Face:**
+- [anujs/role-contrast-offer-letters](https://huggingface.co/datasets/anujs/role-contrast-offer-letters): the benchmark data;
+- [anujs/role-verifier-offer-small](https://huggingface.co/anujs/role-verifier-offer-small): the offer-letter verifier, Apache-2.0;
+- [anujs/role-verifier-cuad-dates](https://huggingface.co/anujs/role-verifier-cuad-dates): the CUAD date verifier, CC BY 4.0.
+
 ## Layout
 
 ```text

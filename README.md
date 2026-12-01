@@ -19,6 +19,7 @@ The controlled benchmark built for this work is released separately as [role-con
 - [anujs/role-contrast-offer-letters](https://huggingface.co/datasets/anujs/role-contrast-offer-letters): the benchmark data;
 - [anujs/role-verifier-offer-small](https://huggingface.co/anujs/role-verifier-offer-small): the offer-letter verifier, Apache-2.0;
 - [anujs/role-verifier-cuad-dates](https://huggingface.co/anujs/role-verifier-cuad-dates): the CUAD date verifier, CC BY 4.0.
+- [anujs/role-verifier-fcc-invoices](https://huggingface.co/anujs/role-verifier-fcc-invoices): the FCC invoice verifier, **CC BY-NC 4.0** (non-commercial, because it is trained on RealKIE).
 
 ## Layout
 

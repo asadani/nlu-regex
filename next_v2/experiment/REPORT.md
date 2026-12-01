@@ -14,6 +14,7 @@ Milestones A–C of [PLAN.md](../PLAN.md), plus a public-benchmark check on CUAD
 4. **Training on real in-domain data is what works on real text.** A verifier trained on CUAD's training contracts reaches 0.71 recall on the CUAD test, against 0.56 for rules and 0.34 for GLiNER. Even so, no system on CUAD keeps absent false matches near 10% at useful recall.
 5. **Latency:** no pipeline meets p95 ≤ 250 ms per letter on CPU. GLiNER reaches 928 ms p95, and typed proposer + trained verifier 3.6 s.
 6. **Grounding:** GLiNER often finds the right value at the wrong occurrence when a value repeats. The verifier scores each occurrence in context and does not make this error.
+7. **Local LLMs of 9B or less are the stronger default on new documents** (follow-up P1/P3, [below](#p1-and-p3-local-llm-baselines-and-real-invoices-2026-11-30-to-2026-12-01)). Qwen3.5 9B, asked to extract from the whole document, beats or ties the trained verifier on F1 on synthetic letters, the dev pilot, CUAD and real FCC invoices (0.871 vs 0.819). It needs no training data. The verifier keeps the lowest absent false-match rate only on the synthetic data it was trained for.
 
 **Decision for milestone B:** no configuration meets the release criteria on independent data, so nothing ships as a general "natural-language regex". A per-schema trained verifier is worth keeping for a fixed schema with in-domain training data. For an open-ended description interface, the evidence points to a larger model or per-field training, not a frozen small model.
 
@@ -189,6 +190,72 @@ All 13 fields for one description per letter, 96 test letters (120–1,449 words
 
 The plan's target is p95 ≤ 250 ms per letter.
 
+## P1 and P3: local LLM baselines and real invoices (2026-11-30 to 2026-12-01)
+
+Follow-up work from [FOLLOWUP_PLAN.md](../FOLLOWUP_PLAN.md). Full tables with bootstrap 95% CIs are in `outputs/p1_tables.md`, written by `p1_tables.py`. All results are measured locally except the hosted reference, which was run through OpenRouter on public or synthetic documents only.
+
+**Systems compared.**
+- **Local LLMs.** Following Anuj's cap, these are open models of 9B or less, run in Ollama 0.40.10 with temperature 0, seed 0 and thinking off: `qwen3.5:9b`, `qwen3.5:4b`, `ministral-3:8b` and `gemma4:e4b`.
+- **Hosted reference.** Claude Haiku 5.5 through OpenRouter, total spend $2.21.
+- **Two prompting roles** (`llm_baseline.py`), both using neutral field keys and JSON-schema output:
+  - **extract:** the model reads the whole document and the field descriptions, and returns a value with a supporting quote, or null.
+  - **decide:** the model gets the same numbered candidates the verifier sees, each with its context, and returns a candidate id or null.
+- **Documents.** CUAD and FCC prompts use the first 60k characters of each document. For FCC decide, candidates come from that same window and the context around each is 60 characters.
+- **Inputs per split.** The dev pilot (90 synthetic, agent-written letters; see `pilot/README.md`) was run only on the local models; keeping it local was a cautious choice at run time, not a data restriction. The synthetic test used all 7 descriptions; every other split used description d1.
+- **Failures.** One 231k-character FCC invoice failed in decide for Ministral (timeout) and Gemma (request rejected). It is scored as "no answer".
+
+**P3 data: RealKIE FCC invoices.** These are political-ad invoices from RealKIE (Townsend et al. 2024; Zenodo 13327077; CC BY-NC 4.0), prepared by `fcc_prep.py`. The official splits are 221 train, 75 val and 74 test. The look-alike pairs are:
+- `advertiser` ↔ `agency` (two organisations on the same invoice);
+- `gross_total` ↔ `net_amount_due` ↔ `agency_commission` (three amounts on the same invoice).
+
+A 142M verifier was trained on FCC train (51,738 pairs, `models/verifier-fcc`). Thresholds were chosen on val, and test was scored once.
+
+**FCC label audit.** Every system "found" an advertiser on most invoices labelled as having none, so I hand-checked those 6 test invoices.
+- One (`538a2870`) has no labels for any field, although it names an advertiser and an agency.
+- Each of the other five prints an unlabelled advertiser- or agency-like name, such as a bill-to line, a campaign name or a "Bill Address" entry.
+- The "audited" score drops the unlabelled invoice and does not score advertiser-absent cases (`fcc_run.AUDIT_*`).
+- The audit lowers absent false matches for every system but does not change the ranking.
+
+**Results** (F1, absent false-match rate in brackets; CIs in `outputs/p1_tables.md`):
+
+| System | Synthetic test (7 desc.) | Dev pilot (d1) | CUAD test (d1) | FCC test, audited (d1) |
+|---|---|---|---|---|
+| 142M verifier, trained in domain | 0.905 (0.080) | 0.451 (0.010) | 0.686 (0.244), fp10 point | 0.819 (0.537) |
+| qwen3.5:9b extract | **0.953** (0.185) | 0.575 (0.027) | 0.679 (0.439) | **0.871** (0.585) |
+| qwen3.5:4b extract | 0.896 (0.340) | 0.562 (0.020) | 0.673 (0.293) | 0.839 (0.683) |
+| ministral-3:8b extract | 0.903 (0.174) | 0.478 (0.015) | 0.677 (**0.171**) | 0.763 (**0.317**) |
+| gemma4:e4b extract | 0.909 (0.390) | **0.606** (0.016) | 0.617 (0.659) | 0.832 (0.439) |
+| best local decide | 0.846 (0.186), Ministral | 0.444 (0.014), Ministral | 0.606 (0.878), qwen 4B | 0.332 (0.927), qwen 9B |
+| Haiku 5.5 extract, hosted | 0.922 (0.151) | not sent | 0.752 (0.244) | 0.917 (0.293) |
+| Haiku 5.5 decide, hosted | 0.984 (0.103) | not sent | 0.735 (0.171) | 0.855 (0.512) |
+| keyword rules / GLiNER | — | — | — | 0.487 / 0.422 |
+
+On the synthetic test the verifier's worst-description recall is 0.781. The best local LLM, Qwen 9B extract, reaches 0.937.
+
+**What this shows.**
+1. **Local LLMs of 9B or less, reading the whole document, find present fields better than the per-schema verifier.**
+   - Qwen 9B extract beats the verifier on F1 on synthetic, dev and FCC, and ties on CUAD (0.679 vs 0.686).
+   - On dev, a writing style neither system was tuned on, all four local extract runs beat the verifier at the same near-zero absent rate. The verifier's advantage there was abstention, and the LLMs abstain about as well.
+2. **The verifier abstains best on the synthetic data it was trained for:** absent false matches 0.08 against 0.17–0.39. That edge does not hold on real documents. On CUAD, Ministral extract matches the verifier's best F1 with fewer absent false matches (0.171 vs 0.244). On FCC no system abstains well, the verifier included (0.54).
+3. **The decide role does not suit small LLMs.** Given the verifier's candidate list, local models rarely answer "none" (absent false matches up to 0.94). On FCC, where the organisation candidate list is long, they collapse to F1 0.11–0.33. The value of a candidate list depends on the scorer, not on the list.
+4. **A hosted model is best overall but is a reference only.** It answers a different question: private documents could not be sent to it.
+5. **Cost.**
+   - The verifier is 142M parameters on CPU, with a 0.55 GB model file, and needs labelled in-domain training data.
+   - The local LLMs need no training. Their Ollama downloads are 4.0 GB (qwen 4B), 6.0 GB (Ministral), 7.6 GB (qwen 9B) and 9.5 GB (Gemma e4b). GPU memory grows with the context window: qwen 4B uses 4.9 GB at 4k tokens, and Gemma used 19.8 GB on a long contract.
+   - **Latency, quiet machine** (`run_timing.sh`; 40 synthetic test letters, d1, one call per letter for all 13 fields, model pre-loaded on the GPU), p50 / p95 in seconds:
+
+     | System | p50 | p95 |
+     |---|---|---|
+     | 142M verifier, CPU (96 letters, `outputs/latency.json`) | 0.74 | 3.63 |
+     | gemma4:e4b extract | 3.58 | 4.30 |
+     | qwen3.5:9b extract | 8.27 | 10.38 |
+     | qwen3.5:4b extract | 9.04 | 10.24 |
+     | ministral-3:8b extract | 14.50 | 17.75 |
+
+     The verifier is 5–20× faster at the median on CPU alone, but its p95 is close to Gemma's because cost grows with the number of candidates. Qwen 4B is not faster than Qwen 9B in extract, even though both write about 600 output tokens per letter. I did not profile why. Ministral is the slowest, and in exchange it abstains best among the LLMs.
+
+**The claim narrows to this.** A small trained verifier is the cheapest local option with the best abstention on in-distribution text. For accuracy on new real documents, an off-the-shelf local 4–9B LLM in the extract role is as good or better, needs no labels, and is the stronger default. "Small fine-tune beats LLMs" is not supported at the ≤9B scale.
+
 ## What this means for the plan
 
 - **Milestone A:** done, with a synthetic blind test. Human-written blind letters (PLAN A) are still needed before any transfer claim. The dev and CUAD results show why: every number dropped on text the generators did not produce.
@@ -200,7 +267,7 @@ The plan's target is p95 ≤ 250 ms per letter.
 - **Next evidence to collect, proposed:**
   1. about 30 human-written offer-letter families, as the plan specifies;
   2. train the verifier on a mix of generators and real letters, then measure transfer on letters from a held-out author;
-  3. a larger-model reference, for example a 4B instruction model, to see whether description-following abstention is reachable at all on this test;
+  3. ~~a larger-model reference~~: done in P1. Local 4–9B LLMs in the extract role find fields better, and abstain about as well on dev and CUAD;
   4. relabel the pilot deadline convention if the pilot stays in use.
 
 ## Reproduce
@@ -227,6 +294,13 @@ $P cuad_run.py gliner cuad_cal; $P cuad_run.py gliner cuad_test; $P cuad_run.py 
 $P cuad_run.py verify <scorer> cuad_cal|cuad_test [--tag=...]; $P cuad_run.py eval
 # latency
 $P bench.py gliner; $P bench.py calon; $P bench.py hybrid; $P bench.py typed+trained
+# P3: RealKIE FCC (unzip fcc_invoices.zip from Zenodo 13327077 into data/realkie_raw/fcc/)
+$P fcc_prep.py; ./run_fcc.sh; $P fcc_run.py gliner fcc_cal; $P fcc_run.py gliner fcc_test
+$P fcc_run.py eval rules gliner trained-fcc trained-offer
+# P1: LLM baselines (Ollama models pulled locally; OpenRouter only for public/synthetic splits)
+./run_llm_local.sh; ./run_openrouter.sh; ./run_timing.sh
+$P llm_baseline.py score; $P p1_tables.py
+# live progress while runs are going: ./dashboard.sh  (http://127.0.0.1:8501)
 ```
 
 Raw predictions, score caches and metadata (including revisions, parameter counts and seconds) are in `outputs/`.

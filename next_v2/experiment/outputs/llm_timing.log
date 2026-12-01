@@ -1,0 +1,41 @@
+llm_ollama-qwen3.5-4b-timing_extract_test.jsonl: 40 calls to make (0 cached)
+  10/40 last 8.7s
+  20/40 last 8.8s
+  30/40 last 10.1s
+  40/40 last 6.3s
+llm_ollama-qwen3.5-4b-timing_decide_test.jsonl: 40 calls to make (0 cached)
+  10/40 last 3.5s
+  20/40 last 3.1s
+  30/40 last 3.5s
+  40/40 last 3.0s
+llm_ollama-qwen3.5-9b-timing_extract_test.jsonl: 40 calls to make (0 cached)
+  10/40 last 7.9s
+  20/40 last 7.7s
+  30/40 last 9.3s
+  40/40 last 7.6s
+llm_ollama-qwen3.5-9b-timing_decide_test.jsonl: 40 calls to make (0 cached)
+  10/40 last 4.7s
+  20/40 last 4.4s
+  30/40 last 4.8s
+  40/40 last 3.9s
+llm_ollama-ministral-3-8b-timing_extract_test.jsonl: 40 calls to make (0 cached)
+  10/40 last 13.7s
+  20/40 last 13.0s
+  30/40 last 16.7s
+  40/40 last 13.2s
+llm_ollama-ministral-3-8b-timing_decide_test.jsonl: 40 calls to make (0 cached)
+  10/40 last 7.5s
+  20/40 last 6.4s
+  30/40 last 7.3s
+  40/40 last 5.7s
+llm_ollama-gemma4-e4b-timing_extract_test.jsonl: 40 calls to make (0 cached)
+  10/40 last 3.6s
+  20/40 last 3.5s
+  30/40 last 3.6s
+  40/40 last 2.9s
+llm_ollama-gemma4-e4b-timing_decide_test.jsonl: 40 calls to make (0 cached)
+  10/40 last 2.2s
+  20/40 last 1.7s
+  30/40 last 1.8s
+  40/40 last 1.5s
+TIMING DONE

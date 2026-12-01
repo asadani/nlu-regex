@@ -9,3 +9,7 @@ next_v2/experiment/data/cuad_raw/
 next_v2/experiment/data/cuad_*.jsonl
 next_v2/experiment/outputs/*.jsonl
 next_v2/experiment/outputs/*.tmp
+next_v2/experiment/data/realkie_raw/
+# RealKIE FCC derived data is CC BY-NC 4.0; rebuild with fcc_prep.py instead of redistributing
+next_v2/experiment/data/fcc_*.jsonl
+next_v2/experiment/outputs/dashboard.log

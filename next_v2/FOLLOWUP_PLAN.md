@@ -161,3 +161,29 @@ The decision-model role is the direct test of the claim "fine-tune a small verif
 - TensorZero distillation (vendor): https://www.tensorzero.com/blog/distillation-programmatic-data-curation-smarter-llms-5-30x-cheaper-inference/
 - Ertas AI (vendor): https://www.ertas.ai/blog/fine-tuned-slm-vs-gpt4-enterprise
 - EDGAR offer-letter example: https://www.sec.gov/Archives/edgar/data/800240/000119312512083271/d268330dex1035.htm
+
+## Amendment 2026-11-30: model-size cap for the comparison
+
+- **Anuj's decision:** the LLMs that the 142M verifier is compared against must run locally and be **at most 9B parameters**. Haiku was the wrong opponent for the claim, which is about local, private extraction on a laptop.
+- **Local candidates (Ollama):**
+  - `qwen3.5:9b`;
+  - `qwen3.5:4b`;
+  - `ministral-3:8b`;
+  - `gemma4:e4b` (Gemma 4 "effective 4B"; replaced `granite4:7b-a1b` at Anuj's request).
+- **Haiku 5.5:** its results (already paid, $2.22) are kept as a labelled hosted reference, not as the comparison.
+- **Scope per model:** the synthetic test with all 7 descriptions; CUAD, FCC and dev with d1 only.
+
+## Outcome 2026-12-01: P1 and P3 done (measured locally; details in experiment/REPORT.md)
+
+- **The missing large-model comparison from section 2 is now measured.**
+  - In the extract role, local LLMs of 9B or less beat or tie the per-schema 142M verifier on F1 on every split. Qwen3.5 9B: synthetic 0.953 vs 0.905, dev 0.575 vs 0.451, CUAD 0.679 vs 0.686, FCC 0.871 vs 0.819.
+  - The verifier keeps the lowest absent false-match rate only on synthetic text (0.08). On CUAD, Ministral 8B matches its F1 with fewer absent false matches.
+- **The decision-model role answers the direct claim.**
+  - With identical candidates, small LLMs decide worse than the trained verifier, because they rarely answer "none".
+  - So "fine-tune a small verifier instead of a small LLM picking candidates" holds.
+  - "Instead of an LLM" in general does not: the same LLMs reading the whole document win.
+- **Revised claim for section 2:** a fine-tuned 142M verifier is the cheapest local option and abstains best on stable, in-distribution input, but it needs labels. A local 4–9B LLM in the extract role is the better default for new documents. The vendor "small fine-tune beats LLMs" claims are not reproduced at the ≤9B scale.
+- **P3:** RealKIE FCC is used (CC BY-NC 4.0, non-commercial). A hand audit found label gaps for `advertiser`-absent invoices, and an audited score is reported next to the raw score.
+- **Still open:**
+  - P2 waits for Anuj to confirm human review of real letters.
+  - P4 (release), my recommendation: present the benchmark, not the verifier, as the contribution.

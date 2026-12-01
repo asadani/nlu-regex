@@ -1,0 +1,46 @@
+examples 51738 positive 4604
+[transformers] You passed `num_labels=2` which is incompatible to the `id2label` map of length `3`.
+W1130 14:58:50.457000 32159 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/106 [00:00<?, ?it/s]Loading weights: 100%|██████████| 106/106 [00:00<00:00, 6677.12it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: ~/.cache/huggingface/hub/models--cross-encoder--nli-deberta-v3-small/snapshots/fa2804872c3b4bd748f38c0185cc85775361e735
+Key               | Status   |                                                                                       
+------------------+----------+---------------------------------------------------------------------------------------
+classifier.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([3, 768]) vs model:torch.Size([2, 768])
+classifier.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([3]) vs model:torch.Size([2])          
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+epoch 0 step 200/6468 loss 0.1981 4469s
+epoch 0 step 400/6468 loss 0.1535 5176s
+epoch 0 step 600/6468 loss 0.2136 5291s
+epoch 0 step 800/6468 loss 0.0037 5409s
+epoch 0 step 1000/6468 loss 0.4863 5525s
+epoch 0 step 1200/6468 loss 0.0698 5648s
+epoch 0 step 1400/6468 loss 0.2653 5772s
+epoch 0 step 1600/6468 loss 0.2531 5902s
+epoch 0 step 1800/6468 loss 0.6559 6073s
+epoch 0 step 2000/6468 loss 0.0056 6253s
+epoch 0 step 2200/6468 loss 0.0173 6463s
+epoch 0 step 2400/6468 loss 0.0294 6641s
+epoch 0 step 2600/6468 loss 0.3872 6854s
+epoch 0 step 2800/6468 loss 0.0103 7071s
+epoch 0 step 3000/6468 loss 0.0058 7296s
+epoch 0 step 3200/6468 loss 0.0877 7570s
+epoch 1 step 3400/6468 loss 0.0050 7777s
+epoch 1 step 3600/6468 loss 0.0006 8105s
+epoch 1 step 3800/6468 loss 0.0009 8311s
+epoch 1 step 4000/6468 loss 0.1891 8572s
+epoch 1 step 4200/6468 loss 0.0008 8829s
+epoch 1 step 4400/6468 loss 0.0475 8974s
+epoch 1 step 4600/6468 loss 0.0027 9117s
+epoch 1 step 4800/6468 loss 0.0912 9258s
+epoch 1 step 5000/6468 loss 0.3510 9401s
+epoch 1 step 5200/6468 loss 0.0007 9540s
+epoch 1 step 5400/6468 loss 0.2806 9691s
+epoch 1 step 5600/6468 loss 0.0005 9839s
+epoch 1 step 5800/6468 loss 0.0006 9977s
+epoch 1 step 6000/6468 loss 0.0010 10113s
+epoch 1 step 6200/6468 loss 0.0002 10250s
+epoch 1 step 6400/6468 loss 0.0002 10401s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.25it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.25it/s]
+saved <repo>/next_v2/experiment/models/verifier-fcc

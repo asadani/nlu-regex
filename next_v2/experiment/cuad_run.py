@@ -205,11 +205,11 @@ def system_preds(system, split):
     return top_preds(rows)
 
 
-def evaluate(preds, split, t, boot=0, seed=0):
+def evaluate(preds, split, t, boot=0, seed=0, slots=SLOTS):
     docs = load(split)
     outs = []
     for did, d in docs.items():
-        for slot in SLOTS:
+        for slot in slots:
             for f in FIELDS:
                 g = d["fields"][f]
                 p = preds.get((did, slot, f))
@@ -231,14 +231,14 @@ def evaluate(preds, split, t, boot=0, seed=0):
                 "fp_rate": sum(o["pred"] for o in ab) / len(ab) if ab else 0.0, "present": len(pres), "correct": tp}
 
     s = summ(outs)
-    per_slot = {sl: summ([o for o in outs if o["slot"] == sl]) for sl in SLOTS}
-    s["worst_slot"] = min(SLOTS, key=lambda sl: per_slot[sl]["recall"])
+    per_slot = {sl: summ([o for o in outs if o["slot"] == sl]) for sl in slots}
+    s["worst_slot"] = min(slots, key=lambda sl: per_slot[sl]["recall"])
     s["worst_slot_recall"] = per_slot[s["worst_slot"]]["recall"]
     s["worst_slot_f1"] = min(v["f1"] for v in per_slot.values())
     s["per_field"] = {f: summ([o for o in outs if o["field"] == f]) for f in FIELDS}
     idx = {(o["doc"], o["slot"], o["field"]): o for o in outs}
     both = [idx[(did, sl, "agreement_date")]["ok"] and idx[(did, sl, "effective_date")]["ok"]
-            for did, d in docs.items() for sl in SLOTS
+            for did, d in docs.items() for sl in slots
             if all(d["fields"][f]["status"] == "present" for f in FIELDS)]
     s["both_right"], s["both_n"] = sum(both), len(both)
     if boot:

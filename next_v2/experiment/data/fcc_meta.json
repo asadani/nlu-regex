@@ -1,0 +1,50 @@
+{
+  "source": "RealKIE fcc_invoices, Zenodo 13327077, CC BY-NC 4.0",
+  "splits": {
+    "fcc_train": {
+      "docs": 221,
+      "candidate_recall": {
+        "advertiser": "202/212",
+        "agency": "164/174",
+        "gross_total": "193/207",
+        "net_amount_due": "197/206",
+        "agency_commission": "168/173"
+      },
+      "absent": {},
+      "candidates_per_doc": {
+        "org": 312.5,
+        "money": 99.6
+      }
+    },
+    "fcc_cal": {
+      "docs": 75,
+      "candidate_recall": {
+        "advertiser": "69/72",
+        "agency": "48/55",
+        "gross_total": "63/68",
+        "net_amount_due": "60/64",
+        "agency_commission": "54/57"
+      },
+      "absent": {},
+      "candidates_per_doc": {
+        "org": 323.2,
+        "money": 103.2
+      }
+    },
+    "fcc_test": {
+      "docs": 74,
+      "candidate_recall": {
+        "advertiser": "61/68",
+        "agency": "47/52",
+        "gross_total": "65/69",
+        "net_amount_due": "67/69",
+        "agency_commission": "59/61"
+      },
+      "absent": {},
+      "candidates_per_doc": {
+        "org": 351.2,
+        "money": 98.6
+      }
+    }
+  }
+}

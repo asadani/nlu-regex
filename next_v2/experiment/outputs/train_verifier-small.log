@@ -2,7 +2,7 @@ examples 40000 (positive 9135); closest train/eval description pair j=0.67: 'bon
 [transformers] You passed `num_labels=2` which is incompatible to the `id2label` map of length `3`.
 W1129 12:56:55.542000 15403 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
 Loading weights:   0%|          | 0/106 [00:00<?, ?it/s]Loading weights: 100%|██████████| 106/106 [00:00<00:00, 23088.71it/s]
-[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/anuj/.cache/huggingface/hub/models--cross-encoder--nli-deberta-v3-small/snapshots/fa2804872c3b4bd748f38c0185cc85775361e735
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: ~/.cache/huggingface/hub/models--cross-encoder--nli-deberta-v3-small/snapshots/fa2804872c3b4bd748f38c0185cc85775361e735
 Key               | Status   |                                                                                       
 ------------------+----------+---------------------------------------------------------------------------------------
 classifier.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([3, 768]) vs model:torch.Size([2, 768])
@@ -36,4 +36,4 @@ epoch 1 step 4600/5000 loss 0.0001 1512s
 epoch 1 step 4800/5000 loss 0.0001 1577s
 epoch 1 step 5000/5000 loss 0.0001 1643s
 Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  6.33it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  6.32it/s]
-saved /Users/anuj/Projects/asadani/tools/nlu-regex/next_v2/experiment/models/verifier-small
+saved <repo>/next_v2/experiment/models/verifier-small

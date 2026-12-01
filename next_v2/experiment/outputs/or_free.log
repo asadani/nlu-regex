@@ -1,0 +1,27 @@
+llm_openrouter-google-gemma-4-31b-it-free-probe_decide_test.jsonl: 25 calls to make (0 cached)
+  error OLT-001-absent d1: <HTTPError 429: 'Too Many Requests'>
+  error OLT-002-absent d1: <HTTPError 429: 'Too Many Requests'>
+  error OLT-003-absent d1: <HTTPError 429: 'Too Many Requests'>
+  error OLT-005-absent d1: <HTTPError 429: 'Too Many Requests'>
+  error OLT-006-absent d1: <HTTPError 429: 'Too Many Requests'>
+  error OLT-007-absent d1: <HTTPError 429: 'Too Many Requests'>
+  error OLT-008-absent d1: <HTTPError 429: 'Too Many Requests'>
+  error OLT-009-absent d1: <HTTPError 429: 'Too Many Requests'>
+  10/25 last 34.8s spend $0.2474
+  error OLT-011-absent d1: <HTTPError 429: 'Too Many Requests'>
+  error OLT-012-absent d1: <HTTPError 429: 'Too Many Requests'>
+  error OLT-013-absent d1: <HTTPError 429: 'Too Many Requests'>
+  error OLT-014-absent d1: <HTTPError 429: 'Too Many Requests'>
+  error OLT-015-absent d1: <HTTPError 429: 'Too Many Requests'>
+  error OLT-016-absent d1: <HTTPError 429: 'Too Many Requests'>
+  error OLT-017-absent d1: <HTTPError 429: 'Too Many Requests'>
+  error OLT-018-absent d1: <HTTPError 429: 'Too Many Requests'>
+  error OLT-019-absent d1: <HTTPError 429: 'Too Many Requests'>
+  error OLT-020-absent d1: <HTTPError 429: 'Too Many Requests'>
+  error OLT-021-absent d1: <HTTPError 429: 'Too Many Requests'>
+  error OLT-022-absent d1: <HTTPError 429: 'Too Many Requests'>
+  error OLT-023-absent d1: <HTTPError 429: 'Too Many Requests'>
+  error OLT-024-absent d1: <HTTPError 429: 'Too Many Requests'>
+  error OLT-025-absent d1: <HTTPError 429: 'Too Many Requests'>
+  error OLT-024-absent d1: <HTTPError 429: 'Too Many Requests'>
+  error OLT-025-absent d1: <HTTPError 429: 'Too Many Requests'>

@@ -1,0 +1,12 @@
+W1130 19:54:06.520000 44387 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/106 [00:00<?, ?it/s]Loading weights: 100%|██████████| 106/106 [00:00<00:00, 12971.07it/s]
+fcc_verify_trained-fcc_fcc_cal.jsonl: 215067 pairs in 1572s (141896450 params)
+W1130 20:20:21.037000 44783 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/106 [00:00<?, ?it/s]Loading weights: 100%|██████████| 106/106 [00:00<00:00, 19109.27it/s]
+fcc_verify_trained-offer_fcc_cal.jsonl: 215067 pairs in 1555s (141896450 params)
+W1130 20:46:18.606000 45137 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/106 [00:00<?, ?it/s]Loading weights: 100%|██████████| 106/106 [00:00<00:00, 30537.55it/s]
+fcc_verify_trained-fcc_fcc_test.jsonl: 221568 pairs in 1629s (141896450 params)
+W1130 21:13:29.758000 45567 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/106 [00:00<?, ?it/s]Loading weights: 100%|██████████| 106/106 [00:00<00:00, 39597.10it/s]
+fcc_verify_trained-offer_fcc_test.jsonl: 221568 pairs in 1608s (141896450 params)

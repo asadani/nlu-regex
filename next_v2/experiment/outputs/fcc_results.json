@@ -1,0 +1,897 @@
+{
+  "_note": "measured locally; RealKIE fcc_invoices official test (74 invoices); thresholds chosen on fcc_cal (RealKIE val)",
+  "points": {
+    "rules": {
+      "threshold": 1.0,
+      "floor_met": false
+    },
+    "gliner": {
+      "threshold": 0.79,
+      "floor_met": false
+    },
+    "trained-fcc": {
+      "threshold": 0.2,
+      "floor_met": false
+    },
+    "trained-offer": {
+      "threshold": 0.03,
+      "floor_met": false
+    }
+  },
+  "fcc_cal": {
+    "rules": {
+      "recall": 0.4208860759493671,
+      "precision": 0.5076335877862596,
+      "f1": 0.4602076124567474,
+      "absent_fp": 78,
+      "absent": 177,
+      "fp_rate": 0.4406779661016949,
+      "present": 948,
+      "correct": 399,
+      "worst_slot": "d0",
+      "worst_slot_recall": 0.4208860759493671,
+      "worst_slot_f1": 0.4602076124567474,
+      "per_field": {
+        "advertiser": {
+          "recall": 0.375,
+          "precision": 0.5625,
+          "f1": 0.45,
+          "absent_fp": 3,
+          "absent": 9,
+          "fp_rate": 0.3333333333333333,
+          "present": 216,
+          "correct": 81
+        },
+        "agency": {
+          "recall": 0.18181818181818182,
+          "precision": 0.16393442622950818,
+          "f1": 0.17241379310344826,
+          "absent_fp": 42,
+          "absent": 60,
+          "fp_rate": 0.7,
+          "present": 165,
+          "correct": 30
+        },
+        "gross_total": {
+          "recall": 0.6029411764705882,
+          "precision": 0.7884615384615384,
+          "f1": 0.6833333333333333,
+          "absent_fp": 12,
+          "absent": 21,
+          "fp_rate": 0.5714285714285714,
+          "present": 204,
+          "correct": 123
+        },
+        "net_amount_due": {
+          "recall": 0.5,
+          "precision": 0.5079365079365079,
+          "f1": 0.5039370078740157,
+          "absent_fp": 12,
+          "absent": 33,
+          "fp_rate": 0.36363636363636365,
+          "present": 192,
+          "correct": 96
+        },
+        "agency_commission": {
+          "recall": 0.40350877192982454,
+          "precision": 0.6052631578947368,
+          "f1": 0.4842105263157894,
+          "absent_fp": 9,
+          "absent": 54,
+          "fp_rate": 0.16666666666666666,
+          "present": 171,
+          "correct": 69
+        }
+      }
+    },
+    "gliner": {
+      "recall": 0.40717299578059074,
+      "precision": 0.4317673378076063,
+      "f1": 0.41910966340933764,
+      "absent_fp": 112,
+      "absent": 177,
+      "fp_rate": 0.632768361581921,
+      "present": 948,
+      "correct": 386,
+      "worst_slot": "d0",
+      "worst_slot_recall": 0.3860759493670886,
+      "worst_slot_f1": 0.40734557595993326,
+      "per_field": {
+        "advertiser": {
+          "recall": 0.2175925925925926,
+          "precision": 0.22926829268292684,
+          "f1": 0.22327790973871733,
+          "absent_fp": 8,
+          "absent": 9,
+          "fp_rate": 0.8888888888888888,
+          "present": 216,
+          "correct": 47
+        },
+        "agency": {
+          "recall": 0.18787878787878787,
+          "precision": 0.1781609195402299,
+          "f1": 0.18289085545722714,
+          "absent_fp": 47,
+          "absent": 60,
+          "fp_rate": 0.7833333333333333,
+          "present": 165,
+          "correct": 31
+        },
+        "gross_total": {
+          "recall": 0.5882352941176471,
+          "precision": 0.6282722513089005,
+          "f1": 0.6075949367088609,
+          "absent_fp": 13,
+          "absent": 21,
+          "fp_rate": 0.6190476190476191,
+          "present": 204,
+          "correct": 120
+        },
+        "net_amount_due": {
+          "recall": 0.6770833333333334,
+          "precision": 0.6701030927835051,
+          "f1": 0.6735751295336787,
+          "absent_fp": 21,
+          "absent": 33,
+          "fp_rate": 0.6363636363636364,
+          "present": 192,
+          "correct": 130
+        },
+        "agency_commission": {
+          "recall": 0.3391812865497076,
+          "precision": 0.4461538461538462,
+          "f1": 0.3853820598006644,
+          "absent_fp": 23,
+          "absent": 54,
+          "fp_rate": 0.42592592592592593,
+          "present": 171,
+          "correct": 58
+        }
+      }
+    },
+    "trained-fcc": {
+      "recall": 0.7774261603375527,
+      "precision": 0.7693110647181628,
+      "f1": 0.7733473242392445,
+      "absent_fp": 105,
+      "absent": 177,
+      "fp_rate": 0.5932203389830508,
+      "present": 948,
+      "correct": 737,
+      "worst_slot": "d2",
+      "worst_slot_recall": 0.689873417721519,
+      "worst_slot_f1": 0.7194719471947194,
+      "per_field": {
+        "advertiser": {
+          "recall": 0.8287037037037037,
+          "precision": 0.8136363636363636,
+          "f1": 0.8211009174311927,
+          "absent_fp": 6,
+          "absent": 9,
+          "fp_rate": 0.6666666666666666,
+          "present": 216,
+          "correct": 179
+        },
+        "agency": {
+          "recall": 0.8121212121212121,
+          "precision": 0.6536585365853659,
+          "f1": 0.7243243243243244,
+          "absent_fp": 54,
+          "absent": 60,
+          "fp_rate": 0.9,
+          "present": 165,
+          "correct": 134
+        },
+        "gross_total": {
+          "recall": 0.8235294117647058,
+          "precision": 0.8442211055276382,
+          "f1": 0.8337468982630273,
+          "absent_fp": 12,
+          "absent": 21,
+          "fp_rate": 0.5714285714285714,
+          "present": 204,
+          "correct": 168
+        },
+        "net_amount_due": {
+          "recall": 0.5729166666666666,
+          "precision": 0.6918238993710691,
+          "f1": 0.6267806267806267,
+          "absent_fp": 17,
+          "absent": 33,
+          "fp_rate": 0.5151515151515151,
+          "present": 192,
+          "correct": 110
+        },
+        "agency_commission": {
+          "recall": 0.8538011695906432,
+          "precision": 0.8342857142857143,
+          "f1": 0.8439306358381503,
+          "absent_fp": 16,
+          "absent": 54,
+          "fp_rate": 0.2962962962962963,
+          "present": 171,
+          "correct": 146
+        }
+      }
+    },
+    "trained-offer": {
+      "recall": 0.15822784810126583,
+      "precision": 0.26785714285714285,
+      "f1": 0.19893899204244034,
+      "absent_fp": 60,
+      "absent": 177,
+      "fp_rate": 0.3389830508474576,
+      "present": 948,
+      "correct": 150,
+      "worst_slot": "d2",
+      "worst_slot_recall": 0.056962025316455694,
+      "worst_slot_f1": 0.07468879668049792,
+      "per_field": {
+        "advertiser": {
+          "recall": 0.3101851851851852,
+          "precision": 0.335,
+          "f1": 0.32211538461538464,
+          "absent_fp": 7,
+          "absent": 9,
+          "fp_rate": 0.7777777777777778,
+          "present": 216,
+          "correct": 67
+        },
+        "agency": {
+          "recall": 0.13333333333333333,
+          "precision": 0.1286549707602339,
+          "f1": 0.13095238095238096,
+          "absent_fp": 47,
+          "absent": 60,
+          "fp_rate": 0.7833333333333333,
+          "present": 165,
+          "correct": 22
+        },
+        "gross_total": {
+          "recall": 0.17647058823529413,
+          "precision": 0.45569620253164556,
+          "f1": 0.2544169611307421,
+          "absent_fp": 0,
+          "absent": 21,
+          "fp_rate": 0.0,
+          "present": 204,
+          "correct": 36
+        },
+        "net_amount_due": {
+          "recall": 0.026041666666666668,
+          "precision": 0.08064516129032258,
+          "f1": 0.03937007874015748,
+          "absent_fp": 3,
+          "absent": 33,
+          "fp_rate": 0.09090909090909091,
+          "present": 192,
+          "correct": 5
+        },
+        "agency_commission": {
+          "recall": 0.11695906432748537,
+          "precision": 0.4166666666666667,
+          "f1": 0.18264840182648398,
+          "absent_fp": 3,
+          "absent": 54,
+          "fp_rate": 0.05555555555555555,
+          "present": 171,
+          "correct": 20
+        }
+      }
+    }
+  },
+  "fcc_test": {
+    "rules": {
+      "recall": 0.445141065830721,
+      "precision": 0.5278810408921933,
+      "f1": 0.4829931972789116,
+      "absent_fp": 63,
+      "absent": 153,
+      "fp_rate": 0.4117647058823529,
+      "present": 957,
+      "correct": 426,
+      "worst_slot": "d0",
+      "worst_slot_recall": 0.445141065830721,
+      "worst_slot_f1": 0.4829931972789116,
+      "per_field": {
+        "advertiser": {
+          "recall": 0.4117647058823529,
+          "precision": 0.5957446808510638,
+          "f1": 0.4869565217391305,
+          "absent_fp": 3,
+          "absent": 18,
+          "fp_rate": 0.16666666666666666,
+          "present": 204,
+          "correct": 84
+        },
+        "agency": {
+          "recall": 0.1346153846153846,
+          "precision": 0.11290322580645161,
+          "f1": 0.12280701754385966,
+          "absent_fp": 48,
+          "absent": 66,
+          "fp_rate": 0.7272727272727273,
+          "present": 156,
+          "correct": 21
+        },
+        "gross_total": {
+          "recall": 0.6521739130434783,
+          "precision": 0.8490566037735849,
+          "f1": 0.7377049180327868,
+          "absent_fp": 3,
+          "absent": 15,
+          "fp_rate": 0.2,
+          "present": 207,
+          "correct": 135
+        },
+        "net_amount_due": {
+          "recall": 0.5507246376811594,
+          "precision": 0.5846153846153846,
+          "f1": 0.5671641791044777,
+          "absent_fp": 6,
+          "absent": 15,
+          "fp_rate": 0.4,
+          "present": 207,
+          "correct": 114
+        },
+        "agency_commission": {
+          "recall": 0.39344262295081966,
+          "precision": 0.5714285714285714,
+          "f1": 0.4660194174757281,
+          "absent_fp": 3,
+          "absent": 39,
+          "fp_rate": 0.07692307692307693,
+          "present": 183,
+          "correct": 72
+        }
+      },
+      "ci95": {
+        "recall": [
+          0.38205980066445183,
+          0.509375
+        ],
+        "fp_rate": [
+          0.24561403508771928,
+          0.5961538461538461
+        ],
+        "f1": [
+          0.41884816753926707,
+          0.5479452054794521
+        ]
+      }
+    },
+    "gliner": {
+      "recall": 0.3887147335423197,
+      "precision": 0.4165733482642777,
+      "f1": 0.4021621621621621,
+      "absent_fp": 96,
+      "absent": 153,
+      "fp_rate": 0.6274509803921569,
+      "present": 957,
+      "correct": 372,
+      "worst_slot": "d0",
+      "worst_slot_recall": 0.3667711598746082,
+      "worst_slot_f1": 0.3817292006525286,
+      "per_field": {
+        "advertiser": {
+          "recall": 0.18627450980392157,
+          "precision": 0.18269230769230768,
+          "f1": 0.1844660194174757,
+          "absent_fp": 18,
+          "absent": 18,
+          "fp_rate": 1.0,
+          "present": 204,
+          "correct": 38
+        },
+        "agency": {
+          "recall": 0.1987179487179487,
+          "precision": 0.16145833333333334,
+          "f1": 0.17816091954022986,
+          "absent_fp": 53,
+          "absent": 66,
+          "fp_rate": 0.803030303030303,
+          "present": 156,
+          "correct": 31
+        },
+        "gross_total": {
+          "recall": 0.6183574879227053,
+          "precision": 0.7111111111111111,
+          "f1": 0.6614987080103358,
+          "absent_fp": 8,
+          "absent": 15,
+          "fp_rate": 0.5333333333333333,
+          "present": 207,
+          "correct": 128
+        },
+        "net_amount_due": {
+          "recall": 0.5845410628019324,
+          "precision": 0.6470588235294118,
+          "f1": 0.6142131979695432,
+          "absent_fp": 7,
+          "absent": 15,
+          "fp_rate": 0.4666666666666667,
+          "present": 207,
+          "correct": 121
+        },
+        "agency_commission": {
+          "recall": 0.29508196721311475,
+          "precision": 0.42857142857142855,
+          "f1": 0.3495145631067962,
+          "absent_fp": 10,
+          "absent": 39,
+          "fp_rate": 0.2564102564102564,
+          "present": 183,
+          "correct": 54
+        }
+      },
+      "ci95": {
+        "recall": [
+          0.33019853709508884,
+          0.4554140127388535
+        ],
+        "fp_rate": [
+          0.4959349593495935,
+          0.7619047619047619
+        ],
+        "f1": [
+          0.3442982456140351,
+          0.46202531645569617
+        ]
+      }
+    },
+    "trained-fcc": {
+      "recall": 0.7690700104493208,
+      "precision": 0.7755532139093783,
+      "f1": 0.7722980062959076,
+      "absent_fp": 85,
+      "absent": 153,
+      "fp_rate": 0.5555555555555556,
+      "present": 957,
+      "correct": 736,
+      "worst_slot": "d2",
+      "worst_slot_recall": 0.6551724137931034,
+      "worst_slot_f1": 0.6886326194398682,
+      "per_field": {
+        "advertiser": {
+          "recall": 0.8333333333333334,
+          "precision": 0.8133971291866029,
+          "f1": 0.8232445520581113,
+          "absent_fp": 10,
+          "absent": 18,
+          "fp_rate": 0.5555555555555556,
+          "present": 204,
+          "correct": 170
+        },
+        "agency": {
+          "recall": 0.7307692307692307,
+          "precision": 0.5428571428571428,
+          "f1": 0.6229508196721311,
+          "absent_fp": 63,
+          "absent": 66,
+          "fp_rate": 0.9545454545454546,
+          "present": 156,
+          "correct": 114
+        },
+        "gross_total": {
+          "recall": 0.8888888888888888,
+          "precision": 0.934010152284264,
+          "f1": 0.9108910891089109,
+          "absent_fp": 3,
+          "absent": 15,
+          "fp_rate": 0.2,
+          "present": 207,
+          "correct": 184
+        },
+        "net_amount_due": {
+          "recall": 0.5603864734299517,
+          "precision": 0.7204968944099379,
+          "f1": 0.6304347826086957,
+          "absent_fp": 4,
+          "absent": 15,
+          "fp_rate": 0.26666666666666666,
+          "present": 207,
+          "correct": 116
+        },
+        "agency_commission": {
+          "recall": 0.8306010928961749,
+          "precision": 0.8837209302325582,
+          "f1": 0.856338028169014,
+          "absent_fp": 5,
+          "absent": 39,
+          "fp_rate": 0.1282051282051282,
+          "present": 183,
+          "correct": 152
+        }
+      },
+      "ci95": {
+        "recall": [
+          0.7236061684460261,
+          0.8174863387978142
+        ],
+        "fp_rate": [
+          0.39344262295081966,
+          0.7298850574712644
+        ],
+        "f1": [
+          0.7308533916849015,
+          0.811116829644879
+        ]
+      }
+    },
+    "trained-offer": {
+      "recall": 0.14733542319749215,
+      "precision": 0.2635514018691589,
+      "f1": 0.18900804289544235,
+      "absent_fp": 62,
+      "absent": 153,
+      "fp_rate": 0.40522875816993464,
+      "present": 957,
+      "correct": 141,
+      "worst_slot": "d2",
+      "worst_slot_recall": 0.03761755485893417,
+      "worst_slot_f1": 0.0507399577167019,
+      "per_field": {
+        "advertiser": {
+          "recall": 0.30392156862745096,
+          "precision": 0.32124352331606215,
+          "f1": 0.31234256926952136,
+          "absent_fp": 15,
+          "absent": 18,
+          "fp_rate": 0.8333333333333334,
+          "present": 204,
+          "correct": 62
+        },
+        "agency": {
+          "recall": 0.1346153846153846,
+          "precision": 0.1337579617834395,
+          "f1": 0.134185303514377,
+          "absent_fp": 47,
+          "absent": 66,
+          "fp_rate": 0.7121212121212122,
+          "present": 156,
+          "correct": 21
+        },
+        "gross_total": {
+          "recall": 0.09178743961352658,
+          "precision": 0.2714285714285714,
+          "f1": 0.13718411552346568,
+          "absent_fp": 0,
+          "absent": 15,
+          "fp_rate": 0.0,
+          "present": 207,
+          "correct": 19
+        },
+        "net_amount_due": {
+          "recall": 0.04830917874396135,
+          "precision": 0.16393442622950818,
+          "f1": 0.07462686567164178,
+          "absent_fp": 0,
+          "absent": 15,
+          "fp_rate": 0.0,
+          "present": 207,
+          "correct": 10
+        },
+        "agency_commission": {
+          "recall": 0.15846994535519127,
+          "precision": 0.5370370370370371,
+          "f1": 0.24472573839662445,
+          "absent_fp": 0,
+          "absent": 39,
+          "fp_rate": 0.0,
+          "present": 183,
+          "correct": 29
+        }
+      },
+      "ci95": {
+        "recall": [
+          0.12025316455696203,
+          0.17827004219409281
+        ],
+        "fp_rate": [
+          0.2814814814814815,
+          0.5353535353535354
+        ],
+        "f1": [
+          0.15595075239398087,
+          0.22636484687083888
+        ]
+      }
+    }
+  },
+  "fp10": {
+    "gliner": {
+      "threshold": 0.999,
+      "cal": {
+        "recall": 0.11814345991561181,
+        "precision": 0.7368421052631579,
+        "f1": 0.20363636363636364,
+        "absent_fp": 8,
+        "absent": 177,
+        "fp_rate": 0.04519774011299435,
+        "present": 948,
+        "correct": 112,
+        "worst_slot": "d0",
+        "worst_slot_recall": 0.0949367088607595,
+        "worst_slot_f1": 0.1671309192200557,
+        "per_field": {
+          "advertiser": {
+            "recall": 0.023148148148148147,
+            "precision": 0.2631578947368421,
+            "f1": 0.0425531914893617,
+            "absent_fp": 0,
+            "absent": 9,
+            "fp_rate": 0.0,
+            "present": 216,
+            "correct": 5
+          },
+          "agency": {
+            "recall": 0.012121212121212121,
+            "precision": 0.125,
+            "f1": 0.022099447513812157,
+            "absent_fp": 5,
+            "absent": 60,
+            "fp_rate": 0.08333333333333333,
+            "present": 165,
+            "correct": 2
+          },
+          "gross_total": {
+            "recall": 0.23039215686274508,
+            "precision": 0.8867924528301887,
+            "f1": 0.3657587548638132,
+            "absent_fp": 2,
+            "absent": 21,
+            "fp_rate": 0.09523809523809523,
+            "present": 204,
+            "correct": 47
+          },
+          "net_amount_due": {
+            "recall": 0.28125,
+            "precision": 0.9473684210526315,
+            "f1": 0.43373493975903615,
+            "absent_fp": 0,
+            "absent": 33,
+            "fp_rate": 0.0,
+            "present": 192,
+            "correct": 54
+          },
+          "agency_commission": {
+            "recall": 0.023391812865497075,
+            "precision": 0.5714285714285714,
+            "f1": 0.0449438202247191,
+            "absent_fp": 1,
+            "absent": 54,
+            "fp_rate": 0.018518518518518517,
+            "present": 171,
+            "correct": 4
+          }
+        }
+      },
+      "test": {
+        "recall": 0.09090909090909091,
+        "precision": 0.8285714285714286,
+        "f1": 0.16384180790960454,
+        "absent_fp": 5,
+        "absent": 153,
+        "fp_rate": 0.032679738562091505,
+        "present": 957,
+        "correct": 87,
+        "worst_slot": "d0",
+        "worst_slot_recall": 0.06583072100313479,
+        "worst_slot_f1": 0.12138728323699421,
+        "per_field": {
+          "advertiser": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "f1": 0.0,
+            "absent_fp": 0,
+            "absent": 18,
+            "fp_rate": 0.0,
+            "present": 204,
+            "correct": 0
+          },
+          "agency": {
+            "recall": 0.019230769230769232,
+            "precision": 0.23076923076923078,
+            "f1": 0.03550295857988166,
+            "absent_fp": 5,
+            "absent": 66,
+            "fp_rate": 0.07575757575757576,
+            "present": 156,
+            "correct": 3
+          },
+          "gross_total": {
+            "recall": 0.2318840579710145,
+            "precision": 1.0,
+            "f1": 0.37647058823529417,
+            "absent_fp": 0,
+            "absent": 15,
+            "fp_rate": 0.0,
+            "present": 207,
+            "correct": 48
+          },
+          "net_amount_due": {
+            "recall": 0.17391304347826086,
+            "precision": 0.972972972972973,
+            "f1": 0.29508196721311475,
+            "absent_fp": 0,
+            "absent": 15,
+            "fp_rate": 0.0,
+            "present": 207,
+            "correct": 36
+          },
+          "agency_commission": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "f1": 0.0,
+            "absent_fp": 0,
+            "absent": 39,
+            "fp_rate": 0.0,
+            "present": 183,
+            "correct": 0
+          }
+        },
+        "ci95": {
+          "recall": [
+            0.058386411889596604,
+            0.12474437627811862
+          ],
+          "fp_rate": [
+            0.0,
+            0.09166666666666666
+          ],
+          "f1": [
+            0.10826771653543306,
+            0.22075471698113205
+          ]
+        }
+      }
+    },
+    "trained-fcc": {
+      "threshold": 0.999,
+      "cal": {
+        "recall": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "absent_fp": 0,
+        "absent": 177,
+        "fp_rate": 0.0,
+        "present": 948,
+        "correct": 0,
+        "worst_slot": "d0",
+        "worst_slot_recall": 0.0,
+        "worst_slot_f1": 0.0,
+        "per_field": {
+          "advertiser": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "f1": 0.0,
+            "absent_fp": 0,
+            "absent": 9,
+            "fp_rate": 0.0,
+            "present": 216,
+            "correct": 0
+          },
+          "agency": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "f1": 0.0,
+            "absent_fp": 0,
+            "absent": 60,
+            "fp_rate": 0.0,
+            "present": 165,
+            "correct": 0
+          },
+          "gross_total": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "f1": 0.0,
+            "absent_fp": 0,
+            "absent": 21,
+            "fp_rate": 0.0,
+            "present": 204,
+            "correct": 0
+          },
+          "net_amount_due": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "f1": 0.0,
+            "absent_fp": 0,
+            "absent": 33,
+            "fp_rate": 0.0,
+            "present": 192,
+            "correct": 0
+          },
+          "agency_commission": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "f1": 0.0,
+            "absent_fp": 0,
+            "absent": 54,
+            "fp_rate": 0.0,
+            "present": 171,
+            "correct": 0
+          }
+        }
+      },
+      "test": {
+        "recall": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "absent_fp": 0,
+        "absent": 153,
+        "fp_rate": 0.0,
+        "present": 957,
+        "correct": 0,
+        "worst_slot": "d0",
+        "worst_slot_recall": 0.0,
+        "worst_slot_f1": 0.0,
+        "per_field": {
+          "advertiser": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "f1": 0.0,
+            "absent_fp": 0,
+            "absent": 18,
+            "fp_rate": 0.0,
+            "present": 204,
+            "correct": 0
+          },
+          "agency": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "f1": 0.0,
+            "absent_fp": 0,
+            "absent": 66,
+            "fp_rate": 0.0,
+            "present": 156,
+            "correct": 0
+          },
+          "gross_total": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "f1": 0.0,
+            "absent_fp": 0,
+            "absent": 15,
+            "fp_rate": 0.0,
+            "present": 207,
+            "correct": 0
+          },
+          "net_amount_due": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "f1": 0.0,
+            "absent_fp": 0,
+            "absent": 15,
+            "fp_rate": 0.0,
+            "present": 207,
+            "correct": 0
+          },
+          "agency_commission": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "f1": 0.0,
+            "absent_fp": 0,
+            "absent": 39,
+            "fp_rate": 0.0,
+            "present": 183,
+            "correct": 0
+          }
+        },
+        "ci95": {
+          "recall": [
+            0.0,
+            0.0
+          ],
+          "fp_rate": [
+            0.0,
+            0.0
+          ],
+          "f1": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  }
+}

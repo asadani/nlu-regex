@@ -1,0 +1,50 @@
+llm_openrouter-anthropic-claude-haiku-5.5_decide_cuad_test.jsonl: 102 calls to make (0 cached)
+  10/102 last 2.2s spend $1.3110
+  20/102 last 2.6s spend $1.3137
+  30/102 last 2.3s spend $1.3180
+  40/102 last 5.2s spend $1.3234
+  50/102 last 2.1s spend $1.3272
+  60/102 last 1.5s spend $1.3316
+  70/102 last 3.7s spend $1.3350
+  80/102 last 1.5s spend $1.3424
+  90/102 last 1.6s spend $1.3494
+  100/102 last 2.9s spend $1.3511
+  102/102 last 2.6s spend $1.3524
+llm_openrouter-anthropic-claude-haiku-5.5_extract_cuad_test.jsonl: 102 calls to make (0 cached)
+  10/102 last 2.5s spend $1.3661
+  20/102 last 2.2s spend $1.3760
+  30/102 last 1.6s spend $1.3907
+  40/102 last 3.9s spend $1.4067
+  error IntegrityMediaInc_20010329_10-K405_EX-10.17_2373875_EX-10.17_Co-Branding Agreement d1: TimeoutError('The read operation timed out')
+  50/102 last 3.6s spend $1.4184
+  60/102 last 4.9s spend $1.4314
+  70/102 last 5.0s spend $1.4435
+  80/102 last 3.8s spend $1.4557
+  90/102 last 3.9s spend $1.4703
+  100/102 last 3.8s spend $1.4819
+  102/102 last 4.5s spend $1.4853
+llm_openrouter-anthropic-claude-haiku-5.5_decide_fcc_test.jsonl: 74 calls to make (0 cached)
+  error 12c9a2ef0f740736b0e9e9e0dd875991 d1: TimeoutError('The read operation timed out')
+  10/74 last 5.0s spend $1.5780
+  20/74 last 13.7s spend $1.7582
+  30/74 last 5.6s spend $1.8702
+  40/74 last 4.6s spend $1.9024
+  error 9a1f604cf1624b8787c555f141ab03cd d1: TimeoutError('The read operation timed out')
+  50/74 last 8.1s spend $1.9434
+  60/74 last 6.5s spend $2.0289
+  error e190c741184ec193929d42f559102be2 d1: TimeoutError('The read operation timed out')
+  70/74 last 7.7s spend $2.1100
+  74/74 last 6.0s spend $2.1233
+llm_openrouter-anthropic-claude-haiku-5.5_extract_fcc_test.jsonl: 74 calls to make (0 cached)
+  10/74 last 3.2s spend $2.1347
+  error 3512d92b55e61dfd52c4e2bb544a24ec d1: IncompleteRead(11 bytes read)
+  20/74 last 5.5s spend $2.1481
+  error 53a6c47c6ef1d14aaeb225f985d5938e d1: TimeoutError('The read operation timed out')
+  30/74 last 6.3s spend $2.1601
+  error 70385b062965158e735e05ff8454a906 d1: TimeoutError('The read operation timed out')
+  40/74 last 6.0s spend $2.1690
+  error a9ab7db78e8d44be1c86456f6bb11545 d1: TimeoutError('The read operation timed out')
+  50/74 last 5.6s spend $2.1798
+  60/74 last 4.5s spend $2.1914
+  70/74 last 5.1s spend $2.2010
+  74/74 last 5.3s spend $2.2053

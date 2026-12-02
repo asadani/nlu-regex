@@ -1,0 +1,21 @@
+{
+  "_note": "GLiFormer names-only run (gliformer 0.1.5 ignores $description on text fields); d1 slot for CUAD/FCC; thresholds on cal",
+  "cuad_test": {
+    "threshold": 0.82,
+    "recall": 0.26380368098159507,
+    "fp_rate": 0.8536585365853658,
+    "f1": 0.24927536231884057
+  },
+  "fcc_test": {
+    "threshold": 0.4,
+    "recall": 0.49843260188087773,
+    "fp_rate": 0.8823529411764706,
+    "f1": 0.47041420118343197
+  },
+  "fcc_test_audited": {
+    "threshold": 0.4,
+    "recall": 0.49843260188087773,
+    "fp_rate": 0.8536585365853658,
+    "f1": 0.4774774774774775
+  }
+}

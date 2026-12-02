@@ -13,3 +13,6 @@ next_v2/experiment/data/realkie_raw/
 # RealKIE FCC derived data is CC BY-NC 4.0; rebuild with fcc_prep.py instead of redistributing
 next_v2/experiment/data/fcc_*.jsonl
 next_v2/experiment/outputs/dashboard.log
+next_v2/experiment/outputs/**/*.jsonl
+next_v2/experiment/outputs/gliformer_*.log
+next_v2/experiment/outputs/gliformer_label_choice/*.log

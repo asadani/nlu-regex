@@ -1,0 +1,36 @@
+{
+  "engine": "gliformer",
+  "api": "structure() with $root schema, $type text; field label per --label; spans via decoder hook",
+  "label": "name_desc",
+  "checkpoint": "knowledgator/gliformer-0.4b-v1.5",
+  "revision": "f76390db3cc8b7c7ee990f2f67bb97384b2f90d5",
+  "kind": "synthetic",
+  "split": "dev",
+  "keys": "named",
+  "window_words": 300,
+  "cache_threshold": 0.05,
+  "slots": [
+    "d0",
+    "d1",
+    "d2",
+    "d3",
+    "d4",
+    "d5",
+    "d6"
+  ],
+  "device": "cpu",
+  "threads": 6,
+  "load_seconds": 6.29,
+  "run_seconds": 294.5,
+  "parameters": 794303702,
+  "documents": 90,
+  "dataset_sha256": "0be0a05decf3877d1704c652d37ba80aeb616c4fed8db18b9608e12f4d5462be",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "packages": {
+    "gliformer": "0.1.5",
+    "torch": "2.15.0",
+    "transformers": "5.22.2",
+    "gliner": "0.2.30",
+    "huggingface-hub": "2.5.0"
+  }
+}

@@ -195,9 +195,9 @@ def system_preds(system, split):
                 if eff:
                     out[(did, slot, "effective_date")] = {"start": eff[0][0], "end": eff[0][1], "text": eff[0][2], "score": 1.0}
         return out
-    if system == "gliner":
+    if system in ("gliner", "gliformer"):
         rows = []
-        for l in (OUT / f"cuad_gliner_{split}.jsonl").read_text().splitlines():
+        for l in (OUT / f"cuad_{system}_{split}.jsonl").read_text().splitlines():
             r = json.loads(l)
             rows += [dict(sp, doc_id=r["doc_id"], slot=r["slot"]) for sp in r["spans"]]
         return top_preds(rows)

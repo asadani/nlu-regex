@@ -1,0 +1,122 @@
+{
+  "rules": {
+    "threshold": 0.9,
+    "recall": 0.9151785714285714,
+    "fp_rate": 0.109375,
+    "f1": 0.9322419281491587,
+    "worst_slot_recall": 0.9151785714285714,
+    "worst_slot_f1": 0.9322419281491587,
+    "swap_both": 0.7421875,
+    "rule": "highest threshold with worst-description recall >= 0.9"
+  },
+  "gliner": {
+    "threshold": 0.71,
+    "recall": 0.8392857142857143,
+    "fp_rate": 0.6852678571428571,
+    "f1": 0.8208070853863907,
+    "worst_slot_recall": 0.7910714285714285,
+    "worst_slot_f1": 0.8007230004518752,
+    "swap_both": 0.48660714285714285,
+    "rule": "floor unreachable: best worst-description F1"
+  },
+  "calon": {
+    "threshold": 0.46,
+    "recall": 0.6716836734693877,
+    "fp_rate": 0.36607142857142855,
+    "f1": 0.7036344200962051,
+    "worst_slot_recall": 0.5785714285714286,
+    "worst_slot_f1": 0.627906976744186,
+    "swap_both": 0.515625,
+    "rule": "floor unreachable: best worst-description F1"
+  },
+  "hybrid": {
+    "threshold": 0.05,
+    "recall": 0.7919642857142857,
+    "fp_rate": 0.3125,
+    "f1": 0.8426981541802389,
+    "worst_slot_recall": 0.6910714285714286,
+    "worst_slot_f1": 0.7728407388916625,
+    "swap_both": 0.40625,
+    "rule": "floor unreachable: best worst-description F1"
+  },
+  "verify:verify_trained-small_typed_calibration": {
+    "threshold": 0.97,
+    "recall": 0.9520408163265306,
+    "fp_rate": 0.04241071428571429,
+    "f1": 0.9636563165709121,
+    "worst_slot_recall": 0.9044642857142857,
+    "worst_slot_f1": 0.9213278763074124,
+    "swap_both": 0.8337053571428571,
+    "rule": "highest threshold with worst-description recall >= 0.9"
+  },
+  "verify:verify_trained-unpaired_typed_calibration": {
+    "threshold": 0.01,
+    "recall": 0.9409438775510204,
+    "fp_rate": 0.09040178571428571,
+    "f1": 0.9543337645536869,
+    "worst_slot_recall": 0.8580357142857142,
+    "worst_slot_f1": 0.9139324774132193,
+    "swap_both": 0.8247767857142857,
+    "rule": "floor unreachable: best worst-description F1"
+  },
+  "verify:verify_trained-paired16k_typed_calibration": {
+    "threshold": 0.01,
+    "recall": 0.9420918367346939,
+    "fp_rate": 0.05357142857142857,
+    "f1": 0.9534628541922158,
+    "worst_slot_recall": 0.8785714285714286,
+    "worst_slot_f1": 0.9123783031988872,
+    "swap_both": 0.8370535714285714,
+    "rule": "floor unreachable: best worst-description F1"
+  },
+  "verify:verify_trained-nodate_typed_calibration": {
+    "threshold": 0.02,
+    "recall": 0.8660714285714286,
+    "fp_rate": 0.19196428571428573,
+    "f1": 0.8711270767849125,
+    "worst_slot_recall": 0.8339285714285715,
+    "worst_slot_f1": 0.8511586452762925,
+    "swap_both": 0.6953125,
+    "rule": "floor unreachable: best worst-description F1"
+  },
+  "verify:verify_nli-base_typed_calibration": {
+    "threshold": 0.01,
+    "recall": 0.386734693877551,
+    "fp_rate": 0.46651785714285715,
+    "f1": 0.4489523950544162,
+    "worst_slot_recall": 0.21696428571428572,
+    "worst_slot_f1": 0.3026151930261519,
+    "swap_both": 0.109375,
+    "rule": "floor unreachable: best worst-description F1"
+  },
+  "verify:verify_nli-base_gliner_topk_calibration": {
+    "threshold": 0.01,
+    "recall": 0.4485969387755102,
+    "fp_rate": 0.32924107142857145,
+    "f1": 0.5732681336593316,
+    "worst_slot_recall": 0.25357142857142856,
+    "worst_slot_f1": 0.37967914438502676,
+    "swap_both": 0.1796875,
+    "rule": "floor unreachable: best worst-description F1"
+  },
+  "verify:verify_decide_gliner_topk_calibration": {
+    "threshold": 0.09,
+    "recall": 0.7926020408163266,
+    "fp_rate": 0.8236607142857143,
+    "f1": 0.7602153168583314,
+    "worst_slot_recall": 0.7598214285714285,
+    "worst_slot_f1": 0.7409664780148019,
+    "swap_both": 0.4174107142857143,
+    "rule": "floor unreachable: best worst-description F1"
+  },
+  "gliformer": {
+    "threshold": 0.54,
+    "recall": 0.7339285714285714,
+    "fp_rate": 0.484375,
+    "f1": 0.7287234042553191,
+    "worst_slot_recall": 0.7339285714285714,
+    "worst_slot_f1": 0.7287234042553191,
+    "swap_both": 0.46875,
+    "rule": "floor unreachable: best worst-description F1"
+  }
+}

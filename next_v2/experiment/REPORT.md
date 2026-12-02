@@ -4,7 +4,7 @@ Milestones A–C of [PLAN.md](../PLAN.md), plus a public-benchmark check on CUAD
 
 ## Short answer
 
-1. **Small extractors used off the shelf do not abstain.** On synthetic offer letters, GLiNER2.5-base answers 66% of queries whose field is absent. CalOn answers 47%, GLiNER2.5-Decide 82%, and a frozen NLI cross-encoder 39–53%. On real CUAD contracts the rates are 76% for GLiNER, 90% for Decide and 67% for NLI. None of them meets the plan's targets: worst-description recall ≥ 0.90 and absent false matches ≤ 10%.
+1. **Small extractors used off the shelf do not abstain.** On synthetic offer letters, GLiNER2.5-base answers 66% of queries whose field is absent. CalOn answers 47%, GLiNER2.5-Decide 82%, and a frozen NLI cross-encoder 39–53%. On real CUAD contracts the rates are 76% for GLiNER, 90% for Decide and 67% for NLI. GLiFormer 0.4B v1.5 (Knowledgator, released 2026-11-20, tested 2026-12-02) answers 50% on synthetic letters, 93% on CUAD and 88% on audited FCC invoices ([below](#gliformer-04b-v15-a-newer-zero-shot-encoder-2026-12-02)). None of them meets the plan's targets: worst-description recall ≥ 0.90 and absent false matches ≤ 10%.
 2. **A small cross-encoder trained per schema is the best system found, but only inside its training distribution.** It is nli-deberta-v3-small (142M parameters) fine-tuned for 27 minutes on a laptop GPU (MPS) on synthetic contrast data. It is shown candidates from a description-free type proposer.
    - On held-out synthetic letters from a different generator, it cuts absent false matches from 0.66 (GLiNER) to 0.08 and has the best F1 (0.905).
    - It does **not** transfer to an unseen field pair. With the date pair held out, deadline recall is about 0.2.
@@ -256,6 +256,35 @@ On the synthetic test the verifier's worst-description recall is 0.781. The best
 
 **The claim narrows to this.** A small trained verifier is the cheapest local option with the best abstention on in-distribution text. For accuracy on new real documents, an off-the-shelf local 4–9B LLM in the extract role is as good or better, needs no labels, and is the stronger default. "Small fine-tune beats LLMs" is not supported at the ≤9B scale.
 
+## GLiFormer 0.4B v1.5: a newer zero-shot encoder (2026-12-02)
+
+Checked because it was released after the main runs and is pitched as one compact encoder for structured extraction. Measured locally on CPU (6 threads), with the same 300-word windows, field descriptions, calibration rule and scorers as GLiNER2.5.
+
+- **Model:** `knowledgator/gliformer-0.4b-v1.5@f76390d`, 794M parameters with task heads (434M backbone), Apache-2.0. Package `gliformer==0.1.5` in a separate venv (`~/.venvs/gliformer`; it pins its own `gliner` and `transformers`). Apple MPS fails inside the package (float64 cast), so all runs used CPU.
+- **API:** `structure()` with a `$root` schema of text fields, one call per window with every field of the document type. The public output keeps only the top value and no score, so `gliformer_run.py` records every span the structuring decoder emits (field, offsets, GLiFormer's own score) through a read-only wrapper on `StructuringDecoder._spans_to_fields`; thresholds are then swept on calibration exactly as for GLiNER.
+- **A pitfall worth stating.** In 0.1.5 a `$description` on a plain text field never reaches the model's prompt (the source keeps text fields in the historical `[FIELD] label` form). A first run that passed descriptions that way was in effect names-only: all seven descriptions gave identical spans on all 96 test letters. It is kept as an ablation in `outputs/gliformer_names_only/`. The description was then put in the field label. On calibration, `name : description` (worst-description F1 0.750) beat the description alone (0.747) and names only (0.729), so it was used for every test split.
+
+Results (thresholds frozen on calibration; 95% bootstrap CIs; synthetic over all 7 descriptions, other sets on d1 as in the P1 tables):
+
+| Test set | System | Recall | Absent FP | F1 |
+|---|---|---|---|---|
+| Synthetic test | GLiFormer, t=0.34 | 0.771 [0.74, 0.80] | 0.502 [0.45, 0.56] | 0.795 [0.77, 0.82] |
+| | GLiNER2.5-base, t=0.71 | 0.867 | 0.661 | 0.842 |
+| | 142M verifier (offer-trained) | 0.862 | 0.080 | 0.905 |
+| Dev pilot, d1 | GLiFormer | 0.383 | 0.048 | 0.362 |
+| | GLiNER2.5-base | 0.279 | 0.119 | 0.232 |
+| CUAD test, d1 | GLiFormer, t=0.49 | 0.196 | 0.927 | 0.186 |
+| | GLiNER2.5-base, t=0.53 | 0.344 | 0.756 | 0.322 |
+| FCC test audited, d1 | GLiFormer, t=0.14 | 0.577 | 0.878 | 0.547 |
+| | GLiNER2.5-base, t=0.79 | 0.401 | 0.512 | 0.422 |
+| | 142M verifier (FCC-trained) | 0.824 | 0.537 | 0.819 |
+
+Names-only ablation (same thresholds rule): synthetic F1 0.781 with absent FP 0.625, CUAD 0.249 with 0.854, FCC 0.470 with 0.882.
+
+**What it shows.** GLiFormer abstains better than GLiNER on synthetic letters (50% vs 66% absent false matches) and is the strongest off-the-shelf extractor on the dev pilot and FCC, but it still answers half of the absent-field queries on in-distribution letters and most of them on real documents. On CUAD it is worse than GLiNER. Its worst-description recall (0.689) is also lower than GLiNER's (0.846), so it is more sensitive to wording. No threshold reaches absent FP ≤ 0.10 on CUAD or FCC at useful recall (fp10 recall 0.01 and 0.09). Finding 1 stands with a newer and larger encoder. The vendor's own evaluation does not measure absent fields.
+
+**Time.** About 2.6 hours wall-clock on CPU for all test splits in two parallel jobs, plus 16 minutes per calibration run. CUAD dominates (about 8,000 windows per split across the three descriptions).
+
 ## What this means for the plan
 
 - **Milestone A:** done, with a synthetic blind test. Human-written blind letters (PLAN A) are still needed before any transfer claim. The dev and CUAD results show why: every number dropped on text the generators did not produce.
@@ -297,6 +326,11 @@ $P bench.py gliner; $P bench.py calon; $P bench.py hybrid; $P bench.py typed+tra
 # P3: RealKIE FCC (unzip fcc_invoices.zip from Zenodo 13327077 into data/realkie_raw/fcc/)
 $P fcc_prep.py; ./run_fcc.sh; $P fcc_run.py gliner fcc_cal; $P fcc_run.py gliner fcc_test
 $P fcc_run.py eval rules gliner trained-fcc trained-offer
+# GLiFormer (separate venv: python3.11 -m venv ~/.venvs/gliformer; pip install gliformer==0.1.5)
+~/.venvs/gliformer/bin/python gliformer_run.py synthetic calibration; ./run_gliformer.sh
+$P evaluate.py select --systems gliformer; $P evaluate.py score test --systems gliformer
+$P cuad_run.py eval rules gliner gliformer nli-base decide trained-offer trained-cuad
+$P fcc_run.py eval rules gliner gliformer trained-offer trained-fcc
 # P1: LLM baselines (Ollama models pulled locally; OpenRouter only for public/synthetic splits)
 ./run_llm_local.sh; ./run_openrouter.sh; ./run_timing.sh
 $P llm_baseline.py score; $P p1_tables.py

@@ -17,6 +17,8 @@ Bootstrap 95% CIs over documents (synthetic: over letter families). Synthetic te
 | qwen3.5-4b (4B) decide | local LLM | 0.595 [0.55, 0.64] | 0.566 | 0.819 [0.77, 0.86] | 0.569 [0.52, 0.61] | 250/896 | 3.7 |
 | anthropic-claude-haiku-5.5 (hosted) decide | hosted reference | 0.988 [0.98, 0.99] | 0.985 | 0.103 [0.07, 0.14] | 0.984 [0.98, 0.99] | 822/896 | 4.1 |
 | anthropic-claude-haiku-5.5 (hosted) extract | hosted reference | 0.929 [0.92, 0.94] | 0.910 | 0.151 [0.11, 0.19] | 0.922 [0.91, 0.93] | 842/896 | 4.6 |
+| GLiNER2.5-base (0.2B) t=0.71 | baseline | 0.867 [0.85, 0.89] | 0.846 | 0.661 [0.59, 0.73] | 0.842 [0.82, 0.86] | 434/896 |  |
+| GLiFormer 0.4B v1.5 (0.8B) t=0.34 | baseline | 0.771 [0.74, 0.80] | 0.689 | 0.502 [0.45, 0.56] | 0.795 [0.77, 0.82] | 386/896 |  |
 
 ## dev
 
@@ -31,6 +33,8 @@ Bootstrap 95% CIs over documents (synthetic: over letter families). Synthetic te
 | qwen3.5-9b (9B) decide | local LLM | 0.350 [0.28, 0.42] | 0.350 | 0.045 [0.03, 0.06] | 0.327 [0.26, 0.39] | 7/30 | 4.4 |
 | gemma4-e4b (4B eff.) decide | local LLM | 0.317 [0.25, 0.37] | 0.317 | 0.175 [0.15, 0.20] | 0.239 [0.19, 0.28] | 0/30 | 1.2 |
 | qwen3.5-4b (4B) decide | local LLM | 0.242 [0.17, 0.31] | 0.242 | 0.124 [0.10, 0.16] | 0.198 [0.14, 0.25] | 1/30 | 2.2 |
+| GLiFormer 0.4B v1.5 (0.8B) t=0.34 | baseline | 0.383 [0.29, 0.48] | 0.383 | 0.048 [0.04, 0.06] | 0.362 [0.27, 0.45] | 14/30 |  |
+| GLiNER2.5-base (0.2B) t=0.71 | baseline | 0.279 [0.21, 0.35] | 0.279 | 0.119 [0.10, 0.14] | 0.232 [0.18, 0.29] | 4/30 |  |
 
 ## cuad_test
 
@@ -48,6 +52,8 @@ Bootstrap 95% CIs over documents (synthetic: over letter families). Synthetic te
 | qwen3.5-9b (9B) decide | local LLM | 0.571 [0.50, 0.64] | 0.571 | 0.707 [0.55, 0.85] | 0.545 [0.48, 0.61] |  | 1.1 |
 | anthropic-claude-haiku-5.5 (hosted) extract | hosted reference | 0.736 [0.66, 0.81] | 0.736 | 0.244 [0.10, 0.39] | 0.752 [0.68, 0.81] |  | 3.3 |
 | anthropic-claude-haiku-5.5 (hosted) decide | hosted reference | 0.681 [0.61, 0.75] | 0.681 | 0.171 [0.06, 0.28] | 0.735 [0.66, 0.80] |  | 2.8 |
+| GLiNER2.5-base (0.2B) t=0.53 | baseline | 0.344 [0.28, 0.42] | 0.344 | 0.756 [0.62, 0.88] | 0.322 [0.26, 0.39] |  |  |
+| GLiFormer 0.4B v1.5 (0.8B) t=0.49 | baseline | 0.196 [0.14, 0.25] | 0.196 | 0.927 [0.85, 1.00] | 0.186 [0.13, 0.24] |  |  |
 
 ## fcc_test
 
@@ -64,6 +70,7 @@ Bootstrap 95% CIs over documents (synthetic: over letter families). Synthetic te
 | gemma4-e4b (4B eff.) decide | local LLM | 0.116 [0.08, 0.15] | 0.116 | 0.863 [0.73, 0.97] | 0.111 [0.08, 0.15] |  | 9.2 |
 | anthropic-claude-haiku-5.5 (hosted) extract | hosted reference | 0.918 [0.88, 0.95] | 0.918 | 0.412 [0.24, 0.60] | 0.904 [0.87, 0.94] |  | 5.6 |
 | anthropic-claude-haiku-5.5 (hosted) decide | hosted reference | 0.862 [0.81, 0.91] | 0.862 | 0.588 [0.42, 0.76] | 0.844 [0.80, 0.88] |  | 6.1 |
+| GLiFormer 0.4B v1.5 (0.8B) t=0.14 | baseline | 0.577 [0.51, 0.64] | 0.577 | 0.902 [0.80, 0.98] | 0.539 [0.48, 0.59] |  |  |
 | keyword rules t=1.0 | baseline | 0.445 [0.38, 0.51] | 0.445 | 0.412 [0.25, 0.60] | 0.483 [0.42, 0.55] |  |  |
 | GLiNER t=0.79 | baseline | 0.401 [0.34, 0.47] | 0.401 | 0.608 [0.46, 0.76] | 0.415 [0.35, 0.48] |  |  |
 
@@ -82,6 +89,7 @@ Bootstrap 95% CIs over documents (synthetic: over letter families). Synthetic te
 | gemma4-e4b (4B eff.) decide | local LLM | 0.116 [0.09, 0.15] | 0.116 | 0.854 [0.70, 0.98] | 0.112 [0.08, 0.15] |  | 9.2 |
 | anthropic-claude-haiku-5.5 (hosted) extract | hosted reference | 0.918 [0.88, 0.95] | 0.918 | 0.293 [0.15, 0.47] | 0.917 [0.88, 0.94] |  | 5.6 |
 | anthropic-claude-haiku-5.5 (hosted) decide | hosted reference | 0.862 [0.81, 0.91] | 0.862 | 0.512 [0.35, 0.71] | 0.855 [0.81, 0.90] |  | 6.1 |
+| GLiFormer 0.4B v1.5 (0.8B) t=0.14 | baseline | 0.577 [0.51, 0.64] | 0.577 | 0.878 [0.76, 0.97] | 0.547 [0.49, 0.60] |  |  |
 | keyword rules t=1.0 | baseline | 0.445 [0.38, 0.51] | 0.445 | 0.390 [0.25, 0.57] | 0.487 [0.42, 0.55] |  |  |
 | GLiNER t=0.79 | baseline | 0.401 [0.34, 0.47] | 0.401 | 0.512 [0.36, 0.68] | 0.422 [0.36, 0.48] |  |  |
 

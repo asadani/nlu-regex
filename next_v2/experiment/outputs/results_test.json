@@ -1,0 +1,344 @@
+{
+  "gliformer": {
+    "present": 7840,
+    "strict_correct": 6043,
+    "value_correct": 6199,
+    "absent": 896,
+    "absent_fp": 450,
+    "predictions": 7364,
+    "precision": 0.8206137968495383,
+    "recall": 0.7707908163265306,
+    "f1": 0.7949223888450407,
+    "fp_rate": 0.5022321428571429,
+    "swap_both": 386,
+    "swap_n": 896,
+    "per_slot": {
+      "d0": {
+        "recall": 0.8044642857142857,
+        "fp_rate": 0.7265625,
+        "f1": 0.78008658008658
+      },
+      "d1": {
+        "recall": 0.7776785714285714,
+        "fp_rate": 0.453125,
+        "f1": 0.8136384866884633
+      },
+      "d2": {
+        "recall": 0.7625,
+        "fp_rate": 0.5625,
+        "f1": 0.7849264705882352
+      },
+      "d3": {
+        "recall": 0.76875,
+        "fp_rate": 0.5546875,
+        "f1": 0.7987012987012988
+      },
+      "d4": {
+        "recall": 0.8107142857142857,
+        "fp_rate": 0.4375,
+        "f1": 0.8239564428312159
+      },
+      "d5": {
+        "recall": 0.6892857142857143,
+        "fp_rate": 0.390625,
+        "f1": 0.741238598175708
+      },
+      "d6": {
+        "recall": 0.7821428571428571,
+        "fp_rate": 0.390625,
+        "f1": 0.8209934395501406
+      }
+    },
+    "worst_slot": "d5",
+    "worst_slot_recall": 0.6892857142857143,
+    "worst_slot_fp_rate": 0.7265625,
+    "per_field": {
+      "employer": {
+        "recall": 0.7803571428571429,
+        "fp_rate": 0.4017857142857143,
+        "worst_slot_recall": 0.7375,
+        "worst_slot": "d0"
+      },
+      "recruitment_agency": {
+        "recall": 0.6928571428571428,
+        "fp_rate": 0.75,
+        "worst_slot_recall": 0.675,
+        "worst_slot": "d5"
+      },
+      "hiring_manager": {
+        "recall": 0.5410714285714285,
+        "fp_rate": 0.29464285714285715,
+        "worst_slot_recall": 0.3,
+        "worst_slot": "d3"
+      },
+      "signatory": {
+        "recall": 0.7660714285714286,
+        "fp_rate": 0.6875,
+        "worst_slot_recall": 0.625,
+        "worst_slot": "d4"
+      },
+      "acceptance_deadline": {
+        "recall": 0.5839285714285715,
+        "fp_rate": 0.42857142857142855,
+        "worst_slot_recall": 0.45,
+        "worst_slot": "d5"
+      },
+      "document_deadline": {
+        "recall": 0.8982142857142857,
+        "fp_rate": 0.7142857142857143,
+        "worst_slot_recall": 0.85,
+        "worst_slot": "d3"
+      },
+      "joining_bonus": {
+        "recall": 0.85,
+        "fp_rate": 0.13392857142857142,
+        "worst_slot_recall": 0.7,
+        "worst_slot": "d4"
+      },
+      "relocation_allowance": {
+        "recall": 0.8196428571428571,
+        "fp_rate": 0.6071428571428571,
+        "worst_slot_recall": 0.35,
+        "worst_slot": "d5"
+      },
+      "candidate": {
+        "recall": 0.9880952380952381,
+        "fp_rate": 0.0,
+        "worst_slot_recall": 0.9791666666666666,
+        "worst_slot": "d1"
+      },
+      "start_date": {
+        "recall": 0.9107142857142857,
+        "fp_rate": 0.0,
+        "worst_slot_recall": 0.8541666666666666,
+        "worst_slot": "d2"
+      },
+      "base_salary": {
+        "recall": 0.3273809523809524,
+        "fp_rate": 0.0,
+        "worst_slot_recall": 0.0625,
+        "worst_slot": "d5"
+      },
+      "annual_ctc": {
+        "recall": 0.8288690476190477,
+        "fp_rate": 0.0,
+        "worst_slot_recall": 0.71875,
+        "worst_slot": "d2"
+      },
+      "work_location": {
+        "recall": 0.9940476190476191,
+        "fp_rate": 0.0,
+        "worst_slot_recall": 0.96875,
+        "worst_slot": "d6"
+      }
+    },
+    "absent_fp_by_cell": {
+      "duplicate=False": "232/448",
+      "duplicate=True": "218/448",
+      "placement=body": "118/224",
+      "placement=closing": "107/224",
+      "placement=header": "121/224",
+      "placement=list_or_table": "104/224",
+      "wording=explicit": "230/448",
+      "wording=implicit": "220/448"
+    },
+    "grounding": {
+      "duplicate=False": {
+        "strict": 1672,
+        "value": 1672,
+        "n": 2240
+      },
+      "duplicate=True": {
+        "strict": 1650,
+        "value": 1806,
+        "n": 2240
+      }
+    },
+    "ci95": {
+      "recall": [
+        0.744515306122449,
+        0.7950255102040816
+      ],
+      "fp_rate": [
+        0.44754464285714285,
+        0.5569196428571429
+      ],
+      "f1": [
+        0.7708457120221828,
+        0.8174175752003153
+      ]
+    },
+    "threshold": 0.34
+  },
+  "gliner": {
+    "present": 7840,
+    "strict_correct": 6796,
+    "value_correct": 7042,
+    "absent": 896,
+    "absent_fp": 592,
+    "predictions": 8308,
+    "precision": 0.8180067404910929,
+    "recall": 0.8668367346938776,
+    "f1": 0.8417141441664603,
+    "fp_rate": 0.6607142857142857,
+    "swap_both": 434,
+    "swap_n": 896,
+    "per_slot": {
+      "d0": {
+        "recall": 0.8464285714285714,
+        "fp_rate": 0.578125,
+        "f1": 0.8352422907488987
+      },
+      "d1": {
+        "recall": 0.8803571428571428,
+        "fp_rate": 0.7265625,
+        "f1": 0.8478073946689597
+      },
+      "d2": {
+        "recall": 0.8607142857142858,
+        "fp_rate": 0.625,
+        "f1": 0.8382608695652174
+      },
+      "d3": {
+        "recall": 0.85625,
+        "fp_rate": 0.71875,
+        "f1": 0.8263679448513571
+      },
+      "d4": {
+        "recall": 0.8821428571428571,
+        "fp_rate": 0.6640625,
+        "f1": 0.8546712802768165
+      },
+      "d5": {
+        "recall": 0.8705357142857143,
+        "fp_rate": 0.6640625,
+        "f1": 0.8437905668541756
+      },
+      "d6": {
+        "recall": 0.8714285714285714,
+        "fp_rate": 0.6484375,
+        "f1": 0.8457538994800693
+      }
+    },
+    "worst_slot": "d0",
+    "worst_slot_recall": 0.8464285714285714,
+    "worst_slot_fp_rate": 0.7265625,
+    "per_field": {
+      "employer": {
+        "recall": 0.7017857142857142,
+        "fp_rate": 0.8214285714285714,
+        "worst_slot_recall": 0.6625,
+        "worst_slot": "d2"
+      },
+      "recruitment_agency": {
+        "recall": 0.7875,
+        "fp_rate": 0.6785714285714286,
+        "worst_slot_recall": 0.7125,
+        "worst_slot": "d0"
+      },
+      "hiring_manager": {
+        "recall": 0.7410714285714286,
+        "fp_rate": 0.5714285714285714,
+        "worst_slot_recall": 0.7125,
+        "worst_slot": "d0"
+      },
+      "signatory": {
+        "recall": 0.7696428571428572,
+        "fp_rate": 0.8571428571428571,
+        "worst_slot_recall": 0.6875,
+        "worst_slot": "d3"
+      },
+      "acceptance_deadline": {
+        "recall": 0.5267857142857143,
+        "fp_rate": 0.8839285714285714,
+        "worst_slot_recall": 0.4625,
+        "worst_slot": "d0"
+      },
+      "document_deadline": {
+        "recall": 0.8053571428571429,
+        "fp_rate": 0.6785714285714286,
+        "worst_slot_recall": 0.775,
+        "worst_slot": "d4"
+      },
+      "joining_bonus": {
+        "recall": 0.8857142857142857,
+        "fp_rate": 0.20535714285714285,
+        "worst_slot_recall": 0.8,
+        "worst_slot": "d0"
+      },
+      "relocation_allowance": {
+        "recall": 0.9410714285714286,
+        "fp_rate": 0.5892857142857143,
+        "worst_slot_recall": 0.9125,
+        "worst_slot": "d0"
+      },
+      "candidate": {
+        "recall": 0.9806547619047619,
+        "fp_rate": 0.0,
+        "worst_slot_recall": 0.9375,
+        "worst_slot": "d0"
+      },
+      "start_date": {
+        "recall": 1.0,
+        "fp_rate": 0.0,
+        "worst_slot_recall": 1.0,
+        "worst_slot": "d0"
+      },
+      "base_salary": {
+        "recall": 1.0,
+        "fp_rate": 0.0,
+        "worst_slot_recall": 1.0,
+        "worst_slot": "d0"
+      },
+      "annual_ctc": {
+        "recall": 1.0,
+        "fp_rate": 0.0,
+        "worst_slot_recall": 1.0,
+        "worst_slot": "d0"
+      },
+      "work_location": {
+        "recall": 1.0,
+        "fp_rate": 0.0,
+        "worst_slot_recall": 1.0,
+        "worst_slot": "d0"
+      }
+    },
+    "absent_fp_by_cell": {
+      "duplicate=False": "287/448",
+      "duplicate=True": "305/448",
+      "placement=body": "157/224",
+      "placement=closing": "157/224",
+      "placement=header": "139/224",
+      "placement=list_or_table": "139/224",
+      "wording=explicit": "287/448",
+      "wording=implicit": "305/448"
+    },
+    "grounding": {
+      "duplicate=False": {
+        "strict": 1828,
+        "value": 1828,
+        "n": 2240
+      },
+      "duplicate=True": {
+        "strict": 1621,
+        "value": 1867,
+        "n": 2240
+      }
+    },
+    "ci95": {
+      "recall": [
+        0.8482142857142857,
+        0.8855867346938775
+      ],
+      "fp_rate": [
+        0.5915178571428571,
+        0.7254464285714286
+      ],
+      "f1": [
+        0.8239890845943935,
+        0.8609738012852199
+      ]
+    },
+    "threshold": 0.71
+  }
+}

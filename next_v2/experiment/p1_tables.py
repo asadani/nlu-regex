@@ -77,6 +77,38 @@ def verifier_rows():
     return rows
 
 
+def encoder_rows():
+    """Off-the-shelf span extractors (GLiNER2.5-base, GLiFormer 0.4B v1.5) at thresholds chosen on calibration."""
+    import systems
+    rows = []
+    names = {"gliner": "GLiNER2.5-base (0.2B)", "gliformer": "GLiFormer 0.4B v1.5 (0.8B)"}
+    points = json.loads((OUT / "operating_points.json").read_text())
+    for system, label in names.items():
+        if system not in points:
+            continue
+        t = points[system]["threshold"]
+        for split, slots in (("test", offer_score.SLOTS), ("dev", ["d1"])):
+            try:
+                p = systems.at(systems.scored_preds(system, split), t)
+            except FileNotFoundError:
+                continue
+            rows.append(row(f"{label} t={t}", "baseline", split, ev(p, split, slots)))
+    cr = json.loads((OUT / "cuad_results.json").read_text())
+    fr = json.loads((OUT / "fcc_results.json").read_text())
+    for system, label in names.items():
+        if system in cr["points"]:
+            t = cr["points"][system]["threshold"]
+            rows.append(row(f"{label} t={t}", "baseline", "cuad_test",
+                            cuad_run.evaluate(cuad_run.system_preds(system, "cuad_test"), "cuad_test", t, boot=BOOT, slots=["d1"])))
+        if system == "gliformer" and system in fr["points"]:  # GLiNER's FCC rows come from verifier_rows()
+            t = fr["points"][system]["threshold"]
+            p = fcc_run.system_preds(system, "fcc_test")
+            for split in ("fcc_test", "fcc_test_audited"):
+                rows.append(row(f"{label} t={t}", "baseline", split,
+                                fcc_run.evaluate(p, "fcc_test", t, boot=BOOT, slots=["d1"], audit=split.endswith("audited"))))
+    return rows
+
+
 def llm_rows():
     rows = []
     for path in sorted(OUT.glob("llm_*.jsonl")):
@@ -120,7 +152,7 @@ def fmt_ci(r, k):
 
 
 def main():
-    rows = verifier_rows() + llm_rows()
+    rows = verifier_rows() + encoder_rows() + llm_rows()
     order = {"verifier": 0, "local LLM": 1, "hosted reference": 2, "baseline": 3}
     md = ["# P1/P3 comparison (measured locally, Apple M5 Pro 24 GB)", "",
           "Bootstrap 95% CIs over documents (synthetic: over letter families). Synthetic test uses all 7 descriptions; other splits use d1. "

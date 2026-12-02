@@ -3,6 +3,7 @@
 Systems (all take a threshold; predictions below it become "no match"):
     rules            keyword-in-clause rules over typed candidates; ignores the description
     gliner           top GLiNER span for the field
+    gliformer        top GLiFormer 0.4B v1.5 span for the field (gliformer_run.py)
     calon            top CalOn span for the field
     agree            GLiNER and CalOn return the same value; CalOn's occurrence is cited
     hybrid           GLiNER's value, accepted on CalOn's score for that value; CalOn's occurrence cited
@@ -121,7 +122,7 @@ def scored_preds(system, split):
     """All predictions at threshold 0 with their scores, for offline threshold sweeps."""
     if system == "rules":
         return rules_preds(split)
-    if system in ("gliner", "calon"):
+    if system in ("gliner", "calon", "gliformer"):
         return engine_preds(system, split, 0.0)
     if system == "hybrid":
         return hybrid_preds(split, 0.0)

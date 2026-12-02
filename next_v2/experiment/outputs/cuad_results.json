@@ -9,6 +9,10 @@
       "threshold": 0.53,
       "floor_met": false
     },
+    "gliformer": {
+      "threshold": 0.49,
+      "floor_met": false
+    },
     "nli-base": {
       "threshold": 0.01,
       "floor_met": false
@@ -105,6 +109,46 @@
         }
       },
       "both_right": 18,
+      "both_n": 192
+    },
+    "gliformer": {
+      "recall": 0.17471264367816092,
+      "strict_recall": 0.15862068965517243,
+      "precision": 0.1743119266055046,
+      "f1": 0.17451205510907003,
+      "absent_fp": 54,
+      "absent": 57,
+      "fp_rate": 0.9473684210526315,
+      "present": 435,
+      "correct": 76,
+      "worst_slot": "d1",
+      "worst_slot_recall": 0.16551724137931034,
+      "worst_slot_f1": 0.16382252559726962,
+      "per_field": {
+        "agreement_date": {
+          "recall": 0.1452991452991453,
+          "strict_recall": 0.1452991452991453,
+          "precision": 0.17525773195876287,
+          "f1": 0.15887850467289721,
+          "absent_fp": 10,
+          "absent": 12,
+          "fp_rate": 0.8333333333333334,
+          "present": 234,
+          "correct": 34
+        },
+        "effective_date": {
+          "recall": 0.208955223880597,
+          "strict_recall": 0.17412935323383086,
+          "precision": 0.17355371900826447,
+          "f1": 0.1896162528216704,
+          "absent_fp": 44,
+          "absent": 45,
+          "fp_rate": 0.9777777777777777,
+          "present": 201,
+          "correct": 42
+        }
+      },
+      "both_right": 11,
       "both_n": 192
     },
     "nli-base": {
@@ -377,6 +421,60 @@
         ]
       }
     },
+    "gliformer": {
+      "recall": 0.21267893660531698,
+      "strict_recall": 0.16155419222903886,
+      "precision": 0.19622641509433963,
+      "f1": 0.20412168792934252,
+      "absent_fp": 114,
+      "absent": 123,
+      "fp_rate": 0.926829268292683,
+      "present": 489,
+      "correct": 104,
+      "worst_slot": "d1",
+      "worst_slot_recall": 0.19631901840490798,
+      "worst_slot_f1": 0.18550724637681162,
+      "per_field": {
+        "agreement_date": {
+          "recall": 0.14336917562724014,
+          "strict_recall": 0.13620071684587814,
+          "precision": 0.1762114537444934,
+          "f1": 0.15810276679841898,
+          "absent_fp": 21,
+          "absent": 27,
+          "fp_rate": 0.7777777777777778,
+          "present": 279,
+          "correct": 40
+        },
+        "effective_date": {
+          "recall": 0.3047619047619048,
+          "strict_recall": 0.19523809523809524,
+          "precision": 0.21122112211221122,
+          "f1": 0.24951267056530216,
+          "absent_fp": 93,
+          "absent": 96,
+          "fp_rate": 0.96875,
+          "present": 210,
+          "correct": 64
+        }
+      },
+      "both_right": 6,
+      "both_n": 195,
+      "ci95": {
+        "recall": [
+          0.15432098765432098,
+          0.26535087719298245
+        ],
+        "fp_rate": [
+          0.8682170542635659,
+          0.9791666666666666
+        ],
+        "f1": [
+          0.14807502467917077,
+          0.25655976676384845
+        ]
+      }
+    },
     "nli-base": {
       "recall": 0.523517382413088,
       "strict_recall": 0.44171779141104295,
@@ -595,6 +693,103 @@
     }
   },
   "fp10": {
+    "gliformer": {
+      "threshold": 0.999,
+      "cal": {
+        "recall": 0.03218390804597701,
+        "strict_recall": 0.03218390804597701,
+        "precision": 0.4666666666666667,
+        "f1": 0.06021505376344086,
+        "absent_fp": 4,
+        "absent": 57,
+        "fp_rate": 0.07017543859649122,
+        "present": 435,
+        "correct": 14,
+        "worst_slot": "d2",
+        "worst_slot_recall": 0.020689655172413793,
+        "worst_slot_f1": 0.040268456375838924,
+        "per_field": {
+          "agreement_date": {
+            "recall": 0.017094017094017096,
+            "strict_recall": 0.017094017094017096,
+            "precision": 1.0,
+            "f1": 0.033613445378151266,
+            "absent_fp": 0,
+            "absent": 12,
+            "fp_rate": 0.0,
+            "present": 234,
+            "correct": 4
+          },
+          "effective_date": {
+            "recall": 0.04975124378109453,
+            "strict_recall": 0.04975124378109453,
+            "precision": 0.38461538461538464,
+            "f1": 0.0881057268722467,
+            "absent_fp": 4,
+            "absent": 45,
+            "fp_rate": 0.08888888888888889,
+            "present": 201,
+            "correct": 10
+          }
+        },
+        "both_right": 4,
+        "both_n": 192
+      },
+      "test": {
+        "recall": 0.0081799591002045,
+        "strict_recall": 0.0081799591002045,
+        "precision": 0.16,
+        "f1": 0.015564202334630352,
+        "absent_fp": 7,
+        "absent": 123,
+        "fp_rate": 0.056910569105691054,
+        "present": 489,
+        "correct": 4,
+        "worst_slot": "d1",
+        "worst_slot_recall": 0.006134969325153374,
+        "worst_slot_f1": 0.011428571428571427,
+        "per_field": {
+          "agreement_date": {
+            "recall": 0.0035842293906810036,
+            "strict_recall": 0.0035842293906810036,
+            "precision": 0.5,
+            "f1": 0.0071174377224199285,
+            "absent_fp": 0,
+            "absent": 27,
+            "fp_rate": 0.0,
+            "present": 279,
+            "correct": 1
+          },
+          "effective_date": {
+            "recall": 0.014285714285714285,
+            "strict_recall": 0.014285714285714285,
+            "precision": 0.13043478260869565,
+            "f1": 0.02575107296137339,
+            "absent_fp": 7,
+            "absent": 96,
+            "fp_rate": 0.07291666666666667,
+            "present": 210,
+            "correct": 3
+          }
+        },
+        "both_right": 0,
+        "both_n": 195,
+        "ci95": {
+          "recall": [
+            0.0,
+            0.0196078431372549
+          ],
+          "fp_rate": [
+            0.014492753623188406,
+            0.11627906976744186
+          ],
+          "f1": [
+            0.0,
+            0.03745318352059925
+          ]
+        }
+      }
+    },
     "nli-base": {
       "threshold": 0.99,
       "cal": {

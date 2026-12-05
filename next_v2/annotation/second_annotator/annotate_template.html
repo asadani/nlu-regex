@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offer-letter labelling</title>
+<style>
+:root {
+  --bg: #f7f7f5; --panel: #ffffff; --ink: #1d1d1b; --muted: #6b6b66; --line: #deded8;
+  --accent: #2f5fd0; --accent-ink: #ffffff; --mark: #ffe79a; --mark-active: #ffc94d;
+  --ok: #2e7d4f; --warn: #a15c00; --absent: #8a8a84;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161615; --panel: #1f1f1d; --ink: #ecece8; --muted: #a3a39c; --line: #3a3a36;
+    --accent: #7ea2ff; --accent-ink: #10131c; --mark: #5c4a12; --mark-active: #8a6a10;
+    --ok: #6cc795; --warn: #e0a24a; --absent: #8f8f88;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--panel); }
+header h1 { font-size: 15px; margin: 0 12px 0 0; }
+header .sp { flex: 1; }
+button, .btn { font: inherit; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+button:hover, .btn:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+input[type=text] { font: inherit; width: 100%; border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; background: var(--bg); color: var(--ink); }
+main { display: grid; grid-template-columns: 120px minmax(0, 1fr) 420px; height: calc(100vh - 53px); }
+nav { border-right: 1px solid var(--line); overflow-y: auto; padding: 8px; }
+nav button { display: flex; justify-content: space-between; width: 100%; margin-bottom: 4px; padding: 4px 8px; }
+nav button.cur { border-color: var(--accent); font-weight: 600; }
+nav .n { color: var(--muted); font-size: 12px; }
+nav .n.done { color: var(--ok); }
+#letter { overflow-y: auto; padding: 16px 24px; }
+#text { white-space: pre-wrap; font: 15px/1.6 Georgia, "Times New Roman", serif; max-width: 80ch; margin: 0; }
+mark { background: var(--mark); color: inherit; border-radius: 2px; }
+mark.active { background: var(--mark-active); }
+mark sup { font: 10px system-ui, sans-serif; color: var(--muted); margin-left: 1px; }
+aside { border-left: 1px solid var(--line); overflow-y: auto; padding: 8px 12px; background: var(--panel); }
+.field { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; }
+.field.focus { border-color: var(--accent); }
+.field h3 { margin: 0; font-size: 13px; display: flex; justify-content: space-between; gap: 8px; }
+.field .def { color: var(--muted); font-size: 12px; margin: 2px 0 6px; }
+.field details { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.field .val { font-size: 13px; margin-bottom: 6px; min-height: 1.4em; }
+.field .val.present { color: var(--ink); }
+.field .val.absent { color: var(--absent); font-style: italic; }
+.field .val.ambiguous { color: var(--warn); }
+.field .row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+.badge { font-size: 11px; font-weight: 500; padding: 1px 6px; border-radius: 10px; border: 1px solid var(--line); color: var(--muted); }
+.badge.present { color: var(--ok); border-color: var(--ok); }
+.badge.absent { color: var(--absent); }
+.badge.ambiguous { color: var(--warn); border-color: var(--warn); }
+#msg { color: var(--muted); font-size: 12px; }
+@media (max-width: 900px) {
+  main { grid-template-columns: 1fr; height: auto; }
+  nav { display: flex; flex-wrap: wrap; gap: 4px; border-right: 0; border-bottom: 1px solid var(--line); }
+  nav button { width: auto; }
+  aside { border-left: 0; border-top: 1px solid var(--line); }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Offer-letter labelling</h1>
+  <label>Your name or initials <input type="text" id="who" style="width:140px"></label>
+  <span id="progress"></span>
+  <span class="sp"></span>
+  <span id="msg"></span>
+  <label class="btn">Load saved file<input type="file" id="load" accept=".json" hidden></label>
+  <button class="primary" id="save">Download labels</button>
+</header>
+<main>
+  <nav id="nav"></nav>
+  <section id="letter"><pre id="text"></pre></section>
+  <aside id="fields"></aside>
+</main>
+<script>
+const DATA = /*__DATA__*/null;
+const KEY = "role-contrast-second-annotator-v1";
+let state = { annotator: "", labels: {} };
+let cur = 0, focusField = null;
+
+try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.labels) state = s; } catch (e) {}
+
+function persist() {
+  state.updated = new Date().toISOString();
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+}
+function lab(lid) { return state.labels[lid] || (state.labels[lid] = {}); }
+function nDone(lid) { const l = state.labels[lid] || {}; return DATA.fields.filter(f => l[f.name] && l[f.name].status).length; }
+function esc(s) { return s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])); }
+
+function renderNav() {
+  const nav = document.getElementById("nav");
+  nav.innerHTML = "";
+  let total = 0;
+  DATA.letters.forEach((l, i) => {
+    const d = nDone(l.id); if (d === DATA.fields.length) total++;
+    const b = document.createElement("button");
+    b.className = i === cur ? "cur" : "";
+    b.innerHTML = `<span>${l.id}</span><span class="n ${d === DATA.fields.length ? "done" : ""}">${d}/${DATA.fields.length}</span>`;
+    b.onclick = () => { cur = i; focusField = null; render(); document.getElementById("letter").scrollTop = 0; };
+    nav.appendChild(b);
+  });
+  document.getElementById("progress").textContent = `${total} of ${DATA.letters.length} letters complete`;
+}
+
+function renderText() {
+  const L = DATA.letters[cur], l = lab(L.id), text = L.text;
+  const spans = DATA.fields.map((f, i) => ({ f: f.name, i: i + 1, ...(l[f.name] || {}) }))
+    .filter(s => s.status === "present" && s.start >= 0).sort((a, b) => a.start - b.start);
+  let html = "", pos = 0;
+  for (const s of spans) {
+    if (s.start < pos) continue; // overlapping label: shown in the panel only
+    html += esc(text.slice(pos, s.start)) +
+      `<mark class="${s.f === focusField ? "active" : ""}" title="${s.f}">${esc(text.slice(s.start, s.end))}<sup>${s.i}</sup></mark>`;
+    pos = s.end;
+  }
+  document.getElementById("text").innerHTML = html + esc(text.slice(pos));
+}
+
+// character offset of (node, off) within #text, counting only the letter's own text (not the <sup> numbers)
+function offsetOf(node, off) {
+  const root = document.getElementById("text");
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentNode.nodeName === "SUP" ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  let total = 0, n;
+  if (node.nodeType !== Node.TEXT_NODE) { // selection boundary on an element: convert to the text position
+    const r = document.createRange(); r.setStart(root, 0); r.setEnd(node, off);
+    const frag = r.cloneContents(); frag.querySelectorAll("sup").forEach(s => s.remove());
+    return frag.textContent.length;
+  }
+  while ((n = w.nextNode())) { if (n === node) return total + off; total += n.length; }
+  return -1;
+}
+
+function useSelection(fname) {
+  const sel = window.getSelection(), root = document.getElementById("text");
+  if (!sel.rangeCount || sel.isCollapsed || !root.contains(sel.anchorNode) || !root.contains(sel.focusNode)) {
+    flash("First select the value in the letter, then click Use selection."); return;
+  }
+  const r = sel.getRangeAt(0);
+  let s = offsetOf(r.startContainer, r.startOffset), e = offsetOf(r.endContainer, r.endOffset);
+  const text = DATA.letters[cur].text;
+  if (s < 0 || e < 0) { flash("Could not read that selection; try selecting again."); return; }
+  while (s < e && /\s/.test(text[s])) s++;
+  while (e > s && /\s/.test(text[e - 1])) e--;
+  if (e <= s) { flash("The selection is empty."); return; }
+  const l = lab(DATA.letters[cur].id);
+  l[fname] = { ...(l[fname] || {}), status: "present", start: s, end: e, text: text.slice(s, e) };
+  sel.removeAllRanges(); focusField = fname; persist(); render();
+}
+function setStatus(fname, status) {
+  const l = lab(DATA.letters[cur].id);
+  const note = (l[fname] || {}).note || "";
+  l[fname] = status ? { status, start: -1, end: -1, text: "", note } : { note };
+  if (status === "ambiguous" && (l[fname].note || "") === "") flash("Please say in the note why it is ambiguous.");
+  persist(); render();
+}
+function setNote(fname, v) { const l = lab(DATA.letters[cur].id); l[fname] = { ...(l[fname] || {}), note: v }; persist(); }
+
+function renderFields() {
+  const L = DATA.letters[cur], l = lab(L.id), box = document.getElementById("fields");
+  box.innerHTML = `<p id="hint" style="margin:4px 0 10px;color:var(--muted);font-size:12px">${L.id}: select a value in the letter, then click <b>Use selection</b> on its field. Every field needs a value, <b>Absent</b> or <b>Ambiguous</b>.</p>`;
+  DATA.fields.forEach((f, i) => {
+    const v = l[f.name] || {}, st = v.status || "";
+    const d = document.createElement("div");
+    d.className = "field" + (f.name === focusField ? " focus" : "");
+    const shown = st === "present" ? `“${esc(v.text)}”` : st === "absent" ? "absent" : st === "ambiguous" ? "ambiguous" + (v.text ? `: “${esc(v.text)}”` : "") : "";
+    d.innerHTML = `<h3><span>${i + 1}. ${f.name}</span><span class="badge ${st}">${st || "to do"}</span></h3>
+      <div class="def">${esc(f.definition)}</div>
+      <details><summary>Annotator notes</summary>${esc(f.notes)}</details>
+      <div class="val ${st}">${shown}</div>
+      <div class="row"><button data-a="use">Use selection</button><button data-a="absent">Absent</button><button data-a="ambiguous">Ambiguous</button><button data-a="clear">Clear</button></div>
+      <input type="text" placeholder="Note (optional; required for ambiguous)" value="${esc(v.note || "")}">`;
+    d.querySelector('[data-a=use]').onclick = () => useSelection(f.name);
+    d.querySelector('[data-a=absent]').onclick = () => setStatus(f.name, "absent");
+    d.querySelector('[data-a=ambiguous]').onclick = () => setStatus(f.name, "ambiguous");
+    d.querySelector('[data-a=clear]').onclick = () => setStatus(f.name, null);
+    d.querySelector("input").oninput = e => setNote(f.name, e.target.value);
+    d.onmouseenter = () => { if (focusField !== f.name && st === "present") { focusField = f.name; renderText(); } };
+    box.appendChild(d);
+  });
+}
+
+function render() { renderNav(); renderText(); renderFields(); }
+function flash(m) { const el = document.getElementById("msg"); el.textContent = m; clearTimeout(flash.t); flash.t = setTimeout(() => el.textContent = "", 5000); }
+
+document.getElementById("who").value = state.annotator || "";
+document.getElementById("who").oninput = e => { state.annotator = e.target.value; persist(); };
+document.getElementById("save").onclick = () => {
+  if (!state.annotator) { flash("Please enter your name or initials first."); document.getElementById("who").focus(); return; }
+  const out = { format: "role-contrast-second-annotator-v1", annotator: state.annotator, exported: new Date().toISOString(),
+    complete: DATA.letters.filter(l => nDone(l.id) === DATA.fields.length).length, letters: DATA.letters.length, labels: state.labels };
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: "application/json" }));
+  a.download = `labels-${state.annotator.replace(/[^A-Za-z0-9_-]+/g, "_")}.json`;
+  a.click(); URL.revokeObjectURL(a.href);
+  flash(`Downloaded (${out.complete} of ${out.letters} letters complete).`);
+};
+document.getElementById("load").onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(t => {
+    const s = JSON.parse(t);
+    if (!s.labels) throw new Error("not a labels file");
+    state = { annotator: s.annotator || state.annotator, labels: s.labels };
+    document.getElementById("who").value = state.annotator; persist(); render(); flash("Loaded.");
+  }).catch(err => flash("Could not load that file: " + err.message));
+};
+render();
+</script>
+</body>
+</html>

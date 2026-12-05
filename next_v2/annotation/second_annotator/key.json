@@ -1,0 +1,257 @@
+{
+ "_note": "L-id -> test doc_id. Do not send with the packet.",
+ "seed": 7,
+ "source": "experiment/data/test.jsonl",
+ "letters": {
+  "L01": {
+   "doc_id": "OLT-005-base",
+   "variant": "base",
+   "length_bucket": "medium"
+  },
+  "L02": {
+   "doc_id": "OLT-001-absent",
+   "variant": "absent",
+   "length_bucket": "medium"
+  },
+  "L03": {
+   "doc_id": "OLT-020-swap",
+   "variant": "swap",
+   "length_bucket": "medium"
+  },
+  "L04": {
+   "doc_id": "OLT-028-absent",
+   "variant": "absent",
+   "length_bucket": "medium"
+  },
+  "L05": {
+   "doc_id": "OLT-007-swap",
+   "variant": "swap",
+   "length_bucket": "medium"
+  },
+  "L06": {
+   "doc_id": "OLT-018-swap",
+   "variant": "swap",
+   "length_bucket": "long"
+  },
+  "L07": {
+   "doc_id": "OLT-015-absent",
+   "variant": "absent",
+   "length_bucket": "long"
+  },
+  "L08": {
+   "doc_id": "OLT-018-base",
+   "variant": "base",
+   "length_bucket": "long"
+  },
+  "L09": {
+   "doc_id": "OLT-030-base",
+   "variant": "base",
+   "length_bucket": "medium"
+  },
+  "L10": {
+   "doc_id": "OLT-017-absent",
+   "variant": "absent",
+   "length_bucket": "medium"
+  },
+  "L11": {
+   "doc_id": "OLT-021-base",
+   "variant": "base",
+   "length_bucket": "short"
+  },
+  "L12": {
+   "doc_id": "OLT-015-swap",
+   "variant": "swap",
+   "length_bucket": "long"
+  },
+  "L13": {
+   "doc_id": "OLT-010-absent",
+   "variant": "absent",
+   "length_bucket": "medium"
+  },
+  "L14": {
+   "doc_id": "OLT-013-swap",
+   "variant": "swap",
+   "length_bucket": "short"
+  },
+  "L15": {
+   "doc_id": "OLT-002-absent",
+   "variant": "absent",
+   "length_bucket": "long"
+  },
+  "L16": {
+   "doc_id": "OLT-013-absent",
+   "variant": "absent",
+   "length_bucket": "short"
+  },
+  "L17": {
+   "doc_id": "OLT-020-base",
+   "variant": "base",
+   "length_bucket": "medium"
+  },
+  "L18": {
+   "doc_id": "OLT-023-swap",
+   "variant": "swap",
+   "length_bucket": "long"
+  },
+  "L19": {
+   "doc_id": "OLT-009-absent",
+   "variant": "absent",
+   "length_bucket": "short"
+  },
+  "L20": {
+   "doc_id": "OLT-019-swap",
+   "variant": "swap",
+   "length_bucket": "medium"
+  },
+  "L21": {
+   "doc_id": "OLT-025-absent",
+   "variant": "absent",
+   "length_bucket": "long"
+  },
+  "L22": {
+   "doc_id": "OLT-002-base",
+   "variant": "base",
+   "length_bucket": "long"
+  },
+  "L23": {
+   "doc_id": "OLT-023-absent",
+   "variant": "absent",
+   "length_bucket": "long"
+  },
+  "L24": {
+   "doc_id": "OLT-025-swap",
+   "variant": "swap",
+   "length_bucket": "long"
+  },
+  "L25": {
+   "doc_id": "OLT-008-base",
+   "variant": "base",
+   "length_bucket": "medium"
+  },
+  "L26": {
+   "doc_id": "OLT-009-base",
+   "variant": "base",
+   "length_bucket": "short"
+  },
+  "L27": {
+   "doc_id": "OLT-001-base",
+   "variant": "base",
+   "length_bucket": "medium"
+  },
+  "L28": {
+   "doc_id": "OLT-022-base",
+   "variant": "base",
+   "length_bucket": "long"
+  },
+  "L29": {
+   "doc_id": "OLT-018-absent",
+   "variant": "absent",
+   "length_bucket": "long"
+  },
+  "L30": {
+   "doc_id": "OLT-001-swap",
+   "variant": "swap",
+   "length_bucket": "medium"
+  },
+  "L31": {
+   "doc_id": "OLT-019-absent",
+   "variant": "absent",
+   "length_bucket": "medium"
+  },
+  "L32": {
+   "doc_id": "OLT-027-swap",
+   "variant": "swap",
+   "length_bucket": "short"
+  },
+  "L33": {
+   "doc_id": "OLT-031-swap",
+   "variant": "swap",
+   "length_bucket": "medium"
+  },
+  "L34": {
+   "doc_id": "OLT-027-base",
+   "variant": "base",
+   "length_bucket": "short"
+  },
+  "L35": {
+   "doc_id": "OLT-029-base",
+   "variant": "base",
+   "length_bucket": "medium"
+  },
+  "L36": {
+   "doc_id": "OLT-004-absent",
+   "variant": "absent",
+   "length_bucket": "short"
+  },
+  "L37": {
+   "doc_id": "OLT-004-base",
+   "variant": "base",
+   "length_bucket": "short"
+  },
+  "L38": {
+   "doc_id": "OLT-032-base",
+   "variant": "base",
+   "length_bucket": "long"
+  },
+  "L39": {
+   "doc_id": "OLT-009-swap",
+   "variant": "swap",
+   "length_bucket": "short"
+  },
+  "L40": {
+   "doc_id": "OLT-012-base",
+   "variant": "base",
+   "length_bucket": "medium"
+  },
+  "L41": {
+   "doc_id": "OLT-012-absent",
+   "variant": "absent",
+   "length_bucket": "medium"
+  },
+  "L42": {
+   "doc_id": "OLT-007-base",
+   "variant": "base",
+   "length_bucket": "medium"
+  },
+  "L43": {
+   "doc_id": "OLT-016-absent",
+   "variant": "absent",
+   "length_bucket": "short"
+  },
+  "L44": {
+   "doc_id": "OLT-024-swap",
+   "variant": "swap",
+   "length_bucket": "short"
+  },
+  "L45": {
+   "doc_id": "OLT-011-base",
+   "variant": "base",
+   "length_bucket": "long"
+  },
+  "L46": {
+   "doc_id": "OLT-005-swap",
+   "variant": "swap",
+   "length_bucket": "medium"
+  },
+  "L47": {
+   "doc_id": "OLT-005-absent",
+   "variant": "absent",
+   "length_bucket": "medium"
+  },
+  "L48": {
+   "doc_id": "OLT-029-swap",
+   "variant": "swap",
+   "length_bucket": "medium"
+  },
+  "L49": {
+   "doc_id": "OLT-006-absent",
+   "variant": "absent",
+   "length_bucket": "medium"
+  },
+  "L50": {
+   "doc_id": "OLT-003-swap",
+   "variant": "swap",
+   "length_bucket": "long"
+  }
+ }
+}

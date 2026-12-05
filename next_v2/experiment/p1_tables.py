@@ -2,7 +2,7 @@
 
 Every number is measured locally, with a document-level bootstrap (1000 resamples, seed 0).
 - synthetic test: all 7 descriptions; verifier at its frozen offer threshold t=0.97
-- dev, CUAD test, FCC test: description d1 only (the LLM runs used d1 only)
+- dev, EDGAR (20 real executive offer letters, edgar_prep.py), CUAD test, FCC test: description d1 only
 - FCC is scored three times: as labelled; "audited" (fcc_run.AUDIT_*: drop the unlabelled invoice,
   do not score advertiser-absent cases, which the hand check found to be label gaps); and "audited2",
   which also skips the 13 agency-absent test queries where an agency is printed (fcc_run.AUDIT2_AGENCY_GAPS)
@@ -25,7 +25,7 @@ import llm_baseline as L  # noqa: E402
 import score as offer_score  # noqa: E402
 
 BOOT = 1000
-SPLITS = ["test", "dev", "cuad_test", "fcc_test", "fcc_test_audited", "fcc_test_audited2"]
+SPLITS = ["test", "dev", "edgar", "cuad_test", "fcc_test", "fcc_test_audited", "fcc_test_audited2"]
 LOCAL = ["qwen3.5-9b", "qwen3.5-4b", "ministral-3-8b", "gemma4-e4b"]
 SIZE = {"qwen3.5-9b": "9B", "qwen3.5-4b": "4B", "ministral-3-8b": "8B", "gemma4-e4b": "4B eff."}
 
@@ -67,6 +67,10 @@ def verifier_rows():
                     ev(thresholded(best, 0.97), "test", offer_score.SLOTS)))
     best = cuad_run.top_preds(read_jsonl(OUT / "verify_trained-small_typed_dev.jsonl"))
     rows.append(row("142M verifier (offer-trained) t=0.97", "verifier", "dev", ev(thresholded(best, 0.97), "dev", ["d1"])))
+    edgar = OUT / "verify_trained-small_typed_edgar.jsonl"
+    if edgar.exists():
+        best = cuad_run.top_preds(read_jsonl(edgar))
+        rows.append(row("142M verifier (offer-trained) t=0.97", "verifier", "edgar", ev(thresholded(best, 0.97), "edgar", ["d1"])))
     cr = json.loads((OUT / "cuad_results.json").read_text())
     p = cuad_run.system_preds("trained-cuad", "cuad_test")
     for label, t in (("main", cr["points"]["trained-cuad"]["threshold"]), ("fp10", cr["fp10"]["trained-cuad"]["threshold"])):
@@ -92,7 +96,7 @@ def encoder_rows():
         if system not in points:
             continue
         t = points[system]["threshold"]
-        for split, slots in (("test", offer_score.SLOTS), ("dev", ["d1"])):
+        for split, slots in (("test", offer_score.SLOTS), ("dev", ["d1"]), ("edgar", ["d1"])):
             try:
                 p = systems.at(systems.scored_preds(system, split), t)
             except FileNotFoundError:
@@ -122,7 +126,7 @@ def gen_rows():
     key = "verify:gen_qwen3-0.6b_calibration"
     points = json.loads((OUT / "operating_points.json").read_text())
     ts = [("as returned", 0.5)] + ([("calibrated", points[key]["threshold"])] if key in points else [])
-    for split, slots in (("test", offer_score.SLOTS), ("dev", ["d1"])):
+    for split, slots in (("test", offer_score.SLOTS), ("dev", ["d1"]), ("edgar", ["d1"])):
         path = OUT / f"gen_qwen3-0.6b_{split}.jsonl"
         if not path.exists():
             continue
@@ -136,7 +140,7 @@ def llm_rows():
     rows = []
     for path in sorted(OUT.glob("llm_*.jsonl")):
         name = path.stem[len("llm_"):]
-        m = re.match(r"(ollama|openrouter)-(.+?)_(decide|extract)_(test|dev|cuad_test|fcc_test)$", name)
+        m = re.match(r"(ollama|openrouter)-(.+?)_(decide|extract)_(test|dev|edgar|cuad_test|fcc_test)$", name)
         if not m or "probe" in name:
             continue
         backend, model, role, split = m.groups()

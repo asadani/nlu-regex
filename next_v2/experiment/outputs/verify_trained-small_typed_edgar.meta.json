@@ -1,0 +1,11 @@
+{
+  "scorer": "trained:models/verifier-small",
+  "proposer": "typed",
+  "k": 3,
+  "split": "edgar",
+  "pairs": 12038,
+  "seconds": 51.5,
+  "device": "mps",
+  "parameters": 141896450,
+  "context_chars": 200
+}

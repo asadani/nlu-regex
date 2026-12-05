@@ -21,3 +21,8 @@ next_v2/experiment/outputs/gliformer_label_choice/*.log
 next_v2/annotation/second_annotator/packet/annotate.html
 next_v2/annotation/second_annotator/second-annotator-packet.zip
 next_v2/annotation/second_annotator/labels-*.json
+# EDGAR letters: fetched from SEC with edgar_prep.py, not redistributed here
+next_v2/experiment/data/edgar_raw/*.htm
+next_v2/experiment/data/edgar_raw/*.txt
+next_v2/experiment/data/edgar.jsonl
+next_v2/experiment/edgar_review/

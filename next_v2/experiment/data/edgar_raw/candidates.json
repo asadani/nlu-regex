@@ -1,0 +1,502 @@
+{
+ "query": "\"offer letter\" \"sign-on bonus\"",
+ "form": "8-K",
+ "retrieved": "2026-12-05",
+ "hits": [
+  {
+   "adsh": "0001193125-26-469335",
+   "file": "d196713dex101.htm",
+   "cik": "1633917",
+   "company": "PayPal Holdings, Inc.  (PYPL)  (CIK 0001633917)",
+   "file_date": "2026-11-20",
+   "exhibit": "EX-10.1",
+   "description": "EX-10.1"
+  },
+  {
+   "adsh": "0001140361-26-041831",
+   "file": "ef20084831_ex10-1.htm",
+   "cik": "1680062",
+   "company": "ACM Research, Inc.  (ACMR)  (CIK 0001680062)",
+   "file_date": "2026-11-03",
+   "exhibit": "EX-10.1",
+   "description": "EXHIBIT 10.1"
+  },
+  {
+   "adsh": "0000002488-25-000182",
+   "file": "exh-10_1offerletterellis.htm",
+   "cik": "2488",
+   "company": "ADVANCED MICRO DEVICES INC  (AMD)  (CIK 0000002488)",
+   "file_date": "2025-12-15",
+   "exhibit": "EX-10.1",
+   "description": "EX-10.1"
+  },
+  {
+   "adsh": "0001560327-25-000059",
+   "file": "offerletterdatedasofnovemb.htm",
+   "cik": "1560327",
+   "company": "Rapid7, Inc.  (RPD)  (CIK 0001560327)",
+   "file_date": "2025-11-04",
+   "exhibit": "EX-10.1",
+   "description": "EX-10.1"
+  },
+  {
+   "adsh": "0001333493-25-000083",
+   "file": "ex101ceoofferletter.htm",
+   "cik": "1333493",
+   "company": "eHealth, Inc.  (EHTH)  (CIK 0001333493)",
+   "file_date": "2025-07-29",
+   "exhibit": "EX-10.1",
+   "description": "EX-10.1"
+  },
+  {
+   "adsh": "0001104659-25-060942",
+   "file": "tm2518398d1_ex10-1.htm",
+   "cik": "1852244",
+   "company": "GXO Logistics, Inc.  (GXO)  (CIK 0001852244)",
+   "file_date": "2025-06-20",
+   "exhibit": "EX-10.1",
+   "description": "EXHIBIT 10.1"
+  },
+  {
+   "adsh": "0000950157-25-000375",
+   "file": "ex10-1.htm",
+   "cik": "1944048",
+   "company": "Kenvue Inc.  (KVUE)  (CIK 0001944048)",
+   "file_date": "2025-05-08",
+   "exhibit": "EX-10.1",
+   "description": "OFFER LETTER"
+  },
+  {
+   "adsh": "0001104659-25-045550",
+   "file": "tm2514090d1_ex10-2.htm",
+   "cik": "1509589",
+   "company": "CIVITAS RESOURCES, INC.  (CIVI, CIVII)  (CIK 0001509589)",
+   "file_date": "2025-05-07",
+   "exhibit": "EX-10.2",
+   "description": "EXHIBIT 10.2"
+  },
+  {
+   "adsh": "0000827187-25-000030",
+   "file": "a2025-03x31form8xkex101.htm",
+   "cik": "827187",
+   "company": "Sleep Number Corp  (SNBR)  (CIK 0000827187)",
+   "file_date": "2025-03-31",
+   "exhibit": "EX-10.1",
+   "description": "EX-10.1"
+  },
+  {
+   "adsh": "0000002488-24-000172",
+   "file": "exh-10_1xofferletterphilip.htm",
+   "cik": "2488",
+   "company": "ADVANCED MICRO DEVICES INC  (AMD)  (CIK 0000002488)",
+   "file_date": "2024-11-18",
+   "exhibit": "EX-10.1",
+   "description": "EX-10.1"
+  },
+  {
+   "adsh": "0001475115-24-000196",
+   "file": "offerletterdatednovember.htm",
+   "cik": "1475115",
+   "company": "Eventbrite, Inc.  (EB)  (CIK 0001475115)",
+   "file_date": "2024-11-07",
+   "exhibit": "EX-10.1",
+   "description": "EX-10.1"
+  },
+  {
+   "adsh": "0000950170-24-101451",
+   "file": "mei-ex10_1.htm",
+   "cik": "65270",
+   "company": "METHODE ELECTRONICS INC  (MEI)  (CIK 0000065270)",
+   "file_date": "2024-08-28",
+   "exhibit": "EX-10.1",
+   "description": "EX-10.1"
+  },
+  {
+   "adsh": "0000012208-24-000054",
+   "file": "ex101-employmentofferlette.htm",
+   "cik": "12208",
+   "company": "BIO-RAD LABORATORIES, INC.  (BIO, BIO-B)  (CIK 0000012208)",
+   "file_date": "2024-08-20",
+   "exhibit": "EX-10.1",
+   "description": "EX-10.1"
+  },
+  {
+   "adsh": "0001633917-24-000075",
+   "file": "offerletter-christophernat.htm",
+   "cik": "1633917",
+   "company": "PayPal Holdings, Inc.  (PYPL)  (CIK 0001633917)",
+   "file_date": "2024-06-03",
+   "exhibit": "EX-10.1",
+   "description": "EX-10.1"
+  },
+  {
+   "adsh": "0001193125-24-008638",
+   "file": "d635893dex101.htm",
+   "cik": "1575793",
+   "company": "Energous Corp  (WATT)  (CIK 0001575793)",
+   "file_date": "2024-01-16",
+   "exhibit": "EX-10.1",
+   "description": "EX-10.1"
+  },
+  {
+   "adsh": "0001110803-23-000078",
+   "file": "exhibit103offerletter-jtha.htm",
+   "cik": "1110803",
+   "company": "ILLUMINA, INC.  (ILMN)  (CIK 0001110803)",
+   "file_date": "2023-11-09",
+   "exhibit": "EX-10.3",
+   "description": "EX-10.3"
+  },
+  {
+   "adsh": "0001501134-23-000081",
+   "file": "exhibit101aschrankofferlet.htm",
+   "cik": "1501134",
+   "company": "Invitae Corp  (CIK 0001501134)",
+   "file_date": "2023-09-27",
+   "exhibit": "EX-10.1",
+   "description": "EX-10.1"
+  },
+  {
+   "adsh": "0000950157-23-000929",
+   "file": "ex10-1.htm",
+   "cik": "1110803",
+   "company": "ILLUMINA, INC.  (ILMN)  (CIK 0001110803)",
+   "file_date": "2023-09-05",
+   "exhibit": "EX-10.1",
+   "description": "OFFER LETTER"
+  },
+  {
+   "adsh": "0001193125-23-186313",
+   "file": "d498659dex101.htm",
+   "cik": "1722482",
+   "company": "Avantor, Inc.  (AVTR)  (CIK 0001722482)",
+   "file_date": "2023-07-13",
+   "exhibit": "EX-10.1",
+   "description": "EX-10.1"
+  },
+  {
+   "adsh": "0001193125-23-113052",
+   "file": "d498063dex101.htm",
+   "cik": "1078271",
+   "company": "EXTREME NETWORKS INC  (EXTR)  (CIK 0001078271)",
+   "file_date": "2023-04-24",
+   "exhibit": "EX-10.1",
+   "description": "EX-10.1"
+  },
+  {
+   "adsh": "0001193125-22-243230",
+   "file": "d396237dex101.htm",
+   "cik": "18926",
+   "company": "Lumen Technologies, Inc.  (LUMN)  (CIK 0000018926)",
+   "file_date": "2022-09-13",
+   "exhibit": "EX-10.1",
+   "description": "EX-10.1"
+  },
+  {
+   "adsh": "0001261333-22-000160",
+   "file": "ex101_offerletterinhisuh-p.htm",
+   "cik": "1261333",
+   "company": "DOCUSIGN, INC.  (DOCU)  (CIK 0001261333)",
+   "file_date": "2022-09-08",
+   "exhibit": "EX-10.1",
+   "description": "EX-10.1"
+  },
+  {
+   "adsh": "0001517413-22-000115",
+   "file": "exh101ceoofferletter1.htm",
+   "cik": "1517413",
+   "company": "Fastly, Inc.  (FSLY)  (CIK 0001517413)",
+   "file_date": "2022-08-03",
+   "exhibit": "EX-10.1",
+   "description": "EX-10.1"
+  },
+  {
+   "adsh": "0001418100-22-000075",
+   "file": "ex101.htm",
+   "cik": "1418100",
+   "company": "Avaya Holdings Corp.  (CIK 0001418100)",
+   "file_date": "2022-07-29",
+   "exhibit": "EX-10.1",
+   "description": "EX-10.1"
+  },
+  {
+   "adsh": "0000950142-22-002176",
+   "file": "eh220269966_ex1001.htm",
+   "cik": "1171759",
+   "company": "RED ROBIN GOURMET BURGERS INC  (RRGB)  (CIK 0001171759)",
+   "file_date": "2022-07-14",
+   "exhibit": "EX-10.1",
+   "description": "EXHIBIT 10.1"
+  },
+  {
+   "adsh": "0001193125-22-023334",
+   "file": "d268798dex101.htm",
+   "cik": "712515",
+   "company": "ELECTRONIC ARTS INC.  (EA)  (CIK 0000712515)",
+   "file_date": "2022-01-31",
+   "exhibit": "EX-10.1",
+   "description": "EX-10.1"
+  },
+  {
+   "adsh": "0001193125-21-186732",
+   "file": "d174400dex102.htm",
+   "cik": "1326380",
+   "company": "GameStop Corp.  (GME)  (CIK 0001326380)",
+   "file_date": "2021-06-09",
+   "exhibit": "EX-10.2",
+   "description": "EX-10.2"
+  },
+  {
+   "adsh": "0001193125-21-186732",
+   "file": "d174400dex101.htm",
+   "cik": "1326380",
+   "company": "GameStop Corp.  (GME)  (CIK 0001326380)",
+   "file_date": "2021-06-09",
+   "exhibit": "EX-10.1",
+   "description": "EX-10.1"
+  },
+  {
+   "adsh": "0001213900-20-035335",
+   "file": "ea129227ex10-18_soctelemed.htm",
+   "cik": "1791091",
+   "company": "SOC Telemed, Inc.  (CIK 0001791091)",
+   "file_date": "2020-11-05",
+   "exhibit": "EX-10.18",
+   "description": "AMENDED AND RESTATED OFFER LETTER, DATED OCTOBER 23, 2020, BY AND BETWEEN SPECIALISTS ON CALL, INC., AND EUNICE KIM"
+  },
+  {
+   "adsh": "0001166126-19-000016",
+   "file": "exhibit101letteragreementp.htm",
+   "cik": "1166126",
+   "company": "J C PENNEY CO INC  (CIK 0001166126)",
+   "file_date": "2019-04-18",
+   "exhibit": "EX-10.1",
+   "description": "EXHIBIT 10.1"
+  },
+  {
+   "adsh": "0001166126-19-000014",
+   "file": "exhibit101agreementmarch20.htm",
+   "cik": "1166126",
+   "company": "J C PENNEY CO INC  (CIK 0001166126)",
+   "file_date": "2019-03-26",
+   "exhibit": "EX-10.1",
+   "description": "EXHIBIT 10.1"
+  },
+  {
+   "adsh": "0001592016-18-000023",
+   "file": "agfsexhibit1018-30x18.htm",
+   "cik": "1592016",
+   "company": "AgroFresh Solutions, Inc.  (CIK 0001592016)",
+   "file_date": "2018-08-30",
+   "exhibit": "EX-10.1",
+   "description": "EXHIBIT 10.1"
+  },
+  {
+   "adsh": "0001140361-18-033505",
+   "file": "s002361x6_ex10-5.htm",
+   "cik": "1476651",
+   "company": "FCB FINANCIAL HOLDINGS, INC.  (CIK 0001476651)",
+   "file_date": "2018-07-25",
+   "exhibit": "EX-10.5",
+   "description": "EXHIBIT 10.5"
+  },
+  {
+   "adsh": "0001193125-17-270395",
+   "file": "d431294dex107.htm",
+   "cik": "1527599",
+   "company": "SYNLOGIC, INC.  (SYBX)  (CIK 0001527599)",
+   "file_date": "2017-08-28",
+   "exhibit": "EX-10.7",
+   "description": "EX-10.7"
+  },
+  {
+   "adsh": "0001166126-17-000046",
+   "file": "letteragreement.htm",
+   "cik": "1166126",
+   "company": "J C PENNEY CO INC  (CIK 0001166126)",
+   "file_date": "2017-07-24",
+   "exhibit": "EX-10.1",
+   "description": "EXHIBIT 10.1"
+  },
+  {
+   "adsh": "0000950103-17-001732",
+   "file": "dp73351_ex1001.htm",
+   "cik": "1022469",
+   "company": "DELTIC TIMBER CORP  (CIK 0001022469)",
+   "file_date": "2017-02-27",
+   "exhibit": "EX-10.1",
+   "description": "EXHIBIT 10.1"
+  },
+  {
+   "adsh": "0001340127-16-000096",
+   "file": "guadagnoofferletter.htm",
+   "cik": "1340127",
+   "company": "Carbonite Inc  (CIK 0001340127)",
+   "file_date": "2016-01-06",
+   "exhibit": "EX-10.1",
+   "description": "EXHIBIT 10.1"
+  },
+  {
+   "adsh": "0001340127-15-000086",
+   "file": "exhibit101mellingerofferle.htm",
+   "cik": "1340127",
+   "company": "Carbonite Inc  (CIK 0001340127)",
+   "file_date": "2015-12-16",
+   "exhibit": "EX-10.1",
+   "description": "EX 10.1"
+  },
+  {
+   "adsh": "0001340127-15-000080",
+   "file": "doggettofferletter.htm",
+   "cik": "1340127",
+   "company": "Carbonite Inc  (CIK 0001340127)",
+   "file_date": "2015-12-01",
+   "exhibit": "EX-10.1",
+   "description": "EXHIBIT 10.1"
+  },
+  {
+   "adsh": "0000085961-15-000063",
+   "file": "exhibit101-offerletter.htm",
+   "cik": "85961",
+   "company": "RYDER SYSTEM INC  (R)  (CIK 0000085961)",
+   "file_date": "2015-08-31",
+   "exhibit": "EX-10.1",
+   "description": "EXHIBIT 10.1"
+  },
+  {
+   "adsh": "0000886035-15-000024",
+   "file": "exhibit101_offerletter.htm",
+   "cik": "886035",
+   "company": "GENERAL CABLE CORP /DE/  (CIK 0000886035)",
+   "file_date": "2015-06-09",
+   "exhibit": "EX-10.1",
+   "description": "OFFER LETTER"
+  },
+  {
+   "adsh": "0001166126-15-000025",
+   "file": "letteragreement1.htm",
+   "cik": "1166126",
+   "company": "J C PENNEY CO INC  (CIK 0001166126)",
+   "file_date": "2015-05-21",
+   "exhibit": "EX-10.1",
+   "description": "EXHIBIT 10.1"
+  },
+  {
+   "adsh": "0001193125-14-232105",
+   "file": "d740124dex101.htm",
+   "cik": "1018840",
+   "company": "ABERCROMBIE & FITCH CO /DE/  (ANF)  (CIK 0001018840)",
+   "file_date": "2014-06-10",
+   "exhibit": "EX-10.1",
+   "description": "OFFER LETTER"
+  },
+  {
+   "adsh": "0001166126-14-000011",
+   "file": "offerletter.htm",
+   "cik": "1166126",
+   "company": "J C PENNEY CO INC  (CIK 0001166126)",
+   "file_date": "2014-02-18",
+   "exhibit": "EX-10.1",
+   "description": "EXHIBIT"
+  },
+  {
+   "adsh": "0000885725-11-000046",
+   "file": "exhibit101_michaelmahoneyo.htm",
+   "cik": "885725",
+   "company": "BOSTON SCIENTIFIC CORP  (BSX)  (CIK 0000885725)",
+   "file_date": "2011-09-19",
+   "exhibit": "EX-10.1",
+   "description": "MAHONEY OFFER LETTER"
+  },
+  {
+   "adsh": "0001437749-11-006788",
+   "file": "ex10-1.htm",
+   "cik": "1267201",
+   "company": "SeaBright Holdings, Inc.  (CIK 0001267201)",
+   "file_date": "2011-09-13",
+   "exhibit": "EX-10.1",
+   "description": "EMPLOYMENT OFFER LETTER"
+  },
+  {
+   "adsh": "0001193125-09-205522",
+   "file": "dex101.htm",
+   "cik": "2488",
+   "company": "ADVANCED MICRO DEVICES INC  (AMD)  (CIK 0000002488)",
+   "file_date": "2009-10-08",
+   "exhibit": "EX-10.1",
+   "description": "OFFER LETTER - THOMAS SEIFERT"
+  },
+  {
+   "adsh": "0001181431-08-066340",
+   "file": "rrd225862_26725.htm",
+   "cik": "1310067",
+   "company": "SEARS HOLDINGS CORP  (CIK 0001310067)",
+   "file_date": "2008-12-09",
+   "exhibit": "EX-10.2",
+   "description": "AMENDMENT TO LETTER FROM REGISTRANT TO J. MILES REIDY DATED DECEMBER 5, 2008"
+  },
+  {
+   "adsh": "0000104599-08-000063",
+   "file": "ccs0819088k_ex10-1.txt",
+   "cik": "104599",
+   "company": "CIRCUIT CITY STORES INC  (CIK 0000104599)",
+   "file_date": "2008-08-19",
+   "exhibit": "EX-10",
+   "description": "OFFER LETTER TO JAMES MARCUM"
+  },
+  {
+   "adsh": "0001181431-08-046599",
+   "file": "rrd215153_25407.htm",
+   "cik": "906709",
+   "company": "NEKTAR THERAPEUTICS  (NKTR)  (CIK 0000906709)",
+   "file_date": "2008-08-07",
+   "exhibit": "EX-10.1",
+   "description": "OFFER LETTER AGREEMENT BETWEEN NEKTAR THERAPEUTICS AND DR. MOREADITH DATED JULY 29, 2008."
+  },
+  {
+   "adsh": "0001299933-06-001205",
+   "file": "exhibit1.htm",
+   "cik": "85961",
+   "company": "RYDER SYSTEM INC  (R)  (CIK 0000085961)",
+   "file_date": "2006-02-22",
+   "exhibit": "EX-10.1",
+   "description": "EX-10.1"
+  },
+  {
+   "adsh": "0000808450-05-000126",
+   "file": "ex10-1.htm",
+   "cik": "808450",
+   "company": "NAVISTAR INTERNATIONAL CORP  (CIK 0000808450)",
+   "file_date": "2005-10-04",
+   "exhibit": "EX-10.1",
+   "description": "EX10.1"
+  },
+  {
+   "adsh": "0001193125-05-100823",
+   "file": "dex101.htm",
+   "cik": "1108058",
+   "company": "MICROTUNE INC  (CIK 0001108058)",
+   "file_date": "2005-05-09",
+   "exhibit": "EX-10.1",
+   "description": "OFFER LETTER BETWEEN THE COMPANY AND MR. KUPP"
+  },
+  {
+   "adsh": "0001193125-04-184843",
+   "file": "dex101.htm",
+   "cik": "1086467",
+   "company": "DRUGSTORE COM INC  (CIK 0001086467)",
+   "file_date": "2004-11-03",
+   "exhibit": "EX-10.1",
+   "description": "OFFER LETTER OF DAWN G. LEPORE DATED AS OF SEPTEMBER 21, 2004"
+  },
+  {
+   "adsh": "0001193125-04-160845",
+   "file": "dex101.htm",
+   "cik": "1086467",
+   "company": "DRUGSTORE COM INC  (CIK 0001086467)",
+   "file_date": "2004-09-23",
+   "exhibit": "EX-10.1",
+   "description": "OFFER LETTER OF DAWN G. LEPORE DATED AS OF SEPTEMBER 21, 2004."
+  }
+ ]
+}

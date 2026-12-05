@@ -40,6 +40,19 @@ Bootstrap 95% CIs over documents (synthetic: over letter families). Synthetic te
 | GLiFormer 0.4B v1.5 (0.8B) t=0.34 | baseline | 0.383 [0.29, 0.48] | 0.383 | 0.048 [0.04, 0.06] | 0.362 [0.27, 0.45] | 14/30 |  |
 | GLiNER2.5-base (0.2B) t=0.71 | baseline | 0.279 [0.21, 0.35] | 0.279 | 0.119 [0.10, 0.14] | 0.232 [0.18, 0.29] | 4/30 |  |
 
+## edgar
+
+| system | kind | recall | worst | absent FP | F1 | swap | p50 s |
+|---|---|---|---|---|---|---|---|
+| 142M verifier (offer-trained) t=0.97 | verifier | 0.314 [0.25, 0.39] | 0.314 | 0.060 [0.02, 0.11] | 0.375 [0.30, 0.46] | 0/0 |  |
+| Qwen3-0.6B fine-tuned, as returned t=0.5 | fine-tuned generative | 0.440 [0.36, 0.51] | 0.440 | 0.179 [0.09, 0.27] | 0.484 [0.40, 0.56] | 0/0 |  |
+| Qwen3-0.6B fine-tuned, calibrated t=0.999 | fine-tuned generative | 0.314 [0.23, 0.39] | 0.314 | 0.071 [0.02, 0.13] | 0.420 [0.32, 0.50] | 0/0 |  |
+| qwen3.5-9b (9B) extract | local LLM | 0.766 [0.71, 0.82] | 0.766 | 0.071 [0.02, 0.13] | 0.759 [0.71, 0.81] | 0/0 | 9.4 |
+| gemma4-e4b (4B eff.) extract | local LLM | 0.771 [0.71, 0.83] | 0.771 | 0.155 [0.08, 0.24] | 0.750 [0.69, 0.81] | 0/0 | 5.0 |
+| qwen3.5-4b (4B) extract | local LLM | 0.720 [0.64, 0.79] | 0.720 | 0.071 [0.02, 0.13] | 0.730 [0.65, 0.80] | 0/0 | 8.8 |
+| ministral-3-8b (8B) extract | local LLM | 0.691 [0.62, 0.75] | 0.691 | 0.095 [0.03, 0.16] | 0.680 [0.61, 0.74] | 0/0 | 21.0 |
+| GLiNER2.5-base (0.2B) t=0.71 | baseline | 0.497 [0.44, 0.55] | 0.497 | 0.762 [0.66, 0.86] | 0.424 [0.37, 0.47] | 0/0 |  |
+
 ## cuad_test
 
 | system | kind | recall | worst | absent FP | F1 | swap | p50 s |

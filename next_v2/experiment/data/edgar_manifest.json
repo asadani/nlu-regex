@@ -1,0 +1,146 @@
+{
+ "split": "edgar",
+ "note": "real letters: no contrast cells",
+ "families": [
+  {
+   "family_id": "EDGAR-paypal",
+   "split": "edgar",
+   "source_kind": "real_text",
+   "contrasts": {},
+   "length_bucket": "long"
+  },
+  {
+   "family_id": "EDGAR-acm",
+   "split": "edgar",
+   "source_kind": "real_text",
+   "contrasts": {},
+   "length_bucket": "long"
+  },
+  {
+   "family_id": "EDGAR-amd",
+   "split": "edgar",
+   "source_kind": "real_text",
+   "contrasts": {},
+   "length_bucket": "long"
+  },
+  {
+   "family_id": "EDGAR-rapid7",
+   "split": "edgar",
+   "source_kind": "real_text",
+   "contrasts": {},
+   "length_bucket": "long"
+  },
+  {
+   "family_id": "EDGAR-ehealth",
+   "split": "edgar",
+   "source_kind": "real_text",
+   "contrasts": {},
+   "length_bucket": "long"
+  },
+  {
+   "family_id": "EDGAR-gxo",
+   "split": "edgar",
+   "source_kind": "real_text",
+   "contrasts": {},
+   "length_bucket": "long"
+  },
+  {
+   "family_id": "EDGAR-kenvue",
+   "split": "edgar",
+   "source_kind": "real_text",
+   "contrasts": {},
+   "length_bucket": "long"
+  },
+  {
+   "family_id": "EDGAR-eventbrite",
+   "split": "edgar",
+   "source_kind": "real_text",
+   "contrasts": {},
+   "length_bucket": "long"
+  },
+  {
+   "family_id": "EDGAR-methode",
+   "split": "edgar",
+   "source_kind": "real_text",
+   "contrasts": {},
+   "length_bucket": "long"
+  },
+  {
+   "family_id": "EDGAR-biorad",
+   "split": "edgar",
+   "source_kind": "real_text",
+   "contrasts": {},
+   "length_bucket": "long"
+  },
+  {
+   "family_id": "EDGAR-energous",
+   "split": "edgar",
+   "source_kind": "real_text",
+   "contrasts": {},
+   "length_bucket": "long"
+  },
+  {
+   "family_id": "EDGAR-illumina",
+   "split": "edgar",
+   "source_kind": "real_text",
+   "contrasts": {},
+   "length_bucket": "long"
+  },
+  {
+   "family_id": "EDGAR-invitae",
+   "split": "edgar",
+   "source_kind": "real_text",
+   "contrasts": {},
+   "length_bucket": "long"
+  },
+  {
+   "family_id": "EDGAR-extreme",
+   "split": "edgar",
+   "source_kind": "real_text",
+   "contrasts": {},
+   "length_bucket": "long"
+  },
+  {
+   "family_id": "EDGAR-docusign",
+   "split": "edgar",
+   "source_kind": "real_text",
+   "contrasts": {},
+   "length_bucket": "long"
+  },
+  {
+   "family_id": "EDGAR-fastly",
+   "split": "edgar",
+   "source_kind": "real_text",
+   "contrasts": {},
+   "length_bucket": "long"
+  },
+  {
+   "family_id": "EDGAR-avaya",
+   "split": "edgar",
+   "source_kind": "real_text",
+   "contrasts": {},
+   "length_bucket": "long"
+  },
+  {
+   "family_id": "EDGAR-ea",
+   "split": "edgar",
+   "source_kind": "real_text",
+   "contrasts": {},
+   "length_bucket": "long"
+  },
+  {
+   "family_id": "EDGAR-gamestop",
+   "split": "edgar",
+   "source_kind": "real_text",
+   "contrasts": {},
+   "length_bucket": "long"
+  },
+  {
+   "family_id": "EDGAR-jcpenney",
+   "split": "edgar",
+   "source_kind": "real_text",
+   "contrasts": {},
+   "length_bucket": "long"
+  }
+ ]
+}

@@ -1,0 +1,932 @@
+{
+ "_note": "Labels for edgar_prep.py build. Text is fetched from SEC EDGAR, not stored here.",
+ "_rules": [
+  "Every one of the 13 fields is labelled for every letter; a field not listed under a letter is absent.",
+  "Value spans follow annotation/GUIDE.md 5.2; the quote is the role-bearing sentence, signature block or table row.",
+  "employer: the legal name at its defining mention (“X, Inc. (the ‘Company’)”), else the name in the offer sentence.",
+  "hiring_manager: the person the candidate reports to; when the letter names only a role (CEO, Board of Directors), that role phrase is the value (note ‘title only’).",
+  "acceptance_deadline: the date or relative expression by which the offer must be accepted or returned.",
+  "document_deadline: a deadline for submitting identity or employment-eligibility documents (I-9). Deadlines to sign agreements do not count.",
+  "joining_bonus: the cash sign-on bonus; with several, the first stated cash amount (note).",
+  "relocation_allowance: a stated relocation amount or cap; relocation benefits without an amount are absent.",
+  "start_date: the stated start or effective date; “no later than X” start dates are labelled X (note).",
+  "annual_ctc: absent unless the letter states a total annual cost to company (none of these US letters does).",
+  "work_location: the city, state or office stated as the place of work; ‘remote’ with no place is ambiguous.",
+  "Labelled once by Claude (model) from the text; to be checked by a person before the numbers are final."
+ ],
+ "docs": [
+  {
+   "doc_id": "EDGAR-paypal",
+   "stem": "0001193125-26-469335_d196713dex101",
+   "company": "PayPal Holdings, Inc.  (PYPL)  (CIK 0001633917)",
+   "file_date": "2026-11-20",
+   "url": "https://www.sec.gov/Archives/edgar/data/1633917/000119312526469335/d196713dex101.htm",
+   "fields": {
+    "employer": {
+     "value": "PayPal",
+     "quote": "In addition, PayPal is also offering you the following"
+    },
+    "hiring_manager": {
+     "value": "President and Chief Executive Officer",
+     "quote": "reporting to PayPal’s President and Chief Executive Officer",
+     "note": "title only: the letter names a role, not a person"
+    },
+    "signatory": {
+     "value": "Isabel Cruz",
+     "quote": "/s/ Isabel Cruz"
+    },
+    "joining_bonus": {
+     "value": "$6,000,000",
+     "quote": "A one-time sign on bonus of $6,000,000"
+    },
+    "candidate": {
+     "value": "Claire Fullard",
+     "quote": "November 16, 2026\n\nClaire Fullard"
+    },
+    "start_date": {
+     "value": "February 1, 2027",
+     "quote": "Anticipated Start Date (Contingent upon background check): February 1, 2027"
+    },
+    "base_salary": {
+     "value": "$875,000",
+     "quote": "Your annual base salary will be $875,000"
+    },
+    "work_location": {
+     "value": "San Jose, CA",
+     "quote": "work from PayPal’s office located in San Jose, CA"
+    }
+   }
+  },
+  {
+   "doc_id": "EDGAR-acm",
+   "stem": "0001140361-26-041831_ef20084831_ex10-1",
+   "company": "ACM Research, Inc.  (ACMR)  (CIK 0001680062)",
+   "file_date": "2026-11-03",
+   "url": "https://www.sec.gov/Archives/edgar/data/1680062/000114036126041831/ef20084831_ex10-1.htm",
+   "fields": {
+    "employer": {
+     "value": "ACM Research, Inc.",
+     "quote": "employment with ACM Research, Inc., a Delaware corporation"
+    },
+    "hiring_manager": {
+     "value": "David Wang",
+     "quote": "reporting to David Wang, CEO"
+    },
+    "signatory": {
+     "value": "David Wang",
+     "quote": "Sincerely,\n\nDavid Wang"
+    },
+    "acceptance_deadline": {
+     "value": "October 1, 2026",
+     "quote": "together with the enclosed Exhibits, by October 1, 2026"
+    },
+    "document_deadline": {
+     "value": "within three (3) business days of your start date",
+     "quote": "submission of acceptable documentation within three (3) business days of your start date",
+     "note": "relative expression"
+    },
+    "joining_bonus": {
+     "value": "$50,000",
+     "quote": "one-time sign-on bonus of $50,000"
+    },
+    "relocation_allowance": {
+     "value": "$150,000",
+     "quote": "total Company cost of up to $150,000"
+    },
+    "candidate": {
+     "value": "Yue Ma",
+     "quote": "May 8, 2026\n\nYue Ma"
+    },
+    "start_date": {
+     "value": "Oct 1, 2026",
+     "quote": "Your anticipated start date will be Oct 1, 2026"
+    },
+    "base_salary": {
+     "value": "$375,000",
+     "quote": "base salary at the rate of $375,000 per year"
+    },
+    "work_location": {
+     "value": "Oregon",
+     "quote": "the Company's Oregon facility",
+     "note": "the relocation addendum mentions a move to Washington State"
+    }
+   }
+  },
+  {
+   "doc_id": "EDGAR-amd",
+   "stem": "0000002488-25-000182_exh-10_1offerletterellis",
+   "company": "ADVANCED MICRO DEVICES INC  (AMD)  (CIK 0000002488)",
+   "file_date": "2025-12-15",
+   "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000182/exh-10_1offerletterellis.htm",
+   "fields": {
+    "employer": {
+     "value": "Advanced Micro Devices, Inc.",
+     "quote": "At Advanced Micro Devices, Inc. (AMD) we believe"
+    },
+    "hiring_manager": {
+     "value": "Jean Hu",
+     "quote": "reporting to Jean Hu"
+    },
+    "signatory": {
+     "value": "Jeannie Steele",
+     "quote": "Sincerely,\n\nJeannie Steele"
+    },
+    "acceptance_deadline": {
+     "value": "7 days from your receipt of this letter",
+     "quote": "This offer will remain open for 7 days from your receipt of this letter",
+     "note": "relative expression"
+    },
+    "joining_bonus": {
+     "value": "$300,000.00",
+     "quote": "one-time gross sign-on bonus of $300,000.00"
+    },
+    "candidate": {
+     "value": "Emily Ellis",
+     "quote": "November 12, 2025\n\nEmily Ellis"
+    },
+    "start_date": {
+     "value": "December 15, 2025",
+     "quote": "Your employment will commence on December 15, 2025"
+    },
+    "base_salary": {
+     "value": "$425,000.00",
+     "quote": "paid a salary of $425,000.00"
+    }
+   }
+  },
+  {
+   "doc_id": "EDGAR-rapid7",
+   "stem": "0001560327-25-000059_offerletterdatedasofnovemb",
+   "company": "Rapid7, Inc.  (RPD)  (CIK 0001560327)",
+   "file_date": "2025-11-04",
+   "url": "https://www.sec.gov/Archives/edgar/data/1560327/000156032725000059/offerletterdatedasofnovemb.htm",
+   "fields": {
+    "employer": {
+     "value": "Rapid7 LLC",
+     "quote": "join Rapid7 LLC as Chief Financial Officer"
+    },
+    "hiring_manager": {
+     "value": "Corey Thomas",
+     "quote": "reporting to Corey Thomas (our Chief Executive Officer)"
+    },
+    "signatory": {
+     "value": "Katie Kulikoski",
+     "quote": "Rapid7: /s/ Katie Kulikoski"
+    },
+    "acceptance_deadline": {
+     "value": "5:00 p.m. Eastern Time two (2) business days after the date of this offer letter",
+     "quote": "no later than 5:00 p.m. Eastern Time two (2) business days after the date of this offer letter",
+     "note": "relative expression"
+    },
+    "joining_bonus": {
+     "value": "$250,000",
+     "quote": "cash sign-on bonus of $250,000"
+    },
+    "candidate": {
+     "value": "Rafeal Brown",
+     "quote": "Rafeal Brown, we’re thrilled"
+    },
+    "start_date": {
+     "value": "December 1, 2025",
+     "quote": "with a start date of December 1, 2025"
+    },
+    "base_salary": {
+     "value": "$450,000",
+     "quote": "Your annual salary will be $450,000"
+    },
+    "work_location": {
+     "value": "Boston, Massachusetts",
+     "quote": "Rapid7 offices located in Boston, Massachusetts"
+    }
+   }
+  },
+  {
+   "doc_id": "EDGAR-ehealth",
+   "stem": "0001333493-25-000083_ex101ceoofferletter",
+   "company": "eHealth, Inc.  (EHTH)  (CIK 0001333493)",
+   "file_date": "2025-07-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/1333493/000133349325000083/ex101ceoofferletter.htm",
+   "fields": {
+    "employer": {
+     "value": "eHealthInsurance Services, Inc.",
+     "quote": "here at eHealthInsurance Services, Inc. (the “Company”)!"
+    },
+    "hiring_manager": {
+     "value": "Board of Directors",
+     "quote": "reports directly to the Board of Directors",
+     "note": "title only: the letter names a role, not a person"
+    },
+    "signatory": {
+     "value": "Beth A. Brooke",
+     "quote": "join us here at eHealth!\n\n/s/ Beth A. Brooke"
+    },
+    "acceptance_deadline": {
+     "value": "July 30, 2025",
+     "quote": "This offer will remain open until July 30, 2025"
+    },
+    "document_deadline": {
+     "value": "within three business days of your Start Date",
+     "quote": "Such documentation must be provided to us within three business days of your Start Date",
+     "note": "relative expression"
+    },
+    "joining_bonus": {
+     "value": "$600,000",
+     "quote": "sign-on bonus in the gross amount of $600,000"
+    },
+    "candidate": {
+     "value": "Derrick Duke",
+     "quote": "July 28, 2025\n\nDerrick Duke"
+    },
+    "start_date": {
+     "value": "August 4, 2025",
+     "quote": "Your anticipated start date as an employee will be August 4, 2025"
+    },
+    "base_salary": {
+     "value": "$700,000.00",
+     "quote": "annualized rate of $700,000.00"
+    },
+    "work_location": {
+     "value": "Texas",
+     "quote": "Chief Executive Officer working in Texas remotely"
+    }
+   }
+  },
+  {
+   "doc_id": "EDGAR-gxo",
+   "stem": "0001104659-25-060942_tm2518398d1_ex10-1",
+   "company": "GXO Logistics, Inc.  (GXO)  (CIK 0001852244)",
+   "file_date": "2025-06-20",
+   "url": "https://www.sec.gov/Archives/edgar/data/1852244/000110465925060942/tm2518398d1_ex10-1.htm",
+   "fields": {
+    "employer": {
+     "value": "GXO Logistics, Inc.",
+     "quote": "On behalf of GXO Logistics, Inc. (“GXO” or the “Company”)"
+    },
+    "hiring_manager": {
+     "value": "board of directors",
+     "quote": "report directly to the board of directors of the Company",
+     "note": "title only: the letter names a role, not a person"
+    },
+    "signatory": {
+     "value": "Corinna Refsgaard",
+     "quote": "/s/ Corinna Refsgaard"
+    },
+    "joining_bonus": {
+     "value": "$250,000",
+     "quote": "(the “Sign-On Bonus”) in the amount of $250,000"
+    },
+    "candidate": {
+     "value": "Patrick Kelleher",
+     "quote": "June 19, 2025\n\nPatrick Kelleher"
+    },
+    "start_date": {
+     "value": "August 19, 2025",
+     "quote": "in any event no later than August 19, 2025",
+     "note": "latest start date (“no later than”)"
+    },
+    "base_salary": {
+     "value": "$700,000",
+     "quote": "base salary of $700,000 on an annualized basis"
+    },
+    "work_location": {
+     "value": "Greenwich, CT",
+     "quote": "GXO’s headquarters in Greenwich, CT"
+    }
+   }
+  },
+  {
+   "doc_id": "EDGAR-kenvue",
+   "stem": "0000950157-25-000375_ex10-1",
+   "company": "Kenvue Inc.  (KVUE)  (CIK 0001944048)",
+   "file_date": "2025-05-08",
+   "url": "https://www.sec.gov/Archives/edgar/data/1944048/000095015725000375/ex10-1.htm",
+   "fields": {
+    "employer": {
+     "value": "Kenvue Brands LLC",
+     "quote": "your employer of record will be Kenvue Brands LLC"
+    },
+    "signatory": {
+     "value": "Luani Alvarado",
+     "quote": "Sincerely,\n\nLuani Alvarado"
+    },
+    "acceptance_deadline": {
+     "value": "May 7",
+     "quote": "returning this document by May 7 via secure email"
+    },
+    "joining_bonus": {
+     "value": "$2,500,000",
+     "quote": "an initial bonus of $2,500,000",
+     "note": "plus a contingent sign-on bonus of $4,000,000"
+    },
+    "candidate": {
+     "value": "Amit Banati",
+     "quote": "Mr. Amit Banati"
+    },
+    "start_date": {
+     "value": "May 12, 2025",
+     "quote": "Your expected start date is May 12, 2025"
+    },
+    "base_salary": {
+     "value": "$900,000.00",
+     "quote": "will be $900,000.00 (less"
+    },
+    "work_location": {
+     "value": "Summit, NJ",
+     "quote": "corporate headquarters in Summit, NJ will be your primary work location"
+    }
+   }
+  },
+  {
+   "doc_id": "EDGAR-eventbrite",
+   "stem": "0001475115-24-000196_offerletterdatednovember",
+   "company": "Eventbrite, Inc.  (EB)  (CIK 0001475115)",
+   "file_date": "2024-11-07",
+   "url": "https://www.sec.gov/Archives/edgar/data/1475115/000147511524000196/offerletterdatednovember.htm",
+   "fields": {
+    "employer": {
+     "value": "Eventbrite, Inc.",
+     "quote": "a position at Eventbrite, Inc. (“Company”)"
+    },
+    "hiring_manager": {
+     "value": "Chief Executive Officer",
+     "quote": "Reporting To: Chief Executive Officer",
+     "note": "title only: the letter names a role, not a person"
+    },
+    "signatory": {
+     "value": "Julia Hartz",
+     "quote": "Julia Hartz, CEO"
+    },
+    "document_deadline": {
+     "value": "within three (3) business days of your start date",
+     "quote": "Such documentation must be provided to us within three (3) business days of your start date",
+     "note": "relative expression"
+    },
+    "joining_bonus": {
+     "value": "$300,000",
+     "quote": "Sign-on Bonus: $300,000"
+    },
+    "candidate": {
+     "value": "Anand Gandhi",
+     "quote": "Dear Anand Gandhi"
+    },
+    "start_date": {
+     "value": "November 19, 2024",
+     "quote": "Start Date: November 19, 2024"
+    },
+    "base_salary": {
+     "value": "$460,000",
+     "quote": "Base Salary: $460,000 per annum"
+    },
+    "work_location": {
+     "value": "United States",
+     "quote": "Location: United States"
+    }
+   }
+  },
+  {
+   "doc_id": "EDGAR-methode",
+   "stem": "0000950170-24-101451_mei-ex10_1",
+   "company": "METHODE ELECTRONICS INC  (MEI)  (CIK 0000065270)",
+   "file_date": "2024-08-28",
+   "url": "https://www.sec.gov/Archives/edgar/data/65270/000095017024101451/mei-ex10_1.htm",
+   "fields": {
+    "employer": {
+     "value": "Methode Electronics, Inc.",
+     "quote": "Chief Financial Officer (“CFO”) of Methode Electronics, Inc. (the “Company”)"
+    },
+    "hiring_manager": {
+     "value": "President and Chief Executive Officer",
+     "quote": "report directly to the Company’s President and Chief Executive Officer",
+     "note": "title only: the letter names a role, not a person"
+    },
+    "signatory": {
+     "value": "Jonathan DeGaynor",
+     "quote": "By: /s/ Jonathan DeGaynor"
+    },
+    "acceptance_deadline": {
+     "value": "the date that is 14 days after the date of this letter",
+     "quote": "This offer is open for acceptance until the date that is 14 days after the date of this letter",
+     "note": "relative expression"
+    },
+    "joining_bonus": {
+     "value": "$200,000",
+     "quote": "cash sign-on bonus in the gross amount of $200,000",
+     "note": "a second cash sign-on bonus of $190,000 and an RSU sign-on grant follow"
+    },
+    "relocation_allowance": {
+     "value": "$300,000",
+     "quote": "up to a maximum of $300,000"
+    },
+    "candidate": {
+     "value": "Laura Kowalchik",
+     "quote": "Dear Ms. Laura Kowalchik"
+    },
+    "start_date": {
+     "value": "October 1, 2024",
+     "quote": "The start date of your employment will be October 1, 2024"
+    },
+    "base_salary": {
+     "value": "$600,000",
+     "quote": "Salary: $600,000 annually"
+    },
+    "work_location": {
+     "value": "Chicago, Illinois",
+     "quote": "principal office in Chicago, Illinois"
+    }
+   }
+  },
+  {
+   "doc_id": "EDGAR-biorad",
+   "stem": "0000012208-24-000054_ex101-employmentofferlette",
+   "company": "BIO-RAD LABORATORIES, INC.  (BIO, BIO-B)  (CIK 0000012208)",
+   "file_date": "2024-08-20",
+   "url": "https://www.sec.gov/Archives/edgar/data/12208/000001220824000054/ex101-employmentofferlette.htm",
+   "fields": {
+    "employer": {
+     "value": "Bio-Rad Laboratories",
+     "quote": "join Bio-Rad Laboratories as President & Chief Operating Officer"
+    },
+    "hiring_manager": {
+     "value": "Norman Schwartz",
+     "quote": "reporting directly to Norman Schwartz"
+    },
+    "signatory": {
+     "value": "Colleen Corey",
+     "quote": "/s/ Colleen Corey"
+    },
+    "acceptance_deadline": {
+     "value": "August 21, 2024",
+     "quote": "acceptance of this offer by, Wednesday, August 21, 2024"
+    },
+    "joining_bonus": {
+     "value": "$1.3 million",
+     "quote": "includes a $1.3 million sign-on bonus"
+    },
+    "relocation_allowance": {
+     "value": "$150,000",
+     "quote": "relocation credit of up to $150,000"
+    },
+    "candidate": {
+     "value": "Jon DiVincenzo",
+     "quote": "August 2, 2024\n\nJon DiVincenzo"
+    },
+    "start_date": {
+     "value": "September 9, 2024",
+     "quote": "Your target start date is Monday, September 9, 2024"
+    },
+    "base_salary": {
+     "value": "$665,000 USD",
+     "quote": "equivalent to $665,000 USD annually"
+    },
+    "work_location": {
+     "value": "Hercules",
+     "quote": "work in our Corporate Headquarters in Hercules"
+    }
+   }
+  },
+  {
+   "doc_id": "EDGAR-energous",
+   "stem": "0001193125-24-008638_d635893dex101",
+   "company": "Energous Corp  (WATT)  (CIK 0001575793)",
+   "file_date": "2024-01-16",
+   "url": "https://www.sec.gov/Archives/edgar/data/1575793/000119312524008638/d635893dex101.htm",
+   "fields": {
+    "employer": {
+     "value": "Energous Corporation",
+     "quote": "Energous Corporation (the “Company”) is pleased"
+    },
+    "hiring_manager": {
+     "value": "Cesar Johnston",
+     "quote": "report to the Company’s CEO, Cesar Johnston"
+    },
+    "signatory": {
+     "value": "Cesar Johnston",
+     "quote": "/s/ Cesar Johnston"
+    },
+    "acceptance_deadline": {
+     "value": "December 4th, 2023",
+     "quote": "close of business on Monday December 4th, 2023"
+    },
+    "joining_bonus": {
+     "value": "$50,000.00",
+     "quote": "eligible to receive a $50,000.00 (Fifty"
+    },
+    "candidate": {
+     "value": "Mallorie Burak",
+     "quote": "November 29, 2023\n\nMallorie Burak"
+    },
+    "start_date": {
+     "value": "January 15th, 2024",
+     "quote": "starting work with the Company on January 15th, 2024"
+    },
+    "base_salary": {
+     "value": "$395,00.00",
+     "quote": "annual base salary at the rate of $395,00.00",
+     "note": "amount as printed (typo in the filing)"
+    }
+   }
+  },
+  {
+   "doc_id": "EDGAR-illumina",
+   "stem": "0001110803-23-000078_exhibit103offerletter-jtha",
+   "company": "ILLUMINA, INC.  (ILMN)  (CIK 0001110803)",
+   "file_date": "2023-11-09",
+   "url": "https://www.sec.gov/Archives/edgar/data/1110803/000111080323000078/exhibit103offerletter-jtha.htm",
+   "fields": {
+    "employer": {
+     "value": "Illumina, Inc.",
+     "quote": "On behalf of Illumina, Inc. (“Illumina,”"
+    },
+    "hiring_manager": {
+     "value": "Board of Directors",
+     "quote": "reporting to our Board of Directors (the “Board”)",
+     "note": "title only: the letter names a role, not a person"
+    },
+    "signatory": {
+     "value": "Stephen P. MacMillan",
+     "quote": "By: /s/ Stephen P. MacMillan"
+    },
+    "acceptance_deadline": {
+     "value": "September 1, 2023",
+     "quote": "return the signed offer letter to me by September 1, 2023"
+    },
+    "joining_bonus": {
+     "value": "$500,000",
+     "quote": "one-time cash payment equal to $500,000 (the “Sign-On Bonus”)"
+    },
+    "candidate": {
+     "value": "Jacob Thaysen",
+     "quote": "Revised November 7, 2023\n\nJacob Thaysen"
+    },
+    "start_date": {
+     "value": "October 1, 2023",
+     "quote": "commencing employment with us by October 1, 2023",
+     "note": "latest start date (“no later than”)"
+    },
+    "base_salary": {
+     "value": "$1,000,000",
+     "quote": "annualized base salary of $1,000,000"
+    },
+    "work_location": {
+     "value": "San Diego, California",
+     "quote": "located at our corporate office in San Diego, California"
+    }
+   }
+  },
+  {
+   "doc_id": "EDGAR-invitae",
+   "stem": "0001501134-23-000081_exhibit101aschrankofferlet",
+   "company": "Invitae Corp  (CIK 0001501134)",
+   "file_date": "2023-09-27",
+   "url": "https://www.sec.gov/Archives/edgar/data/1501134/000150113423000081/exhibit101aschrankofferlet.htm",
+   "fields": {
+    "employer": {
+     "value": "Invitae Corporation",
+     "quote": "Offer of Employment with Invitae Corporation"
+    },
+    "hiring_manager": {
+     "value": "Chief Executive Officer",
+     "quote": "report directly to the Invitae Chief Executive Officer",
+     "note": "title only: the letter names a role, not a person"
+    },
+    "signatory": {
+     "value": "John Curran",
+     "quote": "/s/ John Curran"
+    },
+    "acceptance_deadline": {
+     "value": "September 22, 2023",
+     "quote": "return it to me by September 22, 2023"
+    },
+    "joining_bonus": {
+     "value": "$165,000.00",
+     "quote": "sign-on bonus in the gross amount of $165,000.00"
+    },
+    "candidate": {
+     "value": "Ana Schrank",
+     "quote": "September 20, 2023\n\nAna Schrank"
+    },
+    "start_date": {
+     "value": "October 2, 2023",
+     "quote": "join us on October 2, 2023 (the “Start Date”)"
+    },
+    "base_salary": {
+     "value": "$460,000.00",
+     "quote": "base salary of $460,000.00 per year"
+    },
+    "work_location": {
+     "ambiguous": "This will be a remote position."
+    }
+   }
+  },
+  {
+   "doc_id": "EDGAR-extreme",
+   "stem": "0001193125-23-113052_d498063dex101",
+   "company": "EXTREME NETWORKS INC  (EXTR)  (CIK 0001078271)",
+   "file_date": "2023-04-24",
+   "url": "https://www.sec.gov/Archives/edgar/data/1078271/000119312523113052/d498063dex101.htm",
+   "fields": {
+    "employer": {
+     "value": "Extreme Networks, Inc.",
+     "quote": "a position with Extreme Networks, Inc. (the “Company”)"
+    },
+    "hiring_manager": {
+     "value": "Ed Meyercord",
+     "quote": "Chief Executive Officer of the Company, Ed Meyercord"
+    },
+    "signatory": {
+     "value": "Kimberley Basnight",
+     "quote": "/s/ Kimberley Basnight"
+    },
+    "acceptance_deadline": {
+     "value": "April 21, 2023",
+     "quote": "remain in effect until 5:00 p.m. EDT on April 21, 2023"
+    },
+    "document_deadline": {
+     "value": "your first day of employment",
+     "quote": "as identified in the I-9, no later than your first day of employment",
+     "note": "relative expression"
+    },
+    "joining_bonus": {
+     "value": "$250,000",
+     "quote": "sign-on bonus in cash of $250,000"
+    },
+    "candidate": {
+     "value": "Kevin Rhodes",
+     "quote": "Mr. Kevin Rhodes"
+    },
+    "start_date": {
+     "value": "May 30, 2023",
+     "quote": "start date with Extreme will be May 30, 2023"
+    },
+    "base_salary": {
+     "value": "$500,000",
+     "quote": "annual salary of $500,000"
+    },
+    "work_location": {
+     "value": "Massachusetts",
+     "quote": "working remotely in Massachusetts"
+    }
+   }
+  },
+  {
+   "doc_id": "EDGAR-docusign",
+   "stem": "0001261333-22-000160_ex101_offerletterinhisuh-p",
+   "company": "DOCUSIGN, INC.  (DOCU)  (CIK 0001261333)",
+   "file_date": "2022-09-08",
+   "url": "https://www.sec.gov/Archives/edgar/data/1261333/000126133322000160/ex101_offerletterinhisuh-p.htm",
+   "fields": {
+    "employer": {
+     "value": "DocuSign, Inc.",
+     "quote": "a position with DocuSign, Inc. (the “Company”)"
+    },
+    "hiring_manager": {
+     "value": "Dan Springer",
+     "quote": "reporting to Dan Springer"
+    },
+    "signatory": {
+     "value": "Joan Burke",
+     "quote": "/s/ Joan Burke"
+    },
+    "acceptance_deadline": {
+     "value": "May 23, 2022",
+     "quote": "in the space provided below by May 23, 2022"
+    },
+    "document_deadline": {
+     "value": "within three (3) business days of your date of hire",
+     "quote": "Such documentation must be provided to us within three (3) business days of your date of hire",
+     "note": "relative expression"
+    },
+    "joining_bonus": {
+     "value": "$325,000.00",
+     "quote": "one-time signing bonus of $325,000.00"
+    },
+    "candidate": {
+     "value": "Inhi Cho Suh",
+     "quote": "May 19, 2022\n\nInhi Cho Suh"
+    },
+    "start_date": {
+     "value": "July 5, 2022",
+     "quote": "expected commencement date of July 5, 2022"
+    },
+    "base_salary": {
+     "value": "$500,000.00",
+     "quote": "($500,000.00 annualized)"
+    },
+    "work_location": {
+     "value": "San Francisco",
+     "quote": "based in our San Francisco office"
+    }
+   }
+  },
+  {
+   "doc_id": "EDGAR-fastly",
+   "stem": "0001517413-22-000115_exh101ceoofferletter1",
+   "company": "Fastly, Inc.  (FSLY)  (CIK 0001517413)",
+   "file_date": "2022-08-03",
+   "url": "https://www.sec.gov/Archives/edgar/data/1517413/000151741322000115/exh101ceoofferletter1.htm",
+   "fields": {
+    "employer": {
+     "value": "Fastly, Inc.",
+     "quote": "On behalf of Fastly, Inc. (“Fastly”"
+    },
+    "hiring_manager": {
+     "value": "Board of Directors",
+     "quote": "you will report to Company’s Board of Directors",
+     "note": "title only: the letter names a role, not a person"
+    },
+    "signatory": {
+     "value": "David Hornik",
+     "quote": "/s/ David Hornik"
+    },
+    "acceptance_deadline": {
+     "value": "August 2, 2022",
+     "quote": "return them to us by the close of business on August 2, 2022"
+    },
+    "joining_bonus": {
+     "value": "$1,000,000.00",
+     "quote": "one-time sign-on bonus of $1,000,000.00"
+    },
+    "candidate": {
+     "value": "Todd Nightingale",
+     "quote": "August 1, 2022\n\nTodd Nightingale"
+    },
+    "base_salary": {
+     "value": "$600,000.00",
+     "quote": "annual rate of $600,000.00"
+    },
+    "work_location": {
+     "value": "San Francisco, CA",
+     "quote": "Fastly’s office in San Francisco, CA",
+     "note": "or remotely from home"
+    }
+   }
+  },
+  {
+   "doc_id": "EDGAR-avaya",
+   "stem": "0001418100-22-000075_ex101",
+   "company": "Avaya Holdings Corp.  (CIK 0001418100)",
+   "file_date": "2022-07-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/1418100/000141810022000075/ex101.htm",
+   "fields": {
+    "employer": {
+     "value": "Avaya Inc.",
+     "quote": "President and Chief Executive Officer of Avaya Inc. (“Avaya”)"
+    },
+    "signatory": {
+     "value": "Shefali Shah",
+     "quote": "/s/ Shefali Shah"
+    },
+    "joining_bonus": {
+     "value": "$4,000,000",
+     "quote": "sign-on bonus in the amount of $4,000,000"
+    },
+    "candidate": {
+     "value": "Alan Masarek",
+     "quote": "Mr. Alan Masarek"
+    },
+    "start_date": {
+     "value": "August 1, 2022",
+     "quote": "Effective August 1, 2022, you will assume the role"
+    },
+    "base_salary": {
+     "value": "$1,000,000",
+     "quote": "Your annual base salary will be $1,000,000"
+    }
+   }
+  },
+  {
+   "doc_id": "EDGAR-ea",
+   "stem": "0001193125-22-023334_d268798dex101",
+   "company": "ELECTRONIC ARTS INC.  (EA)  (CIK 0000712515)",
+   "file_date": "2022-01-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/712515/000119312522023334/d268798dex101.htm",
+   "fields": {
+    "employer": {
+     "value": "Electronic Arts Inc.",
+     "quote": "full-time position with Electronic Arts Inc. (the “Company”)"
+    },
+    "hiring_manager": {
+     "value": "Andrew Wilson",
+     "quote": "You will report to Andrew Wilson"
+    },
+    "signatory": {
+     "value": "Andrew Wilson",
+     "quote": "/s/ Andrew Wilson"
+    },
+    "acceptance_deadline": {
+     "value": "seven days from when you receive it",
+     "quote": "valid for seven days from when you receive it",
+     "note": "relative expression"
+    },
+    "joining_bonus": {
+     "value": "$4,000,000",
+     "quote": "one-time sign-on bonus of $4,000,000"
+    },
+    "candidate": {
+     "value": "Christopher Suh",
+     "quote": "January 14, 2022\n\nChristopher Suh"
+    },
+    "start_date": {
+     "value": "April 3, 2022",
+     "quote": "no later than April 3, 2022 (“Start Date”)",
+     "note": "latest start date (“no later than”)"
+    },
+    "base_salary": {
+     "value": "$700,000",
+     "quote": "Your annual base salary will be $700,000"
+    },
+    "work_location": {
+     "value": "Redwood Shores, California",
+     "quote": "based out of EA’s Redwood Shores, California office"
+    }
+   }
+  },
+  {
+   "doc_id": "EDGAR-gamestop",
+   "stem": "0001193125-21-186732_d174400dex102",
+   "company": "GameStop Corp.  (GME)  (CIK 0001326380)",
+   "file_date": "2021-06-09",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326380/000119312521186732/d174400dex101.htm",
+   "fields": {
+    "employer": {
+     "value": "GameStop Texas, Ltd.",
+     "quote": "offer you employment with GameStop Texas, Ltd."
+    },
+    "hiring_manager": {
+     "value": "Chief Executive Officer",
+     "quote": "You will report to the Chief Executive Officer of the Company",
+     "note": "title only: the letter names a role, not a person"
+    },
+    "signatory": {
+     "value": "Dan L. Reed",
+     "quote": "/s/ Dan L. Reed"
+    },
+    "joining_bonus": {
+     "value": "$3,600,000",
+     "quote": "earn a total of $3,600,000 in sign-on bonuses",
+     "note": "paid in 48 monthly installments"
+    },
+    "candidate": {
+     "value": "Mike Recupero",
+     "quote": "Via Email:\n\nMike Recupero"
+    },
+    "start_date": {
+     "value": "July 12, 2021",
+     "quote": "mutually agreed upon date no later than July 12, 2021",
+     "note": "latest start date (“no later than”)"
+    },
+    "base_salary": {
+     "value": "$200,000",
+     "quote": "annualized base salary will be $200,000"
+    }
+   }
+  },
+  {
+   "doc_id": "EDGAR-jcpenney",
+   "stem": "0001166126-19-000016_exhibit101letteragreementp",
+   "company": "J C PENNEY CO INC  (CIK 0001166126)",
+   "file_date": "2019-04-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1166126/000116612619000016/exhibit101letteragreementp.htm",
+   "fields": {
+    "employer": {
+     "value": "J.C. Penney Corporation, Inc.",
+     "quote": "with J.C. Penney Corporation, Inc. (“J.C. Penney”)1"
+    },
+    "hiring_manager": {
+     "value": "Bill Wafford",
+     "quote": "Best Regards,\n\nBill Wafford",
+     "note": "the letter says “reporting to me”; the writer signs"
+    },
+    "signatory": {
+     "value": "Bill Wafford",
+     "quote": "Best Regards,\n\nBill Wafford"
+    },
+    "document_deadline": {
+     "value": "your first day",
+     "quote": "You will complete this form electronically on your first day",
+     "note": "relative expression"
+    },
+    "joining_bonus": {
+     "value": "$70,000",
+     "quote": "one-time cash sign-on bonus of $70,000"
+    },
+    "candidate": {
+     "value": "Steve Whaley",
+     "quote": "Exhibit 10.1\n\nSteve Whaley"
+    },
+    "start_date": {
+     "value": "April 29, 2019",
+     "quote": "Your start date will be April 29, 2019"
+    },
+    "base_salary": {
+     "value": "$500,000",
+     "quote": "Your annualized base salary will be $500,000."
+    },
+    "work_location": {
+     "value": "Plano, Texas",
+     "quote": "office will be in 6501 Legacy Drive, Plano, Texas 75024"
+    }
+   }
+  }
+ ]
+}

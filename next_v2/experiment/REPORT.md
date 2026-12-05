@@ -366,6 +366,43 @@ Does the 142M verifier's selectivity come from fine-tuning, or from the cross-en
   - CPU latency: not measured.
   - Only one seed and one model size were tried.
 
+## Real offer letters from SEC filings (2026-12-05)
+
+**Question:** do the offer-letter results hold on real letters? All numbers are measured locally.
+
+**Data** (`edgar_prep.py`):
+- **Selection:** a fixed rule applied before any system ran: EDGAR full-text search for `"offer letter" "sign-on bonus"` in Form 8-K EX-10 exhibits, most recent first, one letter per company, from 2017 on, offer letters to a named person only (no amendments or side letters), under 4,000 words. The first 20 that pass were kept; filed 2019 to 2026, 1,300 to 3,300 words.
+- **Labels:** all 13 fields per letter, in `edgar_labels.json` as (value, quote) pairs with the rules used: 175 present, 84 absent, 1 ambiguous. `annual_ctc` is always absent (US letters state no CTC) and `recruitment_agency` never appears.
+- **Provenance:** labels were drafted by Claude from the text. They are pending the author's review (`edgar_prep.py review`, then `apply`); these numbers will be rerun after it.
+- **Redistribution:** the text is fetched from EDGAR by script (generic research User-Agent) and not committed.
+
+**Run:** `run_edgar.sh`, description d1, every threshold frozen earlier (verifier t=0.97, GLiNER t=0.71, generative model as returned). No hosted model was called.
+
+| System | Recall | Absent FP | F1 | Recall, value at any occurrence |
+|---|---|---|---|---|
+| 142M verifier (offer-trained) | 0.314 | **0.060** | 0.375 | 0.360 |
+| Qwen3-0.6B fine-tuned, as returned | 0.440 | 0.179 | 0.484 | 0.480 |
+| GLiNER2.5-base | 0.497 | 0.762 | 0.424 | 0.634 |
+| qwen3.5:9b extract | 0.766 | 0.071 | **0.759** | 0.811 |
+| gemma4:e4b extract | **0.771** | 0.155 | 0.750 | 0.806 |
+| qwen3.5:4b extract | 0.720 | 0.071 | 0.730 | 0.766 |
+| ministral-3:8b extract | 0.691 | 0.095 | 0.680 | 0.760 |
+
+95% CIs are in `outputs/p1_tables.md` (section `edgar`).
+
+**Per field, found / present** (verifier, generative, qwen3.5:9b):
+- employer: 5, 6, 17 of 20;
+- candidate: 3, 12, 19 of 20;
+- joining_bonus: 10, 14, 19 of 20;
+- base_salary: 8, 10, 15 of 20;
+- signatory: 8, 10, 18 of 20.
+
+**Reading:**
+- **Local LLMs win clearly on real letters.** They lead by 0.2 to 0.4 F1, with absent false matches as low as the verifier's (0.071 vs 0.060).
+- **The two fine-tuned models swap order.** On the synthetic dev letters the verifier was ahead; here the generative model is (F1 0.484 vs 0.375). Neither transfers from synthetic training letters to real ones.
+- **The scoring rule is not the cause.** Counting a value at any occurrence instead of the labelled one raises recall by at most 0.14 and changes no ranking.
+- **Consistency:** this matches CUAD and FCC. For new real documents, the local LLM in the extract role is the stronger default.
+
 ## What this means for the plan
 
 - **Milestone A:** done, with a synthetic blind test. Human-written blind letters (PLAN A) are still needed before any transfer claim. The dev and CUAD results show why: every number dropped on text the generators did not produce.

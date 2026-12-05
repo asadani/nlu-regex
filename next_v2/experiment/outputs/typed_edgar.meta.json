@@ -1,0 +1,26 @@
+{
+  "engine": "typed",
+  "checkpoint": "fastino/gliner2.5-base-v1",
+  "revision": "07d99c0ba5d15cb3b24e0a236fa99bdd4ef87a5c",
+  "split": "edgar",
+  "keys": "named",
+  "window_words": 300,
+  "cache_threshold": 0.05,
+  "slots": [
+    "types"
+  ],
+  "threads": 4,
+  "device": "cpu",
+  "load_seconds": 3.59,
+  "parameters": 193581591,
+  "documents": 20,
+  "dataset_sha256": "5db930ea9958a650ced28e0010b6f843c86a7d4e797607e787d8799aee770e62",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "packages": {
+    "torch": "2.15.0",
+    "transformers": "5.24.1",
+    "gliner2": "2.2.0",
+    "calon": "0.1.0",
+    "huggingface-hub": "2.5.0"
+  }
+}

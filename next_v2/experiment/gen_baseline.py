@@ -164,7 +164,7 @@ def predict(args):
     assert len(null_id) == 1, null_id
     null_id = null_id[0]
     docs = load_docs(args.split)
-    slots = ["d1"] if args.split == "dev" else SLOTS
+    slots = ["d1"] if args.split in ("dev", "edgar") else SLOTS
     queries = [(did, sl, f) for did in sorted(docs)[: args.limit or None] for sl in slots for f in FIELDS
                if SPEC["fields"][f]["descriptions"][sl]["text"]]
     dest = OUT / f"gen_qwen3-0.6b_{args.split}.jsonl"
@@ -224,7 +224,7 @@ def main():
     t.add_argument("--longest", type=int, default=0)
     t.add_argument("--lr", type=float, default=1e-5)
     p = sub.add_parser("predict")
-    p.add_argument("split", choices=["calibration", "test", "dev"])
+    p.add_argument("split", choices=["calibration", "test", "dev", "edgar"])
     p.add_argument("--limit", type=int, default=0)
     p.add_argument("--batch", type=int, default=16)
     p.add_argument("--max-new", type=int, default=48)

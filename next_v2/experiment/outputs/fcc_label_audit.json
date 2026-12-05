@@ -1,0 +1,839 @@
+{
+  "_note": "RealKIE FCC label audit of absent advertiser/agency labels. Measured locally 2026-12-04. Document ids are the first 8 characters of RealKIE ids; no document text is reproduced (CC BY-NC 4.0).",
+  "rules": {
+    "billing": "name between 'Billing Address:' and 'Attention: Accounts Payable' (agrees with the Agency label on 40/42 labelled invoices; both disagreements label the station as agency)",
+    "inaccount": "name after 'In Account' (agrees 7/8; the disagreement labels the station)",
+    "and": "first party after the station block of a 'Contract Agreement Between ... And:' header (agrees 32/35; the 3 misses are parsing artefacts)"
+  },
+  "summary": [
+    {
+      "split": "fcc_cal",
+      "field": "advertiser",
+      "verdict": "label gap: client/advertiser printed",
+      "n": 3
+    },
+    {
+      "split": "fcc_cal",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "n": 6
+    },
+    {
+      "split": "fcc_cal",
+      "field": "agency",
+      "verdict": "not checked",
+      "n": 14
+    },
+    {
+      "split": "fcc_test",
+      "field": "advertiser",
+      "verdict": "label gap: client/advertiser printed",
+      "n": 5
+    },
+    {
+      "split": "fcc_test",
+      "field": "advertiser",
+      "verdict": "unlabelled invoice",
+      "n": 1
+    },
+    {
+      "split": "fcc_test",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "n": 13
+    },
+    {
+      "split": "fcc_test",
+      "field": "agency",
+      "verdict": "no agency printed (rep-firm NCC invoice)",
+      "n": 6
+    },
+    {
+      "split": "fcc_test",
+      "field": "agency",
+      "verdict": "self",
+      "n": 1
+    },
+    {
+      "split": "fcc_test",
+      "field": "agency",
+      "verdict": "unclear",
+      "n": 1
+    },
+    {
+      "split": "fcc_test",
+      "field": "agency",
+      "verdict": "unlabelled invoice",
+      "n": 1
+    },
+    {
+      "split": "fcc_train",
+      "field": "advertiser",
+      "verdict": "label gap: client/advertiser printed",
+      "n": 9
+    },
+    {
+      "split": "fcc_train",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "n": 19
+    },
+    {
+      "split": "fcc_train",
+      "field": "agency",
+      "verdict": "not checked",
+      "n": 28
+    }
+  ],
+  "records": [
+    {
+      "split": "fcc_train",
+      "doc": "05f7e64e",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "060800ba",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "0c4e9e41",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "template rule 'billing'"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "0cd1d101",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "template rule 'billing'"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "15ca891e",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "hand: contract And: party (OCR broke the rule's phone-line anchor)"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "171e4443",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "template rule 'billing'"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "18a21e55",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "1b29577b",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "29889443",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "template rule 'billing'"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "30af1697",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "template rule 'billing'"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "31b0a0e3",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "template rule 'and'"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "3350e79a",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "3819d302",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "40c97b96",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "41080046",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "template rule 'inaccount'"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "4128be14",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "template rule 'billing'"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "4866533f",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "4deb3c22",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "template rule 'and'"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "5b4d2cc8",
+      "field": "advertiser",
+      "verdict": "label gap: client/advertiser printed",
+      "method": "hand (test 2026-12-01; train/val 2026-12-04)"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "5b4d2cc8",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "5f123a4d",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "63478145",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "template rule 'billing'"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "6e60d3ee",
+      "field": "advertiser",
+      "verdict": "label gap: client/advertiser printed",
+      "method": "hand (test 2026-12-01; train/val 2026-12-04)"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "730ee1ed",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "750c0f5c",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "7f28c20d",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "8205bc62",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "8b23d98b",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "8dce2d25",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "template rule 'billing'"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "8e69f35e",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "a8d44982",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "template rule 'and'"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "a99ae1b2",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "template rule 'billing'"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "ae460e31",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "b0db3694",
+      "field": "advertiser",
+      "verdict": "label gap: client/advertiser printed",
+      "method": "hand (test 2026-12-01; train/val 2026-12-04)"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "b3e6e1c3",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "b60ea1a2",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "template rule 'billing'"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "b6966d06",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "b925ec06",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "template rule 'billing'"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "bb6dd0d3",
+      "field": "advertiser",
+      "verdict": "label gap: client/advertiser printed",
+      "method": "hand (test 2026-12-01; train/val 2026-12-04)"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "c7704e68",
+      "field": "advertiser",
+      "verdict": "label gap: client/advertiser printed",
+      "method": "hand (test 2026-12-01; train/val 2026-12-04)"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "c96d4cb8",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "cd923f9a",
+      "field": "advertiser",
+      "verdict": "label gap: client/advertiser printed",
+      "method": "hand (test 2026-12-01; train/val 2026-12-04)"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "cd923f9a",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "ce5e8da4",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "d3abda8c",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "template rule 'billing'"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "d41dd4fd",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "e111a630",
+      "field": "advertiser",
+      "verdict": "label gap: client/advertiser printed",
+      "method": "hand (test 2026-12-01; train/val 2026-12-04)"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "e111a630",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "e410938c",
+      "field": "advertiser",
+      "verdict": "label gap: client/advertiser printed",
+      "method": "hand (test 2026-12-01; train/val 2026-12-04)"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "e410938c",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "hand: explicit 'Agency:' field"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "e53c7fc3",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "e5fd9c71",
+      "field": "advertiser",
+      "verdict": "label gap: client/advertiser printed",
+      "method": "hand (test 2026-12-01; train/val 2026-12-04)"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "e5fd9c71",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "e661413a",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "e886440f",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "template rule 'billing'"
+    },
+    {
+      "split": "fcc_train",
+      "doc": "ff3ba4bb",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_cal",
+      "doc": "08e2649c",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_cal",
+      "doc": "1220d048",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "template rule 'and'"
+    },
+    {
+      "split": "fcc_cal",
+      "doc": "33fe0051",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_cal",
+      "doc": "52f1588f",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "template rule 'billing'"
+    },
+    {
+      "split": "fcc_cal",
+      "doc": "5b79d718",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_cal",
+      "doc": "77e4c8df",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_cal",
+      "doc": "796ff005",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_cal",
+      "doc": "7c4e113a",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "template rule 'billing'"
+    },
+    {
+      "split": "fcc_cal",
+      "doc": "8064c51e",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_cal",
+      "doc": "9a5b4d80",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_cal",
+      "doc": "acd999ab",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_cal",
+      "doc": "beedfe69",
+      "field": "advertiser",
+      "verdict": "label gap: client/advertiser printed",
+      "method": "hand (test 2026-12-01; train/val 2026-12-04)"
+    },
+    {
+      "split": "fcc_cal",
+      "doc": "c86d3402",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_cal",
+      "doc": "cb4e0286",
+      "field": "advertiser",
+      "verdict": "label gap: client/advertiser printed",
+      "method": "hand (test 2026-12-01; train/val 2026-12-04)"
+    },
+    {
+      "split": "fcc_cal",
+      "doc": "cd3fc779",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_cal",
+      "doc": "cee75ca6",
+      "field": "advertiser",
+      "verdict": "label gap: client/advertiser printed",
+      "method": "hand (test 2026-12-01; train/val 2026-12-04)"
+    },
+    {
+      "split": "fcc_cal",
+      "doc": "cee75ca6",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_cal",
+      "doc": "cfa6bc56",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_cal",
+      "doc": "d5db82c9",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_cal",
+      "doc": "dbaedc32",
+      "field": "agency",
+      "verdict": "not checked",
+      "method": "no template rule fired; not read by hand"
+    },
+    {
+      "split": "fcc_cal",
+      "doc": "e8dcdc39",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "hand: contract And: party (rule parse artefact)"
+    },
+    {
+      "split": "fcc_cal",
+      "doc": "e8dda1aa",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "template rule 'billing'"
+    },
+    {
+      "split": "fcc_cal",
+      "doc": "fa565ac4",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "template rule 'billing'"
+    },
+    {
+      "split": "fcc_test",
+      "doc": "001368e7",
+      "field": "agency",
+      "verdict": "no agency printed (rep-firm NCC invoice)",
+      "method": "hand"
+    },
+    {
+      "split": "fcc_test",
+      "doc": "0c371eff",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "template rule 'billing'"
+    },
+    {
+      "split": "fcc_test",
+      "doc": "12c9a2ef",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "template rule 'billing'"
+    },
+    {
+      "split": "fcc_test",
+      "doc": "2da34ee2",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "template rule 'inaccount'"
+    },
+    {
+      "split": "fcc_test",
+      "doc": "2e5b0210",
+      "field": "agency",
+      "verdict": "no agency printed (rep-firm NCC invoice)",
+      "method": "hand"
+    },
+    {
+      "split": "fcc_test",
+      "doc": "409dc90c",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "hand: contract And: party"
+    },
+    {
+      "split": "fcc_test",
+      "doc": "50e857bb",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "hand: billing-address party (Attention: a named person)"
+    },
+    {
+      "split": "fcc_test",
+      "doc": "538a2870",
+      "field": "advertiser",
+      "verdict": "unlabelled invoice",
+      "method": "hand (2026-12-01)"
+    },
+    {
+      "split": "fcc_test",
+      "doc": "538a2870",
+      "field": "agency",
+      "verdict": "unlabelled invoice",
+      "method": "hand (2026-12-01)"
+    },
+    {
+      "split": "fcc_test",
+      "doc": "53a6c47c",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "hand: contract And: party"
+    },
+    {
+      "split": "fcc_test",
+      "doc": "60f988e4",
+      "field": "advertiser",
+      "verdict": "label gap: client/advertiser printed",
+      "method": "hand (test 2026-12-01; train/val 2026-12-04)"
+    },
+    {
+      "split": "fcc_test",
+      "doc": "60f988e4",
+      "field": "agency",
+      "verdict": "no agency printed (rep-firm NCC invoice)",
+      "method": "hand"
+    },
+    {
+      "split": "fcc_test",
+      "doc": "61a83e9c",
+      "field": "advertiser",
+      "verdict": "label gap: client/advertiser printed",
+      "method": "hand (test 2026-12-01; train/val 2026-12-04)"
+    },
+    {
+      "split": "fcc_test",
+      "doc": "69585c00",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "hand: billing-address party, printed after the advertiser block"
+    },
+    {
+      "split": "fcc_test",
+      "doc": "6bbc8613",
+      "field": "advertiser",
+      "verdict": "label gap: client/advertiser printed",
+      "method": "hand (test 2026-12-01; train/val 2026-12-04)"
+    },
+    {
+      "split": "fcc_test",
+      "doc": "6bbc8613",
+      "field": "agency",
+      "verdict": "no agency printed (rep-firm NCC invoice)",
+      "method": "hand"
+    },
+    {
+      "split": "fcc_test",
+      "doc": "a307db5b",
+      "field": "agency",
+      "verdict": "unclear",
+      "method": "hand: UNCLEAR: mailing-address firm, no commission; kept scored"
+    },
+    {
+      "split": "fcc_test",
+      "doc": "a9ab7db7",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "hand: billing-address party, after the station block"
+    },
+    {
+      "split": "fcc_test",
+      "doc": "afca435e",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "template rule 'billing'"
+    },
+    {
+      "split": "fcc_test",
+      "doc": "c7861ee1",
+      "field": "advertiser",
+      "verdict": "label gap: client/advertiser printed",
+      "method": "hand (test 2026-12-01; train/val 2026-12-04)"
+    },
+    {
+      "split": "fcc_test",
+      "doc": "c7861ee1",
+      "field": "agency",
+      "verdict": "no agency printed (rep-firm NCC invoice)",
+      "method": "hand"
+    },
+    {
+      "split": "fcc_test",
+      "doc": "c8c4f74b",
+      "field": "agency",
+      "verdict": "self",
+      "method": "hand: SELF: contract And: party is the campaign itself (labelled as agency on other self-billed invoices); kept scored"
+    },
+    {
+      "split": "fcc_test",
+      "doc": "d2ccb81a",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "template rule 'billing'"
+    },
+    {
+      "split": "fcc_test",
+      "doc": "e49adeaf",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "hand: billing-address party, after the station block"
+    },
+    {
+      "split": "fcc_test",
+      "doc": "e7f4d1e1",
+      "field": "agency",
+      "verdict": "no agency printed (rep-firm NCC invoice)",
+      "method": "hand"
+    },
+    {
+      "split": "fcc_test",
+      "doc": "e90e1d32",
+      "field": "advertiser",
+      "verdict": "label gap: client/advertiser printed",
+      "method": "hand (test 2026-12-01; train/val 2026-12-04)"
+    },
+    {
+      "split": "fcc_test",
+      "doc": "ef0a30c8",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "template rule 'billing'"
+    },
+    {
+      "split": "fcc_test",
+      "doc": "f96cdd90",
+      "field": "agency",
+      "verdict": "label gap: agency printed",
+      "method": "hand: billing-address party, after the station block"
+    }
+  ]
+}

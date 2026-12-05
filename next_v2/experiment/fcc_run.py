@@ -233,6 +233,12 @@ def system_preds(system, split):
 # the unlabelled invoice is dropped and advertiser-absent outcomes are not scored.
 AUDIT_DROP = {"538a2870"}
 AUDIT_SKIP_ABSENT = {"advertiser"}
+# Audit v2 (2026-12-04, outputs/fcc_label_audit.json): in these 13 agency-"absent" test invoices an agency
+# is printed in the slot that is labelled Agency on other invoices of the same template (billing-address
+# party, "In Account With" party, contract "And:" party). With audit="v2", those agency queries are also
+# not scored. The remaining 8 agency-absent test queries are scored.
+AUDIT2_AGENCY_GAPS = {"0c371eff", "12c9a2ef", "2da34ee2", "afca435e", "d2ccb81a", "ef0a30c8",  # template rules
+                      "409dc90c", "50e857bb", "53a6c47c", "69585c00", "a9ab7db7", "e49adeaf", "f96cdd90"}  # read by hand
 
 
 def evaluate(preds, split, t, boot=0, seed=0, slots=SLOTS, audit=False):
@@ -245,6 +251,8 @@ def evaluate(preds, split, t, boot=0, seed=0, slots=SLOTS, audit=False):
             for f in FIELDS:
                 g = d["fields"][f]
                 if audit and f in AUDIT_SKIP_ABSENT and g["status"] == "absent":
+                    continue
+                if audit == "v2" and f == "agency" and g["status"] == "absent" and did[:8] in AUDIT2_AGENCY_GAPS:
                     continue
                 p = preds.get((did, slot, f))
                 if p is not None and p["score"] < t:

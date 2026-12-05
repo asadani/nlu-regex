@@ -216,6 +216,17 @@ A 142M verifier was trained on FCC train (51,738 pairs, `models/verifier-fcc`). 
 - The "audited" score drops the unlabelled invoice and does not score advertiser-absent cases (`fcc_run.AUDIT_*`).
 - The audit lowers absent false matches for every system but does not change the ranking.
 
+**Extended FCC label audit (2026-12-04).** I checked every absent `advertiser` label in train and val, and every absent `agency` label in all three splits. The record is `outputs/fcc_label_audit.json` (document ids and verdicts only, no RealKIE text).
+- **Method.** Three invoice templates print the agency in a fixed slot. On invoices where agency *is* labelled, the slot agrees with the label on 40/42, 7/8 and 32/35 of them: the billing-address party, the "In Account With" party, and the contract "And:" party. Every disagreement is a parsing artefact or labels the station as the agency. I applied these slots to the agency-absent invoices and read the rest of the test ones by hand.
+- **Advertiser.** All 12 advertiser-absent invoices in train and val print the client (a "Customer:", "Client:" or "For:" line, or the title). With the 6 test cases, none of the 18 advertiser-absent labels in FCC is a real absence.
+- **Agency, test.** 13 of the 21 agency-absent invoices (after dropping `538a2870`) print an agency in the labelled slot. Six are rep-firm (NCC) invoices with no agency named. One is self-billed by the campaign, and one is unclear.
+- **Agency, train and val.** At least 19 of 47 (train) and 6 of 20 (val) are label gaps. Those without a matching template were not read, so these are lower bounds.
+- **What it means.**
+  - The FCC verifier was trained with these gaps as "absent" negatives, so its abstention may be penalised twice: in training and in scoring.
+  - `fcc_run.evaluate(audit="v2")` also skips the 13 test agency gaps. That leaves 28 absent queries at d1, so the intervals are wide.
+  - Absent false matches drop for almost every system (FCC verifier 0.537 → 0.321; Haiku extract 0.293 → 0.107; qwen3.5:9b extract 0.585 → 0.536). F1 moves by 0.01–0.02. The ranking does not change.
+  - The tables below keep the first audit. The `fcc_test_audited2` section of `outputs/p1_tables.md` has the full v2 numbers.
+
 **Results** (F1, absent false-match rate in brackets; CIs in `outputs/p1_tables.md`):
 
 | System | Synthetic test (7 desc.) | Dev pilot (d1) | CUAD test (d1) | FCC test, audited (d1) |
@@ -284,6 +295,44 @@ Names-only ablation (same thresholds rule): synthetic F1 0.781 with absent FP 0.
 **What it shows.** GLiFormer abstains better than GLiNER on synthetic letters (50% vs 66% absent false matches) and is the strongest off-the-shelf extractor on the dev pilot and FCC, but it still answers half of the absent-field queries on in-distribution letters and most of them on real documents. On CUAD it is worse than GLiNER. Its worst-description recall (0.689) is also lower than GLiNER's (0.846), so it is more sensitive to wording. No threshold reaches absent FP ≤ 0.10 on CUAD or FCC at useful recall (fp10 recall 0.01 and 0.09). Finding 1 stands with a newer and larger encoder. The vendor's own evaluation does not measure absent fields.
 
 **Time.** About 2.6 hours wall-clock on CPU for all test splits in two parallel jobs, plus 16 minutes per calibration run. CUAD dominates (about 8,000 windows per split across the three descriptions).
+
+## Candidate-list length as a controlled variable (2026-12-04)
+
+Do small LLMs in the decide role answer missing fields more often as the candidate list grows? The script is `cand_length.py` and the results are in `outputs/cand_length.json`. All numbers are measured locally on the M5 Pro GPU through Ollama. I used the same system message, prompt wording, schema and settings as the decide role.
+
+- **Letters.** The 32 synthetic test letters of the "absent" variant, description d1. Each letter has 12 fields: 4 absent, so 128 absent queries per condition.
+  - `work_location` is left out. It is the only location field, so no other field's value can serve as a role-free distractor.
+- **List length.** N ∈ {1, 2, 4, 8, 16} candidates per field. A present field gets its gold occurrence plus N−1 distractors; an absent field gets N distractors.
+- **Distractors**, in this order:
+  - same-type candidates from the letter itself, excluding the gold value;
+  - then same-type values labelled as a different field in letters of other families, so no distractor has the described role.
+- **Two arms:**
+  - *matched*: the prompt shows only the passages in the lists.
+  - *fixed*: the prompt always shows the N=16 passages (about 39k characters), and only the "choose from" list changes.
+
+**Absent false-match rate** (128 absent queries per cell; Δ = N16 − N1 with a 95% bootstrap CI over letters):
+
+| Model | Arm | N=1 | 2 | 4 | 8 | 16 | Δ 95% CI |
+|---|---|---|---|---|---|---|---|
+| qwen3.5:9b | matched | 0.76 | 0.73 | 0.76 | 0.97 | 0.99 | [0.11, 0.38] |
+| qwen3.5:9b | fixed | 1.00 | 1.00 | 0.98 | 1.00 | 0.99 | [−0.02, 0.00] |
+| ministral-3:8b | matched | 0.05 | 0.13 | 0.20 | 0.66 | 0.88 | [0.78, 0.88] |
+| ministral-3:8b | fixed | 0.61 | 0.73 | 0.75 | 0.88 | 0.88 | [0.17, 0.36] |
+| gemma4:e4b | matched | 0.80 | 0.54 | 0.66 | 0.96 | 1.00 | [0.11, 0.30] |
+| gemma4:e4b | fixed | 0.99 | 0.97 | 0.97 | 0.98 | 1.00 | [0.00, 0.02] |
+| qwen3.5:4b | matched | 0.77 | 0.75 | 0.95 | 1.00 | 1.00 | [0.16, 0.33] |
+| qwen3.5:4b | fixed | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | [0.00, 0.00] |
+
+**What it shows:**
+- **Longer lists, more answers.** When the prompt grows with the lists, all four models answer missing fields more often as N rises, and every Δ interval excludes zero. Ministral goes from 0.05 to 0.88.
+- **Prompt size matters most.** With the 16-candidate prompt fixed, three of the four models answer almost every missing field even when only one candidate is allowed. At N=1 the fixed arm is 0.61–1.00, against 0.05–0.80 in the matched arm.
+- **List length adds something of its own,** but this is visible only for Ministral: 0.61 → 0.88 at fixed prompt size. The other three are already at the ceiling.
+- **The paper's claim, restated.** "The effect grows with candidate count" holds, but mainly through how many candidate passages the model reads, not how many it may choose from.
+
+**Limits:**
+- **Foreign passages.** From N=8 on, and in every fixed-arm prompt, most distractors come from other letters. "More passages" and "passages from other documents" are therefore confounded.
+- **Accuracy at large N is not interpretable.** Present-field accuracy collapses with N (qwen3.5:9b goes from 1.00 to 0.14), mostly because models pick passages from other letters. Those passages are labelled as other fields, but their ±200-character context often contains the queried role's wording, so they are partly artefacts of the design.
+- **What would separate them:** long single documents with many genuine same-type values.
 
 ## What this means for the plan
 

@@ -93,6 +93,25 @@ Bootstrap 95% CIs over documents (synthetic: over letter families). Synthetic te
 | keyword rules t=1.0 | baseline | 0.445 [0.38, 0.51] | 0.445 | 0.390 [0.25, 0.57] | 0.487 [0.42, 0.55] |  |  |
 | GLiNER t=0.79 | baseline | 0.401 [0.34, 0.47] | 0.401 | 0.512 [0.36, 0.68] | 0.422 [0.36, 0.48] |  |  |
 
+## fcc_test_audited2
+
+| system | kind | recall | worst | absent FP | F1 | swap | p50 s |
+|---|---|---|---|---|---|---|---|
+| 142M verifier (FCC-trained) t=0.2 | verifier | 0.824 [0.77, 0.87] | 0.824 | 0.321 [0.16, 0.53] | 0.836 [0.79, 0.87] |  |  |
+| qwen3.5-9b (9B) extract | local LLM | 0.890 [0.85, 0.93] | 0.890 | 0.536 [0.32, 0.75] | 0.883 [0.84, 0.92] |  | 19.4 |
+| qwen3.5-4b (4B) extract | local LLM | 0.871 [0.83, 0.91] | 0.871 | 0.536 [0.35, 0.73] | 0.855 [0.81, 0.89] |  | 6.0 |
+| gemma4-e4b (4B eff.) extract | local LLM | 0.843 [0.79, 0.89] | 0.843 | 0.464 [0.30, 0.65] | 0.838 [0.79, 0.89] |  | 3.5 |
+| ministral-3-8b (8B) extract | local LLM | 0.734 [0.65, 0.81] | 0.734 | 0.250 [0.10, 0.44] | 0.771 [0.70, 0.83] |  | 9.1 |
+| qwen3.5-9b (9B) decide | local LLM | 0.348 [0.30, 0.40] | 0.348 | 0.893 [0.67, 1.00] | 0.339 [0.29, 0.39] |  | 41.6 |
+| ministral-3-8b (8B) decide | local LLM | 0.132 [0.09, 0.19] | 0.132 | 0.107 [0.00, 0.21] | 0.155 [0.10, 0.22] |  | 12.5 |
+| qwen3.5-4b (4B) decide | local LLM | 0.147 [0.11, 0.18] | 0.147 | 0.893 [0.67, 1.00] | 0.142 [0.10, 0.18] |  | 14.3 |
+| gemma4-e4b (4B eff.) decide | local LLM | 0.116 [0.09, 0.15] | 0.116 | 0.786 [0.58, 0.97] | 0.115 [0.08, 0.15] |  | 9.2 |
+| anthropic-claude-haiku-5.5 (hosted) extract | hosted reference | 0.918 [0.88, 0.95] | 0.918 | 0.107 [0.00, 0.24] | 0.930 [0.90, 0.96] |  | 5.6 |
+| anthropic-claude-haiku-5.5 (hosted) decide | hosted reference | 0.862 [0.81, 0.91] | 0.862 | 0.286 [0.13, 0.50] | 0.873 [0.82, 0.92] |  | 6.1 |
+| GLiFormer 0.4B v1.5 (0.8B) t=0.14 | baseline | 0.577 [0.51, 0.64] | 0.577 | 0.821 [0.67, 0.96] | 0.558 [0.50, 0.62] |  |  |
+| keyword rules t=1.0 | baseline | 0.445 [0.38, 0.51] | 0.445 | 0.143 [0.03, 0.29] | 0.497 [0.43, 0.56] |  |  |
+| GLiNER t=0.79 | baseline | 0.401 [0.34, 0.47] | 0.401 | 0.357 [0.19, 0.55] | 0.430 [0.37, 0.49] |  |  |
+
 ## latency (quiet machine)
 
 Same 40 synthetic test letters, description d1, one call per letter covering all 13 fields. LLMs: Ollama on the M5 Pro GPU, model pre-loaded (run_timing.sh). Verifier: CPU, 4 threads, typed proposer + trained verifier, 96 letters (outputs/latency.json).

@@ -268,6 +268,41 @@ def live():
 
 live()
 
+
+@st.fragment(run_every="20s")
+def cand_length_panel():
+    """Candidate-list length experiment (cand_length.py): progress and absent false matches by N."""
+    files = sorted(OUT.glob("candlen_*.jsonl"))
+    if not files:
+        return
+    import cand_length as CL
+    st.header("Candidate-list length experiment")
+    expected = 32 * (len(CL.NS) * len(CL.ARMS) - 1)
+    prog, cells = [], []
+    for model in CL.MODELS:
+        p = CL.dest(model)
+        raw = read_rows(p) if p.exists() else []
+        secs = [r["seconds"] for r in raw if r.get("seconds")]
+        prog.append({"model": model, "done": len(raw), "expected": expected, "progress": len(raw) / expected,
+                     "median s": round(statistics.median(secs), 1) if secs else None})
+        rows = CL.rows_of(model)
+        for arm in CL.ARMS:
+            for n in CL.NS:
+                r = CL.rates([x for x in rows if x["arm"] == arm and x["n"] == n])
+                if r["absent_fp"] is not None:
+                    cells.append({"model": model, "arm": arm, "N": n, "absent FP": r["absent_fp"], "present acc": r["present_acc"]})
+    st.dataframe(pd.DataFrame(prog), hide_index=True, width="stretch",
+                 column_config={"progress": st.column_config.ProgressColumn("progress", min_value=0, max_value=1, format="percent")})
+    if cells:
+        df = pd.DataFrame(cells)
+        for metric in ("absent FP", "present acc"):
+            st.altair_chart(alt.Chart(df).mark_line(point=True).encode(
+                x=alt.X("N:O"), y=alt.Y(f"{metric}:Q", scale=alt.Scale(domain=[0, 1])), color="model", strokeDash="arm")
+                .properties(height=220, title=metric + " (partial while running)"), width="stretch")
+
+
+cand_length_panel()
+
 st.header("Results so far")
 st.caption("The fine-tuned 142M verifier rows are the reference. LLM outputs are used as returned (no threshold). "
            "Rows marked partial include only the documents finished so far.")

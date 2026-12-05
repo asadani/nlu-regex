@@ -3,8 +3,9 @@
 Every number is measured locally, with a document-level bootstrap (1000 resamples, seed 0).
 - synthetic test: all 7 descriptions; verifier at its frozen offer threshold t=0.97
 - dev, CUAD test, FCC test: description d1 only (the LLM runs used d1 only)
-- FCC is scored twice: as labelled, and "audited" (fcc_run.AUDIT_*: drop the unlabelled invoice,
-  do not score advertiser-absent cases, which the hand check found to be label gaps)
+- FCC is scored three times: as labelled; "audited" (fcc_run.AUDIT_*: drop the unlabelled invoice,
+  do not score advertiser-absent cases, which the hand check found to be label gaps); and "audited2",
+  which also skips the 13 agency-absent test queries where an agency is printed (fcc_run.AUDIT2_AGENCY_GAPS)
 LLM outputs are used as returned (no threshold). A document an LLM call failed on counts as "no answer".
 
     ~/.venvs/nlu-regex/bin/python p1_tables.py      # writes outputs/p1_tables.{json,md}
@@ -24,9 +25,13 @@ import llm_baseline as L  # noqa: E402
 import score as offer_score  # noqa: E402
 
 BOOT = 1000
-SPLITS = ["test", "dev", "cuad_test", "fcc_test", "fcc_test_audited"]
+SPLITS = ["test", "dev", "cuad_test", "fcc_test", "fcc_test_audited", "fcc_test_audited2"]
 LOCAL = ["qwen3.5-9b", "qwen3.5-4b", "ministral-3-8b", "gemma4-e4b"]
 SIZE = {"qwen3.5-9b": "9B", "qwen3.5-4b": "4B", "ministral-3-8b": "8B", "gemma4-e4b": "4B eff."}
+
+
+AUDIT = {"fcc_test": False, "fcc_test_audited": True, "fcc_test_audited2": "v2"}
+FCC_SPLITS = tuple(AUDIT)
 
 
 def read_jsonl(path):
@@ -35,7 +40,7 @@ def read_jsonl(path):
 
 def ev(preds, split, slots):
     if split.startswith("fcc"):
-        return fcc_run.evaluate(preds, "fcc_test", 0.0, boot=BOOT, slots=slots, audit=split.endswith("audited"))
+        return fcc_run.evaluate(preds, "fcc_test", 0.0, boot=BOOT, slots=slots, audit=AUDIT[split])
     if split.startswith("cuad"):
         return cuad_run.evaluate(preds, split, 0.0, boot=BOOT, slots=slots)
     return offer_score.evaluate(preds, split, slots=slots, boot=BOOT)
@@ -71,9 +76,9 @@ def verifier_rows():
     for system, label in (("trained-fcc", "142M verifier (FCC-trained)"), ("rules", "keyword rules"), ("gliner", "GLiNER")):
         t = fr["points"][system]["threshold"]
         p = fcc_run.system_preds(system, "fcc_test")
-        for split in ("fcc_test", "fcc_test_audited"):
+        for split in FCC_SPLITS:
             rows.append(row(f"{label} t={t}", "verifier" if system == "trained-fcc" else "baseline", split,
-                            fcc_run.evaluate(p, "fcc_test", t, boot=BOOT, slots=["d1"], audit=split.endswith("audited"))))
+                            fcc_run.evaluate(p, "fcc_test", t, boot=BOOT, slots=["d1"], audit=AUDIT[split])))
     return rows
 
 
@@ -103,9 +108,9 @@ def encoder_rows():
         if system == "gliformer" and system in fr["points"]:  # GLiNER's FCC rows come from verifier_rows()
             t = fr["points"][system]["threshold"]
             p = fcc_run.system_preds(system, "fcc_test")
-            for split in ("fcc_test", "fcc_test_audited"):
+            for split in FCC_SPLITS:
                 rows.append(row(f"{label} t={t}", "baseline", split,
-                                fcc_run.evaluate(p, "fcc_test", t, boot=BOOT, slots=["d1"], audit=split.endswith("audited"))))
+                                fcc_run.evaluate(p, "fcc_test", t, boot=BOOT, slots=["d1"], audit=AUDIT[split])))
     return rows
 
 
@@ -126,7 +131,7 @@ def llm_rows():
         label = f"{model} ({SIZE.get(model, 'hosted')}) {role}"
         extra = {"role": role, "model": model, "p50_s": statistics.median(secs), "calls": len(raw),
                  "cost": round(sum(r.get("cost") or 0 for r in raw), 4)}
-        for sp in ([split, split + "_audited"] if split == "fcc_test" else [split]):
+        for sp in (FCC_SPLITS if split == "fcc_test" else [split]):
             rows.append(row(label, kind, sp, ev(preds, sp, slots), extra))
     return rows
 

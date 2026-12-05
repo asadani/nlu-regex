@@ -7,6 +7,8 @@ Bootstrap 95% CIs over documents (synthetic: over letter families). Synthetic te
 | system | kind | recall | worst | absent FP | F1 | swap | p50 s |
 |---|---|---|---|---|---|---|---|
 | 142M verifier (offer-trained) t=0.97 | verifier | 0.862 [0.85, 0.88] | 0.781 | 0.080 [0.05, 0.11] | 0.905 [0.89, 0.92] | 563/896 |  |
+| Qwen3-0.6B fine-tuned, as returned t=0.5 | fine-tuned generative | 0.963 [0.95, 0.97] | 0.948 | 0.013 [0.00, 0.03] | 0.972 [0.96, 0.98] | 751/896 |  |
+| Qwen3-0.6B fine-tuned, calibrated t=0.999 | fine-tuned generative | 0.894 [0.87, 0.91] | 0.858 | 0.002 [0.00, 0.01] | 0.940 [0.93, 0.95] | 546/896 |  |
 | qwen3.5-9b (9B) extract | local LLM | 0.960 [0.95, 0.97] | 0.937 | 0.185 [0.15, 0.22] | 0.953 [0.94, 0.96] | 817/896 | 8.6 |
 | gemma4-e4b (4B eff.) extract | local LLM | 0.929 [0.92, 0.94] | 0.891 | 0.390 [0.32, 0.45] | 0.909 [0.90, 0.92] | 858/896 | 4.2 |
 | ministral-3-8b (8B) extract | local LLM | 0.908 [0.89, 0.92] | 0.884 | 0.174 [0.14, 0.20] | 0.903 [0.88, 0.92] | 735/896 | 15.0 |
@@ -25,6 +27,8 @@ Bootstrap 95% CIs over documents (synthetic: over letter families). Synthetic te
 | system | kind | recall | worst | absent FP | F1 | swap | p50 s |
 |---|---|---|---|---|---|---|---|
 | 142M verifier (offer-trained) t=0.97 | verifier | 0.388 [0.32, 0.45] | 0.388 | 0.010 [0.00, 0.02] | 0.451 [0.38, 0.51] | 7/30 |  |
+| Qwen3-0.6B fine-tuned, as returned t=0.5 | fine-tuned generative | 0.179 [0.11, 0.25] | 0.179 | 0.003 [0.00, 0.01] | 0.225 [0.14, 0.30] | 1/30 |  |
+| Qwen3-0.6B fine-tuned, calibrated t=0.999 | fine-tuned generative | 0.079 [0.03, 0.13] | 0.079 | 0.000 [0.00, 0.00] | 0.147 [0.06, 0.23] | 0/30 |  |
 | gemma4-e4b (4B eff.) extract | local LLM | 0.625 [0.62, 0.62] | 0.625 | 0.016 [0.01, 0.02] | 0.606 [0.60, 0.61] | 30/30 | 2.2 |
 | qwen3.5-9b (9B) extract | local LLM | 0.600 [0.58, 0.62] | 0.600 | 0.027 [0.02, 0.03] | 0.575 [0.55, 0.59] | 28/30 | 8.0 |
 | qwen3.5-4b (4B) extract | local LLM | 0.583 [0.55, 0.61] | 0.583 | 0.020 [0.01, 0.03] | 0.562 [0.53, 0.59] | 24/30 | 3.3 |

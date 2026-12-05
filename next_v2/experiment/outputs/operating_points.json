@@ -118,5 +118,15 @@
     "worst_slot_f1": 0.7496734871571615,
     "swap_both": 0.4609375,
     "rule": "floor unreachable: best worst-description F1"
+  },
+  "verify:gen_qwen3-0.6b_calibration": {
+    "threshold": 0.999,
+    "recall": 0.9818877551020408,
+    "fp_rate": 0.004464285714285714,
+    "f1": 0.9884437596302005,
+    "worst_slot_recall": 0.9464285714285714,
+    "worst_slot_f1": 0.9702517162471396,
+    "swap_both": 0.9084821428571429,
+    "rule": "highest threshold with worst-description recall >= 0.9"
   }
 }

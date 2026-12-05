@@ -334,6 +334,38 @@ Do small LLMs in the decide role answer missing fields more often as the candida
 - **Accuracy at large N is not interpretable.** Present-field accuracy collapses with N (qwen3.5:9b goes from 1.00 to 0.14), mostly because models pick passages from other letters. Those passages are labelled as other fields, but their ±200-character context often contains the queried role's wording, so they are partly artefacts of the design.
 - **What would separate them:** long single documents with many genuine same-type values.
 
+## Fine-tuned generative baseline: Qwen3-0.6B (2026-12-05)
+
+Does the 142M verifier's selectivity come from fine-tuning, or from the cross-encoder design? To answer that, I fine-tuned a small generative model on the same supervision. The code is `gen_baseline.py` and the run script `run_gen_baseline.sh`; weights are in `models/gen-qwen3-0.6b/` (git-ignored).
+
+**Setup:**
+- **Model:** `Qwen/Qwen3-0.6B@c1899de`, fully fine-tuned on the M5 Pro GPU (MPS). Weights fp32 with bf16 autocast; 1 epoch; lr 2e-5; batch 4 × 2 accumulation; 6,340 s.
+- **Data:** one example per (G1 train letter, field), 12,480 in all, each with one description drawn at random from `pools/train_descriptions.json`. These are the same letters and descriptions the verifier was trained on, and they don't overlap d0–d6.
+- **Format:** `Document / Field: <description> / Answer:` → ` value ||| quote` or ` null`. Loss is on the answer tokens only. The quote picks the occurrence through `llm_baseline.locate()`, as in the LLM extract role.
+- **Score:** 1 − P(` null`) at the first answer token. When greedy decoding answers null, a value is decoded with ` null` banned, so every query has a candidate and thresholds can be swept.
+- **Operating points:** "as returned" is score ≥ 0.5. "Calibrated" is the floor rule on G1 calibration, which chose t = 0.999 (calibration recall 0.982, worst description 0.946, absent FP 0.004).
+
+**Results** (measured locally; bootstrap 95% CIs in `outputs/p1_tables.md`):
+
+| Split | System | Recall | Worst desc. | Absent FP | F1 | Swap |
+|---|---|---|---|---|---|---|
+| Synthetic test (7 desc.) | Qwen3-0.6B fine-tuned, as returned | 0.963 | 0.948 | 0.013 [0.00, 0.03] | 0.972 [0.96, 0.98] | 751/896 |
+| | Qwen3-0.6B fine-tuned, calibrated t=0.999 | 0.894 | 0.858 | 0.002 | 0.940 | 546/896 |
+| | 142M verifier, t=0.97 | 0.862 | 0.781 | 0.080 | 0.905 | 563/896 |
+| | qwen3.5:9b extract (not fine-tuned) | 0.960 | 0.937 | 0.185 | 0.953 | 817/896 |
+| Dev pilot (d1) | Qwen3-0.6B fine-tuned, as returned | 0.179 | — | 0.003 | 0.225 | 1/30 |
+| | 142M verifier, t=0.97 | 0.388 | — | 0.010 | 0.451 | 7/30 |
+| | qwen3.5:9b extract | 0.600 | — | 0.027 | 0.575 | 28/30 |
+
+**What it shows:**
+- **Fine-tuning, not architecture, gives in-distribution selectivity.** On the synthetic test the fine-tuned 0.6B model beats the 142M verifier on every measure. It is the first local system to meet both targets: worst-description recall ≥ 0.90 and absent FP ≤ 0.10. The hosted Haiku decide reaches 0.985 / 0.103.
+- **It transfers worst of the fine-tuned systems.** On the dev letters (a third writing style) it answers null on 63 of 70 employer queries and 37 of 80 agency queries, with scores around 0.001. Recall is 0.179, half the verifier's. The cross-encoder generalises better to new phrasing.
+- **Calibration costs recall here.** The floor rule picks t = 0.999 because calibration is near-perfect, so "as returned" is the better operating point on both splits.
+- **Not run:**
+  - CUAD and FCC: their documents are 10–30× longer than the training letters.
+  - CPU latency: not measured.
+  - Only one seed and one model size were tried.
+
 ## What this means for the plan
 
 - **Milestone A:** done, with a synthetic blind test. Human-written blind letters (PLAN A) are still needed before any transfer claim. The dev and CUAD results show why: every number dropped on text the generators did not produce.

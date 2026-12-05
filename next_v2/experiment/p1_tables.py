@@ -114,6 +114,24 @@ def encoder_rows():
     return rows
 
 
+def gen_rows():
+    """Fine-tuned Qwen3-0.6B (gen_baseline.py): as returned (score >= 0.5, greedy did not answer null)
+    and at the threshold frozen on calibration (operating_points.json)."""
+    import systems
+    rows = []
+    key = "verify:gen_qwen3-0.6b_calibration"
+    points = json.loads((OUT / "operating_points.json").read_text())
+    ts = [("as returned", 0.5)] + ([("calibrated", points[key]["threshold"])] if key in points else [])
+    for split, slots in (("test", offer_score.SLOTS), ("dev", ["d1"])):
+        path = OUT / f"gen_qwen3-0.6b_{split}.jsonl"
+        if not path.exists():
+            continue
+        p = systems.verify_preds(path.stem, 0.0)
+        for label, t in ts:
+            rows.append(row(f"Qwen3-0.6B fine-tuned, {label} t={t}", "fine-tuned generative", split, ev(systems.at(p, t), split, slots)))
+    return rows
+
+
 def llm_rows():
     rows = []
     for path in sorted(OUT.glob("llm_*.jsonl")):
@@ -157,8 +175,8 @@ def fmt_ci(r, k):
 
 
 def main():
-    rows = verifier_rows() + encoder_rows() + llm_rows()
-    order = {"verifier": 0, "local LLM": 1, "hosted reference": 2, "baseline": 3}
+    rows = verifier_rows() + gen_rows() + encoder_rows() + llm_rows()
+    order = {"verifier": 0, "fine-tuned generative": 1, "local LLM": 2, "hosted reference": 3, "baseline": 4}
     md = ["# P1/P3 comparison (measured locally, Apple M5 Pro 24 GB)", "",
           "Bootstrap 95% CIs over documents (synthetic: over letter families). Synthetic test uses all 7 descriptions; other splits use d1. "
           "LLM latency p50 is per call; the qwen runs shared the GPU with verifier training, so use the quiet-machine latency table at the end for comparisons.", ""]

@@ -303,6 +303,34 @@ def cand_length_panel():
 
 cand_length_panel()
 
+
+@st.fragment(run_every="20s")
+def gen_panel():
+    """Fine-tuned Qwen3-0.6B baseline (gen_baseline.py): training loss and prediction progress."""
+    log = OUT / "gen_train_log.jsonl"
+    if not log.exists():
+        return
+    rows = read_rows(log)
+    if not rows:
+        return
+    st.header("Fine-tuned Qwen3-0.6B baseline")
+    last = rows[-1]
+    rate = last["elapsed"] / last["step"]
+    left = (last["steps"] - last["step"]) * rate
+    c = st.columns(3)
+    c[0].metric("Training step", f"{last['step']}/{last['steps']}", f"loss {last['loss']:.3f}")
+    c[1].metric("Training left", f"{int(left // 3600)} h {int(left % 3600 // 60):02d} min" if left else "done",
+                time.strftime("finish ≈ %H:%M", time.localtime(last["ts"] + left)) if left else "")
+    preds = {sp: len(read_rows(OUT / f"gen_qwen3-0.6b_{sp}.jsonl")) if (OUT / f"gen_qwen3-0.6b_{sp}.jsonl").exists() else 0
+             for sp in ("calibration", "test", "dev")}
+    c[2].metric("Predictions", " · ".join(f"{k} {v}" for k, v in preds.items()), "of 8736 · 8736 · 1170")
+    df = pd.DataFrame(rows)
+    st.altair_chart(alt.Chart(df).mark_line().encode(x="step", y=alt.Y("loss", scale=alt.Scale(type="log")))
+                    .properties(height=200), width="stretch")
+
+
+gen_panel()
+
 st.header("Results so far")
 st.caption("The fine-tuned 142M verifier rows are the reference. LLM outputs are used as returned (no threshold). "
            "Rows marked partial include only the documents finished so far.")
